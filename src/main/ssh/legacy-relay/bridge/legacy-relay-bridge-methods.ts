@@ -16,7 +16,7 @@ import {
   detachLegacyRelayPane,
   legacyRelayBridgedPanes,
   resizeLegacyRelayPane,
-  setLegacyRelayPaneOutputPaused,
+  setLegacyRelayOutputPaused,
   writeLegacyRelayPane
 } from './legacy-relay-bridge-registry'
 import { defineMethod } from '../../../runtime/rpc/core'
@@ -76,7 +76,7 @@ export const SSH_LEGACY_RELAY_BRIDGE_METHODS = [
     permission: 'host-admin',
     params: SshLegacyRelayPaneOutputPaused,
     handler: (params) => {
-      setLegacyRelayPaneOutputPaused(params.ptyId, params.paused)
+      setLegacyRelayOutputPaused(params.ptyId, params.paused)
       return { paused: params.paused }
     }
   })

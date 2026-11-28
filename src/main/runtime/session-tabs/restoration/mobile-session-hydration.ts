@@ -95,6 +95,8 @@ export abstract class OrcaRuntimeWithHydrateHeadlessMobileSessionTabsFromWorkspa
 
   protected abstract getAvailableAuthoritativeWindow(): RuntimeDesktopWindow | null
 
+  protected abstract hasAuthoritativeWindow(): boolean
+
   /** A stored snapshot, or undefined when it is one this host built and left empty. */
   private readRebuildableMobileSessionSnapshot(
     worktreeId: string
@@ -120,7 +122,7 @@ export abstract class OrcaRuntimeWithHydrateHeadlessMobileSessionTabsFromWorkspa
   ): Set<string> {
     // Report in-place reconciliations so callers avoid repeating them.
     const reconciledWorktreeIds = new Set<string>()
-    const hasAuthoritativeWindow = Boolean(this.getAvailableAuthoritativeWindow())
+    const hasAuthoritativeWindow = this.hasAuthoritativeWindow()
     if (hasAuthoritativeWindow && options.allowAttachedWindow !== true) {
       return reconciledWorktreeIds
     }

@@ -43,10 +43,18 @@ export abstract class OrcaRuntimeWithTransitionGraphReloadToTerminalState extend
     missingWindowMessage = 'No renderer window available'
   ): RuntimeDesktopWindow {
     const win = this.getAvailableAuthoritativeWindow()
-    if (!win || win.isDestroyed()) {
+    if (!win) {
       throw new Error(missingWindowMessage)
     }
     return win
+  }
+
+  getAuthoritativeWindowId(missingWindowMessage = 'No renderer window available'): number {
+    const windowId = this.getAvailableAuthoritativeWindowId()
+    if (windowId === null) {
+      throw new Error(missingWindowMessage)
+    }
+    return windowId
   }
 
   protected getAvailableAuthoritativeWindow(): RuntimeDesktopWindow | null {
@@ -55,6 +63,15 @@ export abstract class OrcaRuntimeWithTransitionGraphReloadToTerminalState extend
     }
     const win = getRuntimeDesktopSurface().findWindowById(this.authoritativeWindowId)
     return win && !win.isDestroyed() ? win : null
+  }
+
+  protected getAvailableAuthoritativeWindowId(): number | null {
+    const windowId = this.authoritativeWindowId
+    return windowId !== null && getRuntimeDesktopSurface().hasWindow(windowId) ? windowId : null
+  }
+
+  protected hasAuthoritativeWindow(): boolean {
+    return this.getAvailableAuthoritativeWindowId() !== null
   }
 
   protected abstract resolveBrowserNetworkExecutionHostForWorktree(

@@ -17,7 +17,8 @@ const RIGHT_SIDEBAR_SUPPRESSED_VIEWS = new Set<ActiveView>([
   'mobile',
   'rooms',
   'web-bots',
-  'node-relay'
+  'node-relay',
+  'plugins'
 ])
 
 export function canShowRightSidebarForView(activeView: ActiveView): boolean {

@@ -1,3 +1,4 @@
+import type { ClaudeAccountSwitchRunningSessions } from '../../../../shared/agent-accounts/claude/claude-account-switch-settings'
 import type {
   ClaudeAccountSelectedHandler,
   ClaudeAccountSelectResult,
@@ -20,6 +21,7 @@ import type { CodexResetCreditExpectedScope } from '../../../../shared/agent-acc
 import type { CommitMessageAgentEnvironmentResolvers } from '../../../text-generation/execution/commit-message-agent-environment'
 import {
   getClaudeSelectionTargetForAccount,
+  getSelectedClaudeAccountIdInState,
   type ClaudeAccountSelectionTarget
 } from '../../../claude-accounts/selection/runtime-selection'
 import {
@@ -29,11 +31,11 @@ import {
 import type { HostClaudeProfileRefresh } from './host-claude-profile-refresh'
 import { HostAccountLaunchEnvState } from './host-account-launch-env-state'
 import { subscribeRuntimeAccountChanges } from './runtime-account-change-subscription'
+import { readRuntimeAccountsSnapshot } from './runtime-account-snapshot'
 import type { ManagedAccountNameProvider } from '../../../../shared/agent-accounts/managed-account-display-names'
 import {
   readDataAccountsSnapshot,
   readStreamDataAccountsSnapshot,
-  selectedClaudeAccountId,
   type AccountsSnapshot,
   type CodexRateLimitResetRpcResult,
   type RuntimeAccountServices
@@ -104,24 +106,18 @@ export class RuntimeAccountController {
     return this.services?.claudeAccounts.getRuntimeConfigDir(target) ?? null
   }
 
-  getSnapshot(): AccountsSnapshot {
-    const { claudeAccounts, codexAccounts, rateLimits } = this.requireServices()
-    return {
-      ...this.dataAccountsSnapshot(),
-      claude: claudeAccounts.listAccounts(),
-      codex: codexAccounts.listAccounts(),
-      rateLimits: rateLimits.getState()
-    }
+  getClaudeAccountsSnapshot(): ClaudeRateLimitAccountsState {
+    return this.requireServices().claudeAccounts.listAccounts()
   }
 
-  getStreamSnapshot(): AccountsSnapshot {
-    const { claudeAccounts, codexAccounts, rateLimits } = this.requireServices()
-    return {
-      ...readStreamDataAccountsSnapshot(),
-      claude: claudeAccounts.listAccounts(),
-      codex: codexAccounts.listAccounts(),
-      rateLimits: rateLimits.getState()
-    }
+  async getSnapshot(): Promise<AccountsSnapshot> {
+    return readRuntimeAccountsSnapshot(this.requireServices(), () => this.dataAccountsSnapshot())
+  }
+
+  async getStreamSnapshot(): Promise<AccountsSnapshot> {
+    return readRuntimeAccountsSnapshot(this.requireServices(), () =>
+      readStreamDataAccountsSnapshot()
+    )
   }
 
   dataAccountsSnapshot(): Pick<AccountsSnapshot, 'opencode' | 'devin'> {
@@ -190,22 +186,31 @@ export class RuntimeAccountController {
   /** Desktop switches go through IPC and handle their own sessions; this path moves the others. */
   async selectClaude(
     accountId: string | null,
-    options: { movesRunningSessions?: true } = {}
+    options: {
+      movesRunningSessions?: true
+      runningSessions?: ClaudeAccountSwitchRunningSessions
+      answersAsk?: true
+      answersAskId?: string
+    } = {}
   ): Promise<ClaudeAccountSelectResult> {
     const { claudeAccounts } = this.requireServices()
     if (options.movesRunningSessions) {
       return claudeAccounts.selectAccount(accountId)
     }
     const before = claudeAccounts.listAccounts()
-    const after = await claudeAccounts.selectAccount(accountId)
+    // An answer to Ask selects nothing, so it can never undo a later switch.
+    const after = options.answersAsk ? before : await claudeAccounts.selectAccount(accountId)
     const account = before.accounts.find((candidate) => candidate.id === accountId)
     const target: ClaudeAccountSelectionTarget = account
       ? getClaudeSelectionTargetForAccount(account)
       : { runtime: 'host' }
     const runningSessions = await this.onClaudeAccountSelected({
       target,
-      before: { state: before, accountId: selectedClaudeAccountId(before, target) },
-      after: { state: after, accountId: selectedClaudeAccountId(after, target) }
+      before: { state: before, accountId: getSelectedClaudeAccountIdInState(before, target) },
+      after: { state: after, accountId: getSelectedClaudeAccountIdInState(after, target) },
+      ...(options.runningSessions ? { runningSessions: options.runningSessions } : {}),
+      ...(options.answersAsk ? { answersAskFor: accountId } : {}),
+      ...(options.answersAsk && options.answersAskId ? { answersAskId: options.answersAskId } : {})
     })
     return runningSessions ? { ...after, runningSessions } : after
   }
@@ -227,7 +232,9 @@ export class RuntimeAccountController {
   ): Promise<CodexRateLimitResetRpcResult> {
     const { claudeAccounts, codexAccounts } = this.requireServices()
     const result = await codexAccounts.consumeRateLimitResetCredit(idempotencyKey, expectedScope)
+    // A phone replaces its whole snapshot with this one, so it keeps the OpenCode and Devin profiles.
     const snapshot = {
+      ...readStreamDataAccountsSnapshot(),
       claude: claudeAccounts.listAccounts(),
       codex: result.codex,
       rateLimits: result.rateLimits

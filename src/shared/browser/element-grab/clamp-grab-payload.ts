@@ -1,6 +1,7 @@
 import type { BrowserGrabPayload, BrowserGrabRect } from './browser-grab-types'
 import { GRAB_BUDGET, GRAB_SAFE_ATTRIBUTE_NAMES, GRAB_SECRET_PATTERNS } from './browser-grab-types'
-import { isSafeDisplayCharacter } from '../../text/display-text-safety'
+import { isSafeDisplayText } from '../../text/display-text-safety'
+import { redactKagiSessionToken } from '../navigation/browser-url'
 
 const SAFE_GRAB_URL_PROTOCOLS = new Set(['http:', 'https:', 'file:'])
 
@@ -132,7 +133,7 @@ export function clampGrabPayload(
   // Preview URLs carry a grant and are blanked; name the previewed file if it is display-safe.
   const previewFilePath = resolvePreviewFilePath ? resolvePreviewFilePath(documentUrl) : null
   const pageUrl =
-    previewFilePath && [...previewFilePath].every(isSafeDisplayCharacter)
+    previewFilePath && isSafeDisplayText(previewFilePath)
       ? previewFilePath
       : sanitizeUrl(page.sanitizedUrl)
 
@@ -142,13 +143,16 @@ export function clampGrabPayload(
   return {
     page: {
       sanitizedUrl: pageUrl,
-      title: safeStr(page.title, 500),
+      title: safeStr(typeof page.title === 'string' ? redactKagiSessionToken(page.title) : '', 500),
       viewportWidth: safeNum(page.viewportWidth),
       viewportHeight: safeNum(page.viewportHeight),
       scrollX: safeNum(page.scrollX),
       scrollY: safeNum(page.scrollY),
       devicePixelRatio: safeNum(page.devicePixelRatio, 1),
-      capturedAt: safeStr(page.capturedAt, 100)
+      capturedAt: safeStr(page.capturedAt, 100),
+      ...(typeof page.selectionId === 'string'
+        ? { selectionId: safeStr(page.selectionId, 200) }
+        : {})
     },
     target: {
       tagName: safeStr(target.tagName, 50),

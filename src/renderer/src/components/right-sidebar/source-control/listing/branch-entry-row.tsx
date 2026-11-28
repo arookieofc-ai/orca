@@ -80,11 +80,10 @@ export function BranchEntryRow({
       >
         {React.createElement(FileTypeIcon, {
           filePath: entry.path,
-          className: 'size-3.5 shrink-0',
-          style: { color: STATUS_COLORS[entry.status] }
+          className: 'size-3.5 shrink-0'
         })}
         <span className="min-w-0 flex-1 truncate text-xs">
-          <span className="text-foreground">{fileName}</span>
+          <span style={{ color: STATUS_COLORS[entry.status] }}>{fileName}</span>
           {showPathHint && dirPath && (
             <span className="ml-1.5 text-[11px] text-muted-foreground">{dirPath}</span>
           )}

@@ -3,8 +3,11 @@ import { promisify } from 'node:util'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
-import { expect, it, vi } from 'vitest'
-import { readGitReviewBranchSources } from './git-review-branch-source'
+import { describe, expect, it, vi } from 'vitest'
+import {
+  createGitReviewBranchSourceResolver,
+  readGitReviewBranchSources
+} from './git-review-branch-source'
 
 // Real git spawns stall under gate load; the default 30s budget flakes.
 vi.setConfig({ testTimeout: 120_000 })
@@ -99,4 +102,18 @@ it('resolves real Git tracking, triangular publication, local tracking and expli
   } finally {
     await rm(repo, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 })
   }
+})
+
+describe('createGitReviewBranchSourceResolver', () => {
+  it('inserts a push wildcard capture containing $ sequences literally', async () => {
+    const resolve = await createGitReviewBranchSourceResolver(async (args) => ({
+      stdout:
+        args[0] === 'config'
+          ? 'remote.origin.push\nrefs/heads/*:refs/heads/published/*\0'
+          : 'origin\thttps://github.com/owner/repo.git (fetch)\norigin\thttps://github.com/owner/repo.git (push)\n'
+    }))
+
+    // git check-ref-format accepts this name; String.replace would expand $& to the matched '*'.
+    expect(resolve('topic/$&')).toMatchObject({ branchName: 'published/topic/$&' })
+  })
 })

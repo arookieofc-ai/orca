@@ -69,7 +69,7 @@ export function useDocPreviewGuestTools({
     isActive: toolsReady,
     grab,
     containerRef,
-    webviewRef,
+    guestSurfaceRef: webviewRef,
     setBrowserOverlayViewport,
     browserAnnotationsLength: annotationSend.browserAnnotations.length
   })

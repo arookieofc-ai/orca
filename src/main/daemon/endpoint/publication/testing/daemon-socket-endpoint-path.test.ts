@@ -21,7 +21,7 @@ import { getDaemonSocketPath, getDaemonTokenPath } from '../../../launch/daemon-
 import { ensureDaemonSocketDir, shortDaemonSocketDir } from '../daemon-socket-endpoint-path'
 
 describe.skipIf(process.platform === 'win32')('relocated endpoint binds (#17840)', () => {
-  // Why: the skipped body still evaluates at collection, and getuid is absent on Windows.
+  // Skipped describes still run their body during collection, and win32 has no getuid.
   const uid = process.getuid?.() ?? 0
   let base = ''
   let runtimeDir = ''

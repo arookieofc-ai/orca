@@ -78,9 +78,9 @@ export const CombinedDiffFileTreeRow = memo(function CombinedDiffFileTreeRow({
           aria-expanded={!isCollapsed}
         >
           <ChevronDown
-            className={cn('size-3 shrink-0 transition-transform', isCollapsed && '-rotate-90')}
+            className={cn('size-3.5 shrink-0 transition-transform', isCollapsed && '-rotate-90')}
           />
-          <FolderIcon folderPath={node.name} open={!isCollapsed} className="size-3 shrink-0" />
+          <FolderIcon folderPath={node.name} open={!isCollapsed} className="size-3.5 shrink-0" />
           <span className="min-w-0 flex-1 truncate">{node.name}</span>
         </button>
         <span className="w-4 shrink-0 text-center text-[10px] font-bold tabular-nums text-muted-foreground/80">
@@ -127,11 +127,10 @@ export const CombinedDiffFileTreeRow = memo(function CombinedDiffFileTreeRow({
     >
       {createElement(FileTypeIcon, {
         filePath: node.entry.path,
-        className: 'size-3.5 shrink-0',
-        style: { color: STATUS_COLORS[status] }
+        className: 'size-3.5 shrink-0'
       })}
       <span className="min-w-0 flex-1 truncate">
-        <span className="text-foreground">{fileName}</span>
+        <span style={{ color: STATUS_COLORS[status] }}>{fileName}</span>
         {dirPath && <span className="ml-1.5 text-[11px] text-muted-foreground">{dirPath}</span>}
       </span>
       <span

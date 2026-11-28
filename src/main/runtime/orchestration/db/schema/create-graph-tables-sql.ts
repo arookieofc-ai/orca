@@ -5,7 +5,7 @@ import {
   RUN_PANE_KEY_MATCH_SUFFIX_SQL
 } from '../pane-key-match'
 import { potentiallyLiveRemoteAttachmentSql } from '../federation/remote-attachment-liveness'
-import { ROOM_SCHEMA_SQL } from './migrate-v49'
+import { ROOM_SCHEMA_SQL } from './migrate-v53'
 
 // Additive tables outlive v30 writers, so legacy parent deletes must clean their rows too.
 export const ADDITIVE_LIFECYCLE_DELETE_TRIGGERS_SQL = `
@@ -220,6 +220,8 @@ CREATE TABLE IF NOT EXISTS dispatch_contexts (
   completed_at        TEXT,
   created_at          TEXT NOT NULL DEFAULT (datetime('now')),
   last_heartbeat_at   TEXT,
+  progress_note       TEXT,
+  progress_updated_at TEXT,
   -- The settled Dispatch whose worker this one continues (a follow-up sent to it).
   follow_up_of_dispatch_id TEXT,
   -- Set when the worker reported with coordinator mail unread; cleared once that mail continues it.

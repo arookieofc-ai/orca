@@ -25,6 +25,7 @@ export type WindowLayoutCommand =
         | { type: 'setChatPanelSide' }
         | { type: 'closeTabs'; tabIds: [string] }
         | { browserTabId: string }
+        | { type: 'replaceTabContent' }
         | { type: 'moveTabToWorkspace' }
         | { type: 'renameEditorFiles' }
         | { type: 'setDefaultTabsApplied' | 'applyDefaultTabs' }

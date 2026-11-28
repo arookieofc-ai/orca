@@ -81,6 +81,8 @@ function windowsMutationAdmission(exitedOwner: InstallLockExitedOwner | undefine
   return [
     '$heldMutation = $null',
     'if ($currentExited) { $currentExited = $false; try {',
+    // Not -Force: it reuses an existing lock dir, so the steal could adopt a lock another
+    // owner is creating or removing.
     `$null = New-Item -ItemType Directory -Path ${mutation} -ErrorAction Stop`,
     `$mutationOwnerTemp = Join-Path ${mutation} "owner.json.$PID.tmp"`,
     "[System.IO.File]::WriteAllText($mutationOwnerTemp, '{\"pid\":' + $PID + '}')",

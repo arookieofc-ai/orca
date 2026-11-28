@@ -9,10 +9,6 @@
     "../src/shared/**/*",
     "../cloud/packages/connector-contract/src/connect-messages.ts"
   ],
-  "exclude": [
-    "../src/renderer/src/components/browser-pane/assemble-chrome/client-hosted/ClientHostedBrowserPagePane.test.tsx",
-    "../src/renderer/src/runtime/provider-accounts/observations/provider-account-observation.test-fixture.ts"
-  ],
   "compilerOptions": {
     "lib": ["ESNext", "DOM", "DOM.Iterable"],
     "composite": true,

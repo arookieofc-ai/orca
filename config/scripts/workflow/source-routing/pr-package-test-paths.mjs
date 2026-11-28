@@ -33,16 +33,26 @@ const NATIVE_RUNTIME_PREFIXES = [
 ]
 
 const SHARED_PACKAGE_PREFIXES = [
+  '.npmrc',
+  'pnpm-workspace.yaml',
+  'config/pnpmfile.cjs',
+  '.github/actions/install-mobile-dependencies/',
   'electron.vite.config.ts',
   'config/electron-builder',
   'config/packaged-runtime',
+  'config/scripts/runtime-verification/packaged-main/',
   'config/packaged-native-build-entries',
+  'config/dark-build-switches.',
   'config/build-plugins/',
+  'config/scripts/desktop-build/',
+  'config/scripts/native-build/build-journal-file-lock.mjs',
+  'native/journal-file-lock/',
   'config/scripts/build-',
-  'config/scripts/cli-build/build-',
+  'config/scripts/cli-build/',
+  'config/scripts/development/web-client/',
+  'config/scripts/web-build/execution/',
   'config/scripts/native-build/macos/build-',
-  'config/scripts/desktop-distribution/linux/build-',
-  'config/scripts/desktop-distribution/macos/build-',
+  'config/scripts/desktop-distribution/macos/',
   'config/scripts/build/mobile-web-app/build-',
   'config/scripts/native-build/composition/build-',
   'config/scripts/orcad-distribution/prebuilds/build-',
@@ -51,8 +61,7 @@ const SHARED_PACKAGE_PREFIXES = [
   'config/scripts/plugin-build/declarative-runtime/build-',
   'config/scripts/terminal-dependencies/serialize-addon/build-',
   'config/scripts/build-identity/build-',
-  'config/scripts/native-build/linux/build-',
-  'config/scripts/native-build/windows/build-',
+  'config/scripts/native-build/posix/unpackaged-provider-exec',
   'config/scripts/workspace-package-build/build-',
   'config/scripts/remote-host-build/wsl-guest/build-',
   'config/scripts/smoke-packaged',
@@ -64,24 +73,47 @@ const SHARED_PACKAGE_PREFIXES = [
   'config/scripts/orcad-distribution/template/verify-packaged',
   'config/scripts/verify-skills-cli-runtime',
   'config/scripts/runtime-verification/skills-cli/verify-skills-cli-runtime',
-  'config/scripts/verify-linux-glibc',
-  'config/scripts/native-build/linux/verify-linux-glibc',
   'config/scripts/run-electron-vite',
   'config/scripts/development/launch/run-electron-vite',
   'config/scripts/desktop-build/execution/run-electron-vite',
   'skills/',
   'skill-guides/',
   'resources/build/',
+  'resources/native-chat-visuals/',
   'resources/onboarding/',
   'resources/plugins/',
   'resources/skills/',
+  // The packaged CLI ships tsc output beside node_modules, so any CLI module's imports can break it (#48778).
+  'src/cli/',
+  // The MCP SDK is a bundled devDependency here: `orca mcp connect`'s bridge and the shared server
+  // processes import it, and only the packaged app checks what that pulls in (#48770 shipped ajv).
+  'src/main/mcp-servers/',
+  // Packaged CLI launch and Electron entry/native loading.
+  'src/main/cli/',
+  'src/main/index.ts',
+  'src/main/node-runtime/',
+  'src/main/orcad/native-runtime/',
+  'src/main/startup/cli-launch/',
+  'src/main/startup/configure-process.ts',
+  'src/main/startup/main-process-preflight',
+  'src/main/startup/main-process-ready',
+  'src/main/startup/pty-startup/',
+  'src/packages/',
+  'src/preload/',
+  'src/shared/cli/',
+  'src/shared/desktop-distribution/',
+  'src/shared/remote-runtime/orcad-distribution/',
+  'src/wsl-guest/',
   ...NATIVE_RUNTIME_PREFIXES
 ]
 
 export const LINUX_PACKAGE_PREFIXES = [
   ...SHARED_PACKAGE_PREFIXES,
+  'config/scripts/desktop-distribution/appimage/',
+  'config/scripts/desktop-distribution/linux/',
+  'config/scripts/verify-linux-glibc',
+  'config/scripts/native-build/linux/',
   'config/scripts/package-linux-formats',
-  'config/scripts/desktop-distribution/linux/package-linux-formats',
   'config/scripts/tool-invocation/process-failure-message.mjs',
   'config/scripts/artifact-storage/reflink-copy/space-sharing-copy.mjs',
   '.github/actions/prepare-linux-package-fixture/',
@@ -105,21 +137,41 @@ export const LINUX_PACKAGE_PREFIXES = [
   'config/scripts/native-build/posix/build-',
   'resources/linux/',
   'config/scripts/run-headless-serve',
-  'config/scripts/runtime-verification/daemon-lifecycle/run-headless-serve'
+  'config/scripts/runtime-verification/daemon-lifecycle/run-headless-serve',
+  // The Linux package job also exercises AppImage launch, daemon teardown, and watchdog startup.
+  'src/main/daemon/',
+  'src/main/hang-watchdog/',
+  'src/main/orcad/orcad-local-serve-selection-entry.ts',
+  'src/main/orcad/runtime-launch/',
+  'src/main/orcad/serve-startup/',
+  'src/main/providers/local-pty/',
+  'src/main/pty/',
+  'src/main/startup/linux-display/',
+  'src/main/startup/linux-runtime/',
+  'src/main/startup/quit/',
+  'src/main/startup/serve-launch/',
+  'src/main/server/',
+  'src/main/updater/linux-package/',
+  'src/shared/remote-runtime/serve-supervisor/'
 ]
 
 export const WINDOWS_PACKAGE_PREFIXES = [
   ...SHARED_PACKAGE_PREFIXES,
+  '.github/actions/prepare-windows-package-rust/',
+  'config/nsis/',
+  'config/scripts/desktop-distribution/nsis/',
+  'config/scripts/desktop-distribution/windows/',
+  'config/scripts/native-build/windows/',
   'native/windows-cli-launcher/',
   'native/windows-agent-hook/',
+  'native/windows-notifications/',
+  'native/windows-registry/',
+  'native/windows-security/',
   'native/computer-use-windows/',
   'resources/win32/',
   'config/scripts/build-windows-cli-launcher',
-  'config/scripts/native-build/windows/build-windows-cli-launcher',
   'config/scripts/build-windows-agent-hook',
-  'config/scripts/native-build/windows/build-windows-agent-hook',
   'config/scripts/windows-rust-executable-build',
-  'config/scripts/native-build/windows/windows-rust-executable-build',
   'config/scripts/verify-packaged-windows-agent-hook',
   'config/scripts/desktop-distribution/runtime-verification/verify-packaged-windows-agent-hook',
   'config/scripts/windows-pty-native-capability',
@@ -137,7 +189,7 @@ export function isCloudTestRunnerInput(file) {
   return CLOUD_TEST_RUNNER_INPUT.test(file)
 }
 
-// The package (windows) job's "Test Windows-specific boundaries" step runs exactly these files.
+// The package tests (windows) job's "Test Windows-specific boundaries" step runs exactly these files.
 export const WINDOWS_BOUNDARY_TESTS = [
   'config/scripts/native-build/node-addons/rebuild-native-deps-windows-process-tree.test.mjs',
   'config/scripts/native-build/node-addons/rebuild-native-deps-node-pty.test.mjs',
@@ -152,7 +204,6 @@ export const WINDOWS_BOUNDARY_TESTS = [
   'config/scripts/desktop-distribution/runtime-verification/electron-builder-runtime-resources.test.mjs',
   'src/shared/__tests__/process-host/windows-command-line.win32.test.ts',
   'src/shared/__tests__/process-host/windows-cmd-shim-resolution.test.ts',
-  'src/shared/__tests__/process-host/windows-cmd-shim-resolution.win32.test.ts',
   'src/shared/__tests__/process-host/windows-tree-kill-late-taskkill.win32.test.ts',
   'src/shared/agent-launch/startup/omp-fresh-launch-cmd.win32.test.ts',
   'src/shared/shell/launch/windows-batch-spawn.win32.test.ts',
@@ -175,7 +226,6 @@ export const WINDOWS_BOUNDARY_TESTS = [
   'src/main/pty/process-retirement/windows-live-tree-kill.win32.test.ts',
   'src/shared/source-scan/source-tree-scan.test.ts',
   'src/main/cli/wsl/wsl-cli-powershell-boundary.test.ts',
-  'src/main/cursor/hook-service.test.ts',
   'src/main/orca-profiles/profile-index-store.test.ts',
   'src/shared/secure-storage/secure-path-windows-acl.win32.test.ts',
   'src/main/runtime/rpc/server/pairing/unreadable-secret-store-preservation.win32.test.ts',
@@ -183,12 +233,10 @@ export const WINDOWS_BOUNDARY_TESTS = [
   'src/main/skills/bundled-skill-install/bundled-skill-plan-selection.test.ts'
 ]
 
-const WINDOWS_PROCESS_PROBE_PREFIXES = [
-  'config/nsis/',
-  'config/scripts/nsis-process-check',
-  'config/scripts/desktop-distribution/nsis/nsis-process-check',
-  'config/scripts/idle-cpu-process-sampling',
-  'config/scripts/performance/idle-cpu/idle-cpu-process-sampling',
+const WINDOWS_BOUNDARY_PREFIXES = [
+  '.npmrc',
+  'pnpm-workspace.yaml',
+  'config/pnpmfile.cjs',
   'config/vitest.config.',
   'config/scripts/vitest-',
   'config/scripts/test-runtime/environment/vitest-',
@@ -205,20 +253,35 @@ const WINDOWS_PROCESS_PROBE_PREFIXES = [
   'config/scripts/workspace-source-exports',
   'config/scripts/workspace/source-exports/workspace-source-exports',
   'config/dark-build-switches.',
-  'src/packages/process-host/'
+  '.github/actions/prepare-windows-package-rust/',
+  'config/scripts/native-build/windows/',
+  'native/windows-agent-hook/',
+  'native/windows-cli-launcher/',
+  'native/windows-security/',
+  ...NATIVE_RUNTIME_PREFIXES,
+  'src/packages/process-host/',
+  'src/main/browser/network/tunnels/remote-browser-socks-client-owner',
+  'src/main/cli/wsl/',
+  'src/main/codex/hooks/',
+  'src/main/external-editors/external-editor-launch',
+  'src/main/orca-profiles/',
+  'src/main/persistence/profile-state/',
+  'src/main/runtime/files/watch/windows-file-watch',
+  'src/main/runtime/rpc/server/pairing/',
+  'src/main/windows/',
+  'src/shared/agent-launch/startup/setup-agent-sequencing',
+  'src/shared/file-watch/windows-',
+  'src/shared/file-write/windows-',
+  'src/shared/orca-profiles/',
+  'src/shared/secure-storage/'
 ]
 
-export function isWindowsProcessProbePath(file) {
-  return WINDOWS_PROCESS_PROBE_PREFIXES.some((prefix) => file.startsWith(prefix))
+export function isWindowsBoundaryPath(file) {
+  return (
+    WINDOWS_BOUNDARY_TESTS.includes(file) ||
+    WINDOWS_BOUNDARY_PREFIXES.some((prefix) => file.startsWith(prefix))
+  )
 }
-
-export const WINDOWS_PACKAGE_TESTS = [
-  ...WINDOWS_BOUNDARY_TESTS,
-  ...LINUX_PACKAGE_TESTS,
-  // The "Test Windows installer process probe" step runs these serially.
-  'config/scripts/desktop-distribution/nsis/nsis-process-check.test.mjs',
-  'config/scripts/performance/idle-cpu/idle-cpu-process-sampling.test.mjs'
-]
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   console.log(WINDOWS_BOUNDARY_TESTS.join('\n'))

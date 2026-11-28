@@ -29,7 +29,7 @@ import { useBrowserPageChromeFocus } from './focus/use-browser-page-chrome-focus
 import { useWebviewGuestFocus } from './focus/browser-page-guest-focus'
 import { useBrowserPageFindShortcuts } from './find/use-browser-page-find-shortcuts'
 import { useBrowserPageGrabAnnotations } from '../annotate/grab/use-browser-page-grab-annotations'
-import { useBrowserPageKeyboardShortcuts } from '../host-guest/input/use-browser-page-keyboard-shortcuts'
+import { useBrowserPageKeyboardShortcuts } from '../annotate/use-browser-grab-shortcuts'
 import { useBrowserPageMarkupCapture } from '../annotate/capture/use-browser-page-markup-capture'
 import { useBrowserPageNavigationDownloads } from '../navigate/use-browser-page-navigation-downloads'
 import { useBrowserPageReloadActions } from '../navigate/use-browser-page-reload-actions'

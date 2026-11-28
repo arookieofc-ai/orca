@@ -171,12 +171,11 @@ export const UncommittedEntryRow = React.memo(function UncommittedEntryRow({
         )}
         {React.createElement(FileTypeIcon, {
           filePath: entry.path,
-          className: 'size-3.5 shrink-0',
-          style: { color: STATUS_COLORS[entry.status] }
+          className: 'size-3.5 shrink-0'
         })}
         <div className="min-w-0 flex-1 text-xs">
           <span className="min-w-0 block truncate">
-            <span className="text-foreground">{fileName}</span>
+            <span style={{ color: STATUS_COLORS[entry.status] }}>{fileName}</span>
             {showPathHint && dirPath && (
               <span className="ml-1.5 text-[11px] text-muted-foreground">{dirPath}</span>
             )}

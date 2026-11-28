@@ -41,14 +41,11 @@ function SourceControlTreeDirectoryHeader({
         aria-expanded={!isCollapsed}
       >
         <ChevronDown
-          className={cn('size-3 shrink-0 transition-transform', isCollapsed && '-rotate-90')}
+          className={cn('size-3.5 shrink-0 transition-transform', isCollapsed && '-rotate-90')}
         />
-        <FolderIcon folderPath={node.name} open={!isCollapsed} className="size-3 shrink-0" />
+        <FolderIcon folderPath={node.name} open={!isCollapsed} className="size-3.5 shrink-0" />
         <span className="min-w-0 flex-1 truncate">{node.name}</span>
       </button>
-      <span className="w-4 shrink-0 text-center text-[10px] font-bold tabular-nums text-muted-foreground/80">
-        {node.fileCount}
-      </span>
       {children}
     </div>
   )

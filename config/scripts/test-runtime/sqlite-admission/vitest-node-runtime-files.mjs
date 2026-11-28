@@ -13,10 +13,6 @@ const NODE_RUNTIME_INCLUDE = [
   'tests/e2e/agents/settings/cursor-quota-transport.unit.test.ts',
   // The parse cache persists through node:sqlite.
   'src/main/ai-vault/parse-cache/session-parse-cache-persistence.test.ts',
-  'src/main/ai-vault/scope/session-scanner-scope-walk.test.ts',
-  // The forced-probe handoff race opens only under V8's promise scheduling, which Electron main uses.
-  'src/main/github/api/rate-limit.test.ts',
-  // Electron main bridges streams with Node's implementation.
   // The relay's backpressure rides on Node's fetch; Bun's fetch reads a body ahead of its reader.
   'src/main/bots/tool-relay/bot-tool-relay.test.ts',
   'src/main/daemon/providers/lifecycle/testing/daemon-init-provider-installation.test.ts',
@@ -48,8 +44,6 @@ const NODE_RUNTIME_INCLUDE = [
   'src/**/*.node-pty.test.ts',
   'src/**/node-pty-*.test.ts',
   'src/**/*.live-shell.test.ts',
-  // These drive live zsh through node-pty and rely on Node's native PTY stream delivery.
-  'src/main/daemon/shell-readiness/testing/shell-ready.test.ts',
   'src/**/*real-pty*.test.ts',
   'src/**/*-native.test.ts',
   'src/**/*retention*.test.ts',
@@ -69,19 +63,10 @@ const NODE_RUNTIME_INCLUDE = [
   'src/main/pty/process-retirement/windows-live-tree-kill.win32.test.ts',
   'src/main/git/command-runner/process-capture/worker-exec-file.test.ts',
   'src/main/git/worktrees/removal/worktree-removal-real-git.test.ts',
-  'src/main/git/worktrees/catalog/worktree-list-paths.test.ts',
-  'src/main/runtime/workspaces/removal/runtime-failed-local-worktree-removal.test.ts',
-  'src/main/runtime/workspaces/removal/runtime-interrupted-local-worktree-removal.test.ts',
-  'src/main/workspaces/removal/local-worktree-removal-recovery-live.test.ts',
-  'src/main/rate-limits/providers/codex/codex-rpc-worker-backpressure.test.ts',
-  'src/main/computer/macos-native/macos-native-provider-client.test.ts',
   'src/main/foreign-sqlite-readers/**/*.test.ts',
   'src/main/ai-vault/scanners/devin/session-scanner-devin-db.test.ts',
   'src/shared/workspace-session/workspace-session-salvage.test.ts',
-  'src/main/git/repositories/discovery/repo-detection.test.ts',
   'src/main/native-chat/paste-files/native-chat-paste-files.test.ts',
-  'src/main/pty/process-retirement/posix-pty-process-groups.integration.test.ts',
-  'src/shared/remote-runtime/ephemeral-vm-recipes/ephemeral-vm-recipe-output-capture.test.ts',
   'src/main/native-chat/agent-session-journal/**/*.test.ts',
   'src/main/runtime/rpc/methods/structured-sessions/attachments/structured-agent-session-visual.test.ts',
   // Bun resolves 'ws' to its built-in client, which bypasses the patched package.

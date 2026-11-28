@@ -8,7 +8,7 @@ export async function prepareOrcadSecretStoreAndMigrate(userDataPath: string): P
     await import('./orcad-plaintext-credential-migration')
   // Why the credential root, not userData: a disposable ORCA_USER_DATA would take the key with it.
   if (await prepareOrcadSecretStore(orcadCredentialRoot(), userDataPath)) {
-    migratePlaintextCredentials(getSecretStore())
+    await migratePlaintextCredentials(getSecretStore())
   }
   reportSecretProtectionGap({ dataFile: join(userDataPath, 'orca-data.json') })
 }

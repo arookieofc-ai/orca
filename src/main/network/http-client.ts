@@ -1,3 +1,5 @@
+import type { NetworkProxySettings } from '../../shared/network/network-proxy'
+
 export type HttpClientSessionCookieDetails = {
   url: string
   name?: string
@@ -41,6 +43,12 @@ export type HttpClientSession = {
 
 export type MainHttpClient = {
   fetch(url: string, init?: RequestInit): Promise<Response>
+  /** Desktop only: route one request through `proxy` instead of the app-wide proxy policy. */
+  fetchThroughProxy?(
+    proxy: NetworkProxySettings,
+    url: string,
+    init?: RequestInit
+  ): Promise<Response>
   proxySession(): HttpClientSession | null
   partitionSession?(partition: string): HttpClientSession
 }

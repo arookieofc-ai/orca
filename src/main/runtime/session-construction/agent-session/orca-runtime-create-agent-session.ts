@@ -36,6 +36,8 @@ export abstract class OrcaRuntimeWithCreateAgentSession extends OrcaRuntimeWithG
 
   abstract getAuthoritativeWindow(missingWindowMessage?: string): RuntimeDesktopWindow
 
+  abstract getAuthoritativeWindowId(missingWindowMessage?: string): number
+
   abstract waitForTerminalHandle(tabId: string, timeoutMs?: number): Promise<string>
 
   protected abstract reconcileRemoteTerminalCreate(
@@ -204,6 +206,8 @@ export abstract class OrcaRuntimeWithCreateAgentSession extends OrcaRuntimeWithG
           accountEnv: request.accountEnv,
           terminalImageViewerSupported: caller.terminalImageViewerSupported,
           terminalKittyKeyboardProtocol: request.terminalKittyKeyboardProtocol,
+          terminalColorQueryReplies: request.terminalColorQueryReplies,
+          terminalViewAttributes: request.terminalViewAttributes,
           cwd: startupCwd,
           ...(request.trustWorktreeId ? { trustWorktreeId: request.trustWorktreeId } : {}),
           presentation: request.presentation ?? 'background',
