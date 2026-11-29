@@ -12,8 +12,9 @@ export function createUpdaterApi(): NonNullable<Partial<PreloadApi>['updater']> 
     download: () => Promise.resolve(),
     quitAndInstall: () => Promise.resolve(),
     dismissNudge: () => Promise.resolve(),
-    dismissAvailableUpdate: () => Promise.resolve(),
+    // Only a desktop main process can bring a required update's nudge back.
     snoozeRequiredUpdate: () => Promise.resolve(),
+    dismissAvailableUpdate: () => Promise.resolve(),
     getLinuxPackageInstallInstructions: () => Promise.reject(new Error(desktopOnlyMessage)),
     showLinuxPackage: () => Promise.reject(new Error(desktopOnlyMessage)),
     // Why: the web client cannot install a desktop build, so channel switching

@@ -68,12 +68,14 @@ export function createTauriNativeFilesystemReadApi(
         return fallback.watchWorktree(args)
       }
       await invokeNative('poc_watch_worktree', { worktreePath: args.worktreePath })
+      return undefined
     },
     unwatchWorktree: async (args) => {
       if (args.connectionId && fallback) {
         return fallback.unwatchWorktree(args)
       }
       await invokeNative('poc_unwatch_worktree', { worktreePath: args.worktreePath })
+      return undefined
     },
     onFsChanged: (callback) => listenNative<FsChangedPayload>('fs:changed', callback),
     readDir: async (args) => {

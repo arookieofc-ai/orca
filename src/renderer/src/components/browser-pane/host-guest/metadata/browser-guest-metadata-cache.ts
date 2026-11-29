@@ -1,5 +1,4 @@
 import type { BrowserWebviewElement } from '../../../../../../shared/desktop-api/browser-webview-element'
-import { redactBrowserMetadata } from '../../../../../../shared/browser/browser-metadata-redaction'
 import type { BrowserGuestMetadata } from '../../../../../../shared/browser/guest-lifecycle/browser-guest-metadata'
 import {
   normalizeBrowserNavigationUrl,
@@ -86,8 +85,7 @@ function refreshGuest(id: number, browserPageId: string): void {
   }
   const request = Promise.resolve()
     .then(() => window.api.browser.getGuestMetadata({ browserPageId, webContentsId: id }))
-    .then((received) => {
-      const state = received ? redactBrowserMetadata(received) : received
+    .then((state) => {
       if (initialReads.get(id) !== request) {
         return
       }
@@ -146,7 +144,6 @@ export function refreshBrowserGuestMetadata(
 }
 
 export function acceptBrowserGuestMetadata(state: BrowserGuestMetadata): void {
-  state = redactBrowserMetadata(state)
   const id = state.webContentsId
   const entry = guests.get(id) ?? { browserPageId: state.browserPageId, applicable: true }
   if (entry.state && entry.state.revision >= state.revision) {
@@ -174,11 +171,18 @@ export function acceptBrowserGuestMetadata(state: BrowserGuestMetadata): void {
 }
 
 export function issueBrowserGuestNavigation<T>(
+  webview: BrowserWebviewElement,
+  issue: (guest: BrowserWebviewElement) => T
+): T
+export function issueBrowserGuestNavigation<T>(
+  webview: BrowserWebviewElement | null | undefined,
+  issue: (guest: BrowserWebviewElement) => T
+): T | undefined
+export function issueBrowserGuestNavigation<T>(
   webview: BrowserWebviewElement | null | undefined,
   issue: (guest: BrowserWebviewElement) => T
 ): T | undefined {
-  // Still waiting for its profile's extensions: no guest yet, and the attach loads the latest URL.
-  if (!webview || webview.dataset.orcaAttachWaiting) {
+  if (!webview) {
     return undefined
   }
   const id = readBrowserGuestId(webview)

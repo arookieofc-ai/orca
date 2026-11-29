@@ -1,3 +1,4 @@
+import { lazyZodSchema } from '../../../../shared/schema/lazy-zod-schema'
 import { existsSync, readFileSync } from 'node:fs'
 import { z } from 'zod'
 import { readKeychainPassword } from '../../../macos-keychain/generic-password'
@@ -44,11 +45,13 @@ function nonEmpty(value: unknown): string | null {
   return typeof value === 'string' && value.trim().length > 0 ? value.trim() : null
 }
 
-const cliConfigSchema = z.object({
-  authInfo: z.object({ email: z.unknown(), displayName: z.unknown() }).partial().optional()
-})
+const cliConfigSchema = lazyZodSchema(() =>
+  z.object({
+    authInfo: z.object({ email: z.unknown(), displayName: z.unknown() }).partial().optional()
+  })
+)
 
-const cliAuthFileSchema = z.object({ accessToken: z.unknown() }).partial()
+const cliAuthFileSchema = lazyZodSchema(() => z.object({ accessToken: z.unknown() }).partial())
 
 /** `cli-config.json` carries the signed-in identity for keychain-backed CLI sessions. */
 export function readCursorCliIdentity(configPath = getCursorCliConfigPath()): CursorIdentity {

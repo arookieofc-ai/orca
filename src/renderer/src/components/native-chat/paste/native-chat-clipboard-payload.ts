@@ -5,6 +5,7 @@ import {
 } from '../../../../../shared/native-chat/input/composer/native-chat-clipboard-event'
 import { withPastedLinks } from './native-chat-pasted-links'
 import type { ClipboardPasteImageProbe } from '../../../../../shared/clipboard/clipboard-paste-content'
+import { readClipboardPasteContent } from '@/lib/clipboard/read-clipboard-paste-content'
 
 /** Copied files whose text, if any, only names them: they attach as files, not prompt text. */
 function copiesOnlyFiles(text: string, filePaths: readonly string[]): boolean {
@@ -99,7 +100,7 @@ export async function readClipboardPasteText(
     imageProbe = 'without-text'
   }: { eventFilePaths?: string[]; imageProbe?: ClipboardPasteImageProbe } = {}
 ): Promise<ClipboardPasteRead> {
-  const read = await window.api.ui.readClipboardPasteContent({
+  const read = await readClipboardPasteContent({
     maxBytes,
     linkHtml: true,
     imageProbe,

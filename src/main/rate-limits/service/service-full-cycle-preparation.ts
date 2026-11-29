@@ -14,6 +14,7 @@ import { createHash } from 'node:crypto'
 import { fetchOpenCodeGoUsage } from '../providers/opencode-go/opencode-go-usage-source-selection'
 import { RateLimitServiceAntigravityAccounts } from './service-antigravity-accounts'
 import type { SettledProviderResult } from './service-sibling-provider-result'
+import { settleSiblingProviderFetch } from './service-sibling-provider-result'
 import type { ClaudeRuntimeAuthPreparation } from '../../claude-accounts/runtime-auth/runtime-auth-types'
 import type { InternalRateLimitState } from './service-types'
 import type { NormalizedClaudeAccountSelectionTarget } from '../../claude-accounts/selection/runtime-selection'
@@ -95,13 +96,13 @@ export abstract class RateLimitServiceFullCyclePreparation extends RateLimitServ
     const codexProvenance = codexFetchGated
       ? null
       : this.getCodexProvenance(codexTarget, codexHomePath)
-    const openCodeGoConfig = this.resolveOpenCodeGoConfig()
+    const openCodeGoConfig = await this.resolveOpenCodeGoConfig()
     const cookie = openCodeGoConfig.sessionCookie
     const workspaceIdOverride = openCodeGoConfig.workspaceIdOverride
     const openCodeGoApiKey = openCodeGoConfig.apiKey
     const openCodeGoApiKeyError = openCodeGoConfig.apiKeyError
     const openCodeGoApiKeyReadSkipped = openCodeGoConfig.apiKeyReadSkipped
-    const miniMaxConfigResult = this.resolveMiniMaxConfig()
+    const miniMaxConfigResult = await this.resolveMiniMaxConfig()
     const miniMaxCookie = miniMaxConfigResult.config.sessionCookie
     const miniMaxGroupId = miniMaxConfigResult.config.groupId
     const miniMaxModels = miniMaxConfigResult.config.models
@@ -132,7 +133,7 @@ export abstract class RateLimitServiceFullCyclePreparation extends RateLimitServ
     }
     const miniMaxGeneration = this.minimaxFetchGeneration
 
-    const zcodePlanConfigResult = this.resolveZcodePlanConfig()
+    const zcodePlanConfigResult = await this.resolveZcodePlanConfig()
     const zcodePlanApiKey = zcodePlanConfigResult.config.apiKey
     // Hash credentials because only changes matter, never retain the raw key here.
     const currentZcodeConfigHash = zcodePlanApiKey
@@ -144,6 +145,10 @@ export abstract class RateLimitServiceFullCyclePreparation extends RateLimitServ
       this.zcodeFetchGeneration += 1
     }
     const zcodeGeneration = this.zcodeFetchGeneration
+    // An undecryptable saved credential still counts, so its bar stays up between cycles.
+    this.miniMaxCookieConfigured = miniMaxCookie !== '' || miniMaxConfigResult.error !== null
+    this.miniMaxApiKeyConfigured = miniMaxApiKey !== '' || miniMaxConfigResult.error !== null
+    this.zcodePlanApiKeyConfigured = zcodePlanApiKey !== '' || zcodePlanConfigResult.error !== null
     const zcodePlanCredential = zcodePlanApiKey
       ? {
           apiKey: zcodePlanApiKey,
@@ -177,45 +182,32 @@ export abstract class RateLimitServiceFullCyclePreparation extends RateLimitServ
     })
 
     // Async Keychain/worker DB reads must not delay other providers.
-    const cursorResultPromise = readCursorAuthSession()
-      .then((authReadResult) => {
+    const cursorResultPromise = settleSiblingProviderFetch(
+      readCursorAuthSession().then((authReadResult) => {
         this.cursorAuthConfigured = authReadResult.status === 'ok'
         return fetchCursorRateLimits({ signal, authReadResult })
       })
-      .then(
-        (value) => ({ status: 'fulfilled', value }) as const,
-        (reason) => ({ status: 'rejected', reason }) as const
-      )
+    )
 
-    const zcodeResultPromise = (
+    const zcodeResultPromise = settleSiblingProviderFetch(
       zcodePlanConfigResult.error
         ? Promise.resolve(this.getZcodePlanCredentialError(zcodePlanConfigResult.error))
         : fetchZcodeRateLimits({ signal, planCredential: zcodePlanCredential })
-    ).then(
-      (value) => ({ status: 'fulfilled', value }) as const,
-      (reason) => ({ status: 'rejected', reason }) as const
     )
 
     // Hidden meters avoid the CLI spawn; the separate promise keeps other providers responsive.
-    const antigravityResultPromise = (
+    const antigravityResultPromise = settleSiblingProviderFetch(
       antigravityFetchAllowed
         ? fetchAntigravityRateLimits({ signal, target: antigravityTarget }).then((limits) =>
             this.attributeAntigravityReading(antigravityRead, antigravityGeneration, limits)
           )
         : Promise.resolve(previousState.antigravity ?? antigravityUsageDisabledSnapshot())
-    ).then(
-      (value) => ({ status: 'fulfilled', value }) as const,
-      (reason) => ({ status: 'rejected', reason }) as const
     )
 
     const missingWslCodexHome =
       codexFetchGated || codexHomePath ? null : this.getMissingWslCodexHomeResult(codexTarget)
-    const grokResultPromise = fetchGrokRateLimits({
-      signal,
-      authReadResult: grokAuthReadResult
-    }).then(
-      (value) => ({ status: 'fulfilled', value }) as const,
-      (reason) => ({ status: 'rejected', reason }) as const
+    const grokResultPromise = settleSiblingProviderFetch(
+      fetchGrokRateLimits({ signal, authReadResult: grokAuthReadResult })
     )
 
     // Live display does not waive automated Retry-After gates.

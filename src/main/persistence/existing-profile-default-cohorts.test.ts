@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -19,11 +19,6 @@ import {
 } from './profile-state/offline-access/profile-state-offline-settings'
 import { initializeNewOrcaProfileState } from '../orca-profiles/storage/new-profile-state'
 import { getOrcaProfileDataFile } from '../orca-profiles/profile-storage-paths'
-
-vi.mock('electron', () => ({
-  app: { getPath: () => testState.dir },
-  safeStorage: { isEncryptionAvailable: () => false }
-}))
 
 describe('existing-profile default cohorts', () => {
   beforeEach(() => {

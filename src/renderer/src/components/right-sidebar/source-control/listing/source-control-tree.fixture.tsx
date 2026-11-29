@@ -23,13 +23,55 @@ function entry(
 const ENTRIES: GitStatusEntry[] = [
   entry('README.md', 'modified', 'unstaged', 12, 4),
   entry('package.json', 'modified', 'unstaged', 2, 1),
-  entry('src/components/editor/combined-diff/CombinedDiffViewer.tsx', 'modified', 'unstaged', 128, 46),
-  entry('src/components/editor/combined-diff/combined-diff-toolbar.tsx', 'modified', 'unstaged', 8, 2),
-  entry('src/components/right-sidebar/source-control/panel/panel.tsx', 'modified', 'unstaged', 34, 11),
-  entry('src/components/right-sidebar/source-control/panel/header-toolbar.tsx', 'renamed', 'unstaged', 60, 20),
-  entry('src/components/right-sidebar/source-control/listing/uncommitted-entry-row.tsx', 'modified', 'unstaged', 19, 7),
-  entry('src/components/right-sidebar/source-control/listing/tree-directory-rows.tsx', 'modified', 'unstaged', 5, 5),
-  entry('src/components/right-sidebar/source-control/listing/section-file-list.tsx', 'modified', 'unstaged', 1, 0),
+  entry(
+    'src/components/editor/combined-diff/CombinedDiffViewer.tsx',
+    'modified',
+    'unstaged',
+    128,
+    46
+  ),
+  entry(
+    'src/components/editor/combined-diff/combined-diff-toolbar.tsx',
+    'modified',
+    'unstaged',
+    8,
+    2
+  ),
+  entry(
+    'src/components/right-sidebar/source-control/panel/panel.tsx',
+    'modified',
+    'unstaged',
+    34,
+    11
+  ),
+  entry(
+    'src/components/right-sidebar/source-control/panel/header-toolbar.tsx',
+    'renamed',
+    'unstaged',
+    60,
+    20
+  ),
+  entry(
+    'src/components/right-sidebar/source-control/listing/uncommitted-entry-row.tsx',
+    'modified',
+    'unstaged',
+    19,
+    7
+  ),
+  entry(
+    'src/components/right-sidebar/source-control/listing/tree-directory-rows.tsx',
+    'modified',
+    'unstaged',
+    5,
+    5
+  ),
+  entry(
+    'src/components/right-sidebar/source-control/listing/section-file-list.tsx',
+    'modified',
+    'unstaged',
+    1,
+    0
+  ),
   entry('src/shared/git/status/git-status-labels.ts', 'modified', 'unstaged', 3, 1),
   entry('src/shared/git/status/git-status-types.ts', 'modified', 'unstaged', 10, 2),
   entry('src/shared/source-control/listing/source-control-tree.ts', 'deleted', 'unstaged', 0, 220),

@@ -52,6 +52,7 @@
     "opencode2Product": "OpenCode 2",
     "opencodeProduct": "OpenCode",
     "qwenCodeProduct": "Qwen Code",
+    "statusCount": "{{count}} CLI updates",
     "statusCount_one": "{{count}} CLI update",
     "statusCount_other": "{{count}} CLI updates",
     "toastDone_one": "{{count}} CLI updated",
@@ -221,6 +222,7 @@
           "local": "Local",
           "remote": "Remote",
           "runs": "Runs",
+          "trigger": "Trigger",
           "triggered": "Triggered"
         },
         "AutomationSchedulePicker": {
@@ -285,6 +287,7 @@
       "browser-pane": {
         "markup": {
           "errorAttach": "Could not attach the markup screenshot.",
+          "errorCapture": "Could not capture the page to draw on.",
           "errorUnavailable": "Screenshot markup is not available on this page."
         }
       },
@@ -1614,6 +1617,7 @@
   },
   "bots": {
     "access": {
+      "account": "Their {{connector}} account: {{identity}}",
       "actsAsYou": "They act as you on {{computer}}.",
       "adviceHeading": "Before you share",
       "codexAsk": "Codex sandbox: read-only until a request is approved.",
@@ -1636,6 +1640,8 @@
       "controlMany": "They can use {{name}} to work on {{computer}} as you: run commands, open and change files, and use your connected accounts.",
       "controlNone": "Anyone you add can use {{name}} to work on {{computer}} as you: run commands, open and change files, and use your connected accounts.",
       "controlOne": "{{person}} can use {{name}} to work on {{computer}} as you: run commands, open and change files, and use your connected accounts.",
+      "descriptionMany": "They will be able to ask {{name}} from {{place}} and control it remotely: start, steer, approve and stop its work, using its access on {{computer}}.",
+      "descriptionOne": "{{person}} will be able to ask {{name}} from {{place}} and control it remotely: start, steer, approve and stop its work, using its access on {{computer}}.",
       "executionComputer": "the computer this agent runs on",
       "fixAsk": "Start new conversations in Ask for approval",
       "fixAskAction": "Switch",
@@ -1672,6 +1678,7 @@
       "reachPermissionUnknown": "New conversations start from your chat permission setting",
       "reachSlack": "Post in Slack as {{name}}",
       "reject": "Reject",
+      "removeAnyTime": "You can remove them from Who can ask at any time.",
       "separateBot": "A separate bot for the team gets its own permission, Google switch and tools. It still runs on {{computer}} as you.",
       "summaryMany": "You and {{count}} other people can ask {{name}}.",
       "summaryOne": "You and {{person}} can ask {{name}}.",
@@ -1686,6 +1693,7 @@
       "undo": "Undo",
       "whoCanAsk": "Who can ask {{name}}",
       "whoeverAskedApproves": "If it asks, whoever asked can approve.",
+      "yourAccess": "Their requests use your access, not their own. Anything {{name}} can do {{there}}, they can ask it to do.",
       "yourComputer": "your computer"
     },
     "accessRequest": {
@@ -2239,6 +2247,7 @@
         "reports": "Here, before each meeting",
         "watches": "Your calendar"
       },
+      "olderHost": "{{host}} runs an older Orca, so this template’s skills and schedules won’t be added. Update Orca there to get them, or create the bot with just its instructions.",
       "oncall-handoff": {
         "does": "Summarizes the week’s alerts and incidents, and lists open follow-ups.",
         "example1": "12 alerts, 2 incidents. Disk alert on cell-3 fired 5 times.",
@@ -2256,6 +2265,7 @@
         },
         "watches": "Your alert channel and incident issues"
       },
+      "originTemplateNamed": "From the {{template}} template",
       "pr-review": {
         "does": "Reviews each one and lists risky changes and missing tests, with file and line.",
         "events": {
@@ -2460,8 +2470,10 @@
         "sshHostDisconnected": "This page is no longer connected through its SSH host. Reconnect and try again."
       },
       "notice": {
-        "importedCount_one": "Imported {{countLabel}} cookie",
-        "importedCount_other": "Imported {{countLabel}} cookies"
+        "importedMore_one": "Imported {{count}} cookie for {{domains}} +{{more}} more. Reload the page to use them.",
+        "importedMore_other": "Imported {{count}} cookies for {{domains}} +{{more}} more. Reload the page to use them.",
+        "imported_one": "Imported {{count}} cookie for {{domains}}. Reload the page to use them.",
+        "imported_other": "Imported {{count}} cookies for {{domains}}. Reload the page to use them."
       }
     },
     "loadFailure": {
@@ -3336,8 +3348,6 @@
     },
     "notes": {
       "sendButton": {
-        "clearPageNotes_one": "Clear {{count}} note from this page?",
-        "clearPageNotes_other": "Clear {{count}} notes from this page?",
         "sendCommentsToAgent_one": "Send {{count}} comment to an agent",
         "sendCommentsToAgent_other": "Send {{count}} comments to an agent",
         "sendComments_one": "Send {{count}} comment",

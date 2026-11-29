@@ -23,7 +23,11 @@ export async function uploadPeerMailBuffer(
     byteLength: buffer.byteLength
   })) as AgentSessionAttachmentUploadStartResult
   try {
-    for (let offset = 0; offset < buffer.byteLength; offset += AGENT_SESSION_ATTACHMENT_CHUNK_BYTES) {
+    for (
+      let offset = 0;
+      offset < buffer.byteLength;
+      offset += AGENT_SESSION_ATTACHMENT_CHUNK_BYTES
+    ) {
       const slice = buffer.subarray(offset, offset + AGENT_SESSION_ATTACHMENT_CHUNK_BYTES)
       await call('agentSessionAttachment.uploadAppend', {
         uploadId,

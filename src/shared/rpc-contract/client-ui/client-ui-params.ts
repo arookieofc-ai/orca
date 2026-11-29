@@ -18,9 +18,9 @@ import {
   ACTIVITY_GROUP_BY_VALUES,
   THREAD_READ_FILTER_VALUES
 } from '../../agent-status/presentation/agents-view-thread-filters'
-import { isReleaseChannel } from '../../updater/release-channel'
-import type { ReleaseChannel } from '../../updater/release-channel'
+import { isReleaseChannel, type ReleaseChannel } from '../../updater/release-channel'
 import { ClientUiWorkspaceFilterFields } from './client-ui-workspace-filter-fields-params'
+import { ClientUiOneShotDismissalFields } from './client-ui-one-shot-dismissal-fields-params'
 import { TaskResumeState } from './task-resume-state-params'
 import { WorkspaceCleanup } from '../workspace-cleanup/workspace-cleanup-ui-params'
 import { omitUndefinedValues, tolerateUnknownValues } from './ui-update-value-tolerance-params'
@@ -110,7 +110,11 @@ export const TopLevelViewSchema = lazyZodSchema(() =>
       // Bot templates was a view before it became a dialog; an older peer can still send it.
       'botTemplates',
       'artifacts',
-      'mobile'
+      'workbench',
+      'mobile',
+      'rooms',
+      'web-bots',
+      'node-relay'
     ])
     .transform((view) => (view === 'botTemplates' ? 'terminal' : view))
 )
@@ -278,24 +282,7 @@ export const UiUpdateFields = lazyZodSchema(() =>
       trustedOrcaHooks: z.record(z.string(), z.unknown()).optional(),
       setupScriptPromptDismissedRepoIds: StringArray.optional(),
       // Declare renderer one-shot dismissals to avoid whole-payload rejections for paired clients.
-      setupGuideSidebarDismissed: z.boolean().optional(),
-      setupGuideBrowserMilestoneMigrated: z.boolean().optional(),
-      setupGuideBrowserMilestoneLegacyComplete: z.boolean().optional(),
-      browserImportHintHidden: z.boolean().optional(),
-      mobileEmulatorTabIntroDismissed: z.boolean().optional(),
-      mobileEmulatorAgentSetupDismissed: z.boolean().optional(),
-      projectOrderManualDefaultNoticeDismissed: z.boolean().optional(),
-      usagePercentageDisplayChangeNoticeDismissed: z.boolean().optional(),
-      statusBarCompactChangeNoticeDismissed: z.boolean().optional(),
-      usageEmptyStateDismissed: z.boolean().optional(),
-      pluginsAlphaNoticeDismissed: z.boolean().optional(),
-      codexTerminalServerIsolationNoticeSeen: z.boolean().optional(),
-      codexSharedSettingsNoticeSeen: z.boolean().optional(),
-      worktreeCardsUpdateNoticeSeen: z.boolean().optional(),
-      worktreeCardsIntroNoticeSeen: z.boolean().optional(),
-      speechModelUpdateNoticeSeen: z.boolean().optional(),
-      claudeDiffPanelNoticeSeen: z.boolean().optional(),
-      claudeAccountSignInNoticeSeen: z.boolean().optional(),
+      ...ClientUiOneShotDismissalFields,
       petVisible: z.boolean().optional(),
       petId: z.string().optional(),
       customPets: UnknownRecordArray.optional(),

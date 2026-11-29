@@ -24,7 +24,6 @@ vi.mock('node:os', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   homedir: () => osHome.dir
 }))
-vi.mock('electron', () => ({ app: { getPath: () => testState.dir } }))
 vi.mock('../ssh/config/ssh-config-parser', () => ({
   loadUserSshConfig: vi.fn(() => []),
   sshConfigHostsToTargets: vi.fn(() => [])

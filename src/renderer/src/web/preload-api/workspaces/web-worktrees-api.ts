@@ -277,6 +277,9 @@ export function createWorktreesApi(): NonNullable<Partial<PreloadApi>['worktrees
       outcome: { kind: 'ineligible', reason: 'unavailable' },
       finishedAt: Date.now()
     }),
+    // Why: nothing here started an attempt, so nothing can be dismissed or awaited.
+    dismissBranchAutoRename: async () => ({ dismissed: false }),
+    waitBranchAutoRenameAttempt: async () => null,
     onBranchAutoRenameAttempt: () => noopUnsubscribe,
     onChanged: () => noopUnsubscribe,
     onGitStatusMetadataChanged: () => noopUnsubscribe,

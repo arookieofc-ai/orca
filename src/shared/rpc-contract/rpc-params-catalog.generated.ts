@@ -23,7 +23,6 @@ import {
 import { BotOfferAnswerParams } from '../bots/bot-offer-answers'
 import {
   BrowserClientFileChannelAbortParams,
-  BrowserClientFileChannelBeginParams,
   BrowserClientFileChannelReadParams,
   BrowserClientFileChannelWriteParams
 } from '../browser/client-hosting/browser-client-file-channel-protocol'
@@ -36,11 +35,6 @@ import {
 import { BrowserClientHostRequestResultParams } from '../browser/client-hosting/browser-client-host-request-protocol'
 import { BrowserClientPageMetadataParams } from '../browser/client-hosting/browser-client-page-metadata-protocol'
 import { BrowserPageInitializationActionParams } from '../browser/client-hosting/browser-page-initialization-action'
-import {
-  DesktopBrowserBridgeDownloadAbortParams,
-  DesktopBrowserBridgeDownloadWriteParams,
-  DesktopBrowserBridgeFileReadParams
-} from '../browser/client-hosting/desktop-browser-bridge-file-transfer-protocol'
 import {
   DesktopBrowserBridgeAttachParams,
   DesktopBrowserBridgeResultChunkParams,
@@ -263,27 +257,9 @@ import {
   BotToolsSetHostMcpServers
 } from './bots-tools-params'
 import { BotWorkForget, BotWorkList } from './bots-work-params'
-import {
-  AudioMuted,
-  CertificateProceed,
-  FindInPage,
-  PageMenuImage,
-  PageMenuWord,
-  PageZoom,
-  ReadImage,
-  Reload,
-  SiteColorScheme
-} from './browser/browser-core-params'
+import { CertificateProceed } from './browser/browser-core-params'
 import { ExtensionList, ExtensionReload } from './browser/browser-extension-params'
-import { DropFiles, MouseClick } from './browser/browser-extras-params'
-import {
-  GrabAwait,
-  GrabCancel,
-  GrabCaptureSelection,
-  GrabPickedPresent,
-  GrabSetMode,
-  GrabViewportBridge
-} from './browser/browser-grab-params'
+import { MouseClick } from './browser/browser-extras-params'
 import { BrowserIdentitySet, ProfileCreate } from './browser/browser-identity-params'
 import {
   Check,
@@ -1496,7 +1472,6 @@ export const RPC_PARAMS_BY_METHOD = {
   'bots.update': BotUpdate,
   'bots.work.forget': BotWorkForget,
   'bots.work.list': BotWorkList,
-  'browser.addWordToDictionary': PageMenuWord,
   'browser.back': ExpectUrlBrowserTarget,
   'browser.capture.start': BrowserTarget,
   'browser.capture.stop': BrowserTarget,
@@ -1508,7 +1483,6 @@ export const RPC_PARAMS_BY_METHOD = {
   'browser.clientHost.commandResult': BrowserClientHostCommandResultParams,
   'browser.clientHost.commandResultChunk': BrowserClientHostCommandResultChunkParams,
   'browser.clientHost.fileChannel.abort': BrowserClientFileChannelAbortParams,
-  'browser.clientHost.fileChannel.begin': BrowserClientFileChannelBeginParams,
   'browser.clientHost.fileChannel.read': BrowserClientFileChannelReadParams,
   'browser.clientHost.fileChannel.write': BrowserClientFileChannelWriteParams,
   'browser.clientHost.pageMetadata': BrowserClientPageMetadataParams,
@@ -1525,28 +1499,18 @@ export const RPC_PARAMS_BY_METHOD = {
   'browser.dialogDismiss': ExpectUrlBrowserTarget,
   'browser.download': SelectorPath,
   'browser.drag': Drag,
-  'browser.dropFiles': DropFiles,
   'browser.eval': Eval,
   'browser.exec': Exec,
   'browser.extensionList': ExtensionList,
   'browser.extensionReload': ExtensionReload,
   'browser.fill': Fill,
   'browser.find': Find,
-  'browser.findInPage': FindInPage,
   'browser.focus': Element,
   'browser.forward': ExpectUrlBrowserTarget,
   'browser.fullScreenshot': FullScreenshot,
   'browser.geolocation': Geolocation,
   'browser.get': Get,
   'browser.goto': Goto,
-  'browser.grab.await': GrabAwait,
-  'browser.grab.cancel': GrabCancel,
-  'browser.grab.captureSelection': GrabCaptureSelection,
-  'browser.grab.extractHover': BrowserTarget,
-  'browser.grab.pickedPresent': GrabPickedPresent,
-  'browser.grab.setMode': GrabSetMode,
-  'browser.grab.viewportBridge': GrabViewportBridge,
-  'browser.grab.watch': BrowserTarget,
   'browser.highlight': Highlight,
   'browser.hover': Element,
   'browser.identity.get': null,
@@ -1565,7 +1529,6 @@ export const RPC_PARAMS_BY_METHOD = {
   'browser.network': LimitParam,
   'browser.openUrl': BrowserOpenUrlParams,
   'browser.pdf': BrowserTarget,
-  'browser.profileClearCookies': ProfileClearCookies,
   'browser.profileClearDefaultCookies': null,
   'browser.profileClearGoogleCookies': ProfileClearCookies,
   'browser.profileCreate': ProfileCreate,
@@ -1573,10 +1536,7 @@ export const RPC_PARAMS_BY_METHOD = {
   'browser.profileDetectBrowsers': null,
   'browser.profileImportFromBrowser': ProfileImportFromBrowser,
   'browser.profileList': null,
-  'browser.readImage': ReadImage,
-  'browser.reload': Reload,
-  'browser.replaceMisspelling': PageMenuWord,
-  'browser.saveImage': PageMenuImage,
+  'browser.reload': ExpectUrlBrowserTarget,
   'browser.screencast': Screencast,
   'browser.screencast.ack': ScreencastAck,
   'browser.screencast.unsubscribe': ScreencastUnsubscribe,
@@ -1585,17 +1545,12 @@ export const RPC_PARAMS_BY_METHOD = {
   'browser.scrollIntoView': Element,
   'browser.select': Select,
   'browser.selectAll': Element,
-  'browser.setAudioMuted': AudioMuted,
   'browser.setCredentials': SetCredentials,
   'browser.setDevice': SetDevice,
   'browser.setHeaders': SetHeaders,
   'browser.setMedia': SetMedia,
   'browser.setOffline': SetOffline,
-  'browser.setSiteColorScheme': SiteColorScheme,
-  'browser.siteDisplay': BrowserTarget,
   'browser.snapshot': Snapshot,
-  'browser.stop': BrowserTarget,
-  'browser.stopFindInPage': BrowserTarget,
   'browser.storage.local.clear': ExpectUrlBrowserTarget,
   'browser.storage.local.get': StorageKey,
   'browser.storage.local.set': StorageKeyValue,
@@ -1616,7 +1571,6 @@ export const RPC_PARAMS_BY_METHOD = {
   'browser.upload': Upload,
   'browser.viewport': Viewport,
   'browser.wait': Wait,
-  'browser.zoom': PageZoom,
   'clipboard.abortImageUpload': AbortImageUpload,
   'clipboard.appendImageUploadChunk': AppendImageUploadChunk,
   'clipboard.commitImageUpload': CommitImageUpload,
@@ -1649,9 +1603,6 @@ export const RPC_PARAMS_BY_METHOD = {
   'connector.wakeReplyPlace': ConnectorWakeReplyPlace,
   'desktop.openWindowInBackground': null,
   'desktopBrowserBridge.attach': DesktopBrowserBridgeAttachParams,
-  'desktopBrowserBridge.downloadAbort': DesktopBrowserBridgeDownloadAbortParams,
-  'desktopBrowserBridge.downloadWrite': DesktopBrowserBridgeDownloadWriteParams,
-  'desktopBrowserBridge.fileRead': DesktopBrowserBridgeFileReadParams,
   'desktopBrowserBridge.result': DesktopBrowserBridgeResultParams,
   'desktopBrowserBridge.resultChunk': DesktopBrowserBridgeResultChunkParams,
   'diagnostics.memory': null,
@@ -1671,7 +1622,6 @@ export const RPC_PARAMS_BY_METHOD = {
   'emulator.permissions': PermissionsParams,
   'emulator.rotate': RotateParams,
   'emulator.shutdown': ShutdownParams,
-  'emulator.syncKeyboardLayout': ListParams,
   'emulator.tap': TapParams,
   'emulator.type': TypeParams,
   'emulator.unregisterActive': EmulatorUnregisterActiveParams,

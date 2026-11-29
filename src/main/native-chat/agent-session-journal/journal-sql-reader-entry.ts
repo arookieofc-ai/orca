@@ -7,12 +7,12 @@ import Database from '../../sqlite/sync-database'
 import { journalSqlFailure, journalSqlSourceFailure } from './journal-sql-failure'
 import type { JournalSqlReaderRequest, JournalSqlReaderReply } from './journal-sql-reader-protocol'
 import { prepareJournalDomainImport, type JournalDomainImport } from './journal-domain-import'
+import { prepareEmptyConversion } from './journal-empty-conversion-prepare'
 import { readJournalSqlDatabase } from './journal-sql-database-read'
 import { readJournalSqlPoint } from './journal-sql-point-read'
 import { readJournalDomainHistoryFrame } from './journal-domain-history-page'
 import { journalDomainImportState } from './journal-domain-import-rows'
 import {
-  journalLegacyChatRevision,
   journalLegacyConversionSource,
   openJournalLegacySource
 } from './database/journal-legacy-source'
@@ -294,42 +294,5 @@ function closeReader(): void {
     original = undefined
     db = undefined
     port.close()
-  }
-}
-
-/** Preserve empty saved epochs independently of legacy-source retirement. */
-function prepareEmptyConversion(
-  source: Database.Database,
-  sessionId: string
-): JournalDomainImport | null {
-  const session = source
-    .prepare('SELECT workspace_id,epoch FROM journal_sessions WHERE session_id=?')
-    .get(sessionId)
-  if (!session) {
-    return null
-  }
-  for (const table of ['journal_rows', 'queued_messages', 'journal_outcome_epochs']) {
-    if (source.prepare(`SELECT 1 FROM ${table} WHERE session_id=? LIMIT 1`).get(sessionId)) {
-      return null
-    }
-  }
-  return {
-    sessionId,
-    workspaceId: String(session.workspace_id),
-    epoch: String(session.epoch),
-    sourceRevision: journalLegacyChatRevision(source, sessionId),
-    head: {
-      lastSequence: 0,
-      highestFence: 0,
-      contextBoundary: 0,
-      lastActivityAt: 0,
-      derivedTurnItemId: null,
-      historyOrigin: null,
-      queueFailureBoundary: 0,
-      queuePauseMarks: { latestStop: null, resumedSequence: 0, reopenedSequence: 0 }
-    },
-    pages: (function* () {
-      yield* []
-    })()
   }
 }

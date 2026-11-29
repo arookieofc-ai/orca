@@ -16,6 +16,10 @@ type PageCloseActions = Pick<
   | 'closeSpacePage'
   | 'closeMobilePage'
   | 'closePluginsPage'
+  | 'closeWorkbenchPage'
+  | 'closeRoomsPage'
+  | 'closeWebBotsPage'
+  | 'closeNodeRelayPage'
 >
 
 /** The store API the rail navigates through (the real `useAppStore`, or a fake in tests). */
@@ -33,7 +37,11 @@ const CLOSE_PAGE: Record<Exclude<UISlice['activeView'], 'terminal'>, keyof PageC
   activity: 'closeActivityPage',
   space: 'closeSpacePage',
   mobile: 'closeMobilePage',
-  plugins: 'closePluginsPage'
+  plugins: 'closePluginsPage',
+  'node-relay': 'closeNodeRelayPage',
+  rooms: 'closeRoomsPage',
+  'web-bots': 'closeWebBotsPage',
+  workbench: 'closeWorkbenchPage'
 }
 
 /** Nearest earlier entry that is a live workspace (folder workspaces included), never a page view. */

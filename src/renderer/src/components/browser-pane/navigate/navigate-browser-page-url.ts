@@ -1,6 +1,5 @@
 import type { BrowserWebviewElement } from '../../../../../shared/desktop-api/browser-webview-element'
 import { issueBrowserGuestNavigation } from '../host-guest/metadata/browser-guest-metadata-cache'
-import { queueKagiPrivateInitialNavigation } from '@/lib/kagi-private-initial-navigation'
 import { detectLanguage } from '../../../../../shared/editor-language/editor-language-detect'
 import { getConnectionId } from '@/lib/workspace/ownership/connection-context'
 import {
@@ -85,10 +84,6 @@ export function navigateBrowserPageToUrl({
     recoveryNavigationValidationRef.current = recoveryLoadError
       ? { committed: false, started: false, targetUrl: normalizedBrowserModelUrl }
       : null
-    if (webview.dataset.orcaAttachWaiting) {
-      queueKagiPrivateInitialNavigation(browserTabId, targetUrl)
-      webview.dataset.orcaAttachRequestedUrl = normalizedBrowserModelUrl
-    }
     issueBrowserGuestNavigation(webview, () => {
       webview.src = targetUrl
     })

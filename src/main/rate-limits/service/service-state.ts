@@ -52,6 +52,10 @@ export abstract class RateLimitServiceState {
   // Async Keychain/desktop DB probing belongs in fetch cycles, never synchronous construction.
   protected cursorAuthConfigured = false
   protected openCodeGoApiKeyConfigured = false
+  // Secret-at-rest presence is probed by fetch cycles; getState stays synchronous.
+  protected miniMaxCookieConfigured = false
+  protected miniMaxApiKeyConfigured = false
+  protected zcodePlanApiKeyConfigured = false
   protected pollInterval: number = DEFAULT_POLL_MS
   protected timer: ReturnType<typeof setInterval> | null = null
   protected deferredStartupRefreshTimer: ReturnType<typeof setTimeout> | null = null
@@ -130,9 +134,13 @@ export abstract class RateLimitServiceState {
     wslDistro: null
   }
   protected openCodeGoConfigResolver: (() => OpenCodeGoRateLimitConfig) | null = null
-  protected openCodeGoApiKeyResolver: (() => string | null) | null = null
-  protected miniMaxConfigResolver: (() => MiniMaxRateLimitConfig) | null = null
-  protected zcodePlanConfigResolver: (() => ZcodePlanRateLimitConfig) | null = null
+  protected openCodeGoApiKeyResolver: (() => string | null | Promise<string | null>) | null = null
+  protected miniMaxConfigResolver:
+    | (() => MiniMaxRateLimitConfig | Promise<MiniMaxRateLimitConfig>)
+    | null = null
+  protected zcodePlanConfigResolver:
+    | (() => ZcodePlanRateLimitConfig | Promise<ZcodePlanRateLimitConfig>)
+    | null = null
   protected geminiCliOAuthEnabledResolver: GeminiCliOAuthEnabledResolver | null = null
   protected claudeOAuthUsageEnabledResolver: ClaudeOAuthUsageEnabledResolver | null = null
   protected antigravityUsageEnabledResolver: AntigravityUsageEnabledResolver | null = null
@@ -211,6 +219,10 @@ export abstract class RateLimitServiceState {
   protected updateState(next: InternalRateLimitState): void {
     this.state = next
     this.pushToRenderer()
+  }
+
+  getAccountRefreshGenerations(): readonly [claude: number, codex: number] {
+    return [this.claudeFetchGeneration, this.codexFetchGeneration]
   }
 
   protected pushToRenderer(): void {

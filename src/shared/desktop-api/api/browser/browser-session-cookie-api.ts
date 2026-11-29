@@ -32,4 +32,6 @@ export type BrowserSessionCookieApi = {
     sshTargetId: string
     profileId: string
   }) => Promise<boolean>
+  /** Clears the default partition's jar; the Tauri client keeps one jar for pages without a profile. */
+  sessionClearDefaultCookies: () => Promise<boolean>
 }

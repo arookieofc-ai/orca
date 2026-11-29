@@ -57,63 +57,6 @@ const GLOBAL_FORCE_PREFIXES = [
 
 const GLOBAL_FORCE_FILES = new Set(['package.json', 'pnpm-lock.yaml'])
 
-const GIT_COMPAT_PREFIXES = [
-  '.github/actions/prepare-git-compatibility/',
-  'src/shared/terminal/pty/lifecycle/git-bash-console-capacity',
-  'src/shared/git/',
-  'src/shared/worktree/hosted-review/review-head-tracking-ref',
-  'src/shared/worktree/base-refs/local-base-branch-fast-forward',
-  'src/main/git/',
-  'config/scripts/git-binary-compatibility'
-]
-
-// Scope real Codex contract to read-repair/transport plus wrapper --no-daemon, project trust and hook approvals in managed/user homes.
-const CODEX_INDEX_HEAL_CONTRACT_PREFIXES = [
-  'src/main/codex/trust/hooks/codex-hook-trust-',
-  'src/main/codex/trust/grants/codex-hook-trust-',
-  'src/main/codex/trust/hooks/codex-hook-approval-first-write',
-  'src/main/codex/trust/hooks/codex-hook-hash-lookup',
-  'src/main/codex/trust/hooks/codex-hook-orca-approvals',
-  'src/main/codex/hooks/reconciliation/codex-hook-reconcile',
-  'src/main/codex/hooks/installation/codex-hook-local-install',
-  'src/main/codex/trust/hooks/codex-hook-user-mirroring',
-  'src/main/codex/hooks/reconciliation/codex-real-home-hook-',
-  'src/main/codex/hooks/definitions/codex-real-home-hook-',
-  'src/main/codex/hooks/reconciliation/codex-real-home-hooks-json',
-  'src/main/codex/trust/hooks/codex-user-hook-trust-moves',
-  'src/main/codex/hooks/definitions/codex-hook-definition',
-  'src/main/codex/hooks/definitions/codex-hook-command-form',
-  'src/main/codex/hooks/definitions/codex-hook-identity',
-  'src/main/codex/app-server/codex-app-server-client',
-  'src/main/codex/trust/identity/codex-trust-identity',
-  'src/main/codex/trust/toml/config-toml-hook-trust-',
-  'src/main/codex/configuration/toml/config-toml-key-path',
-  'src/main/agent-hooks/installation/commands/posix-hook-command',
-  'src/main/agent-hooks/installation/scripts/hook-post-command',
-  'src/main/codex-cli/codex-read-only-app-server-args',
-  'src/main/agent-launch/trust/agent-trust-presets',
-  'src/main/codex/trust/toml/config-toml-trust',
-  'src/main/pty/shell-startup/codex-shell-launch-preflight',
-  'src/shared/shell/launch/agents/codex-shell-function',
-  'src/main/codex/history/index/codex-index-heal-binary-contract',
-  'src/main/codex/history/index/codex-session-index-heal',
-  'src/main/codex/app-server/codex-app-server-session',
-  'src/main/codex/history/index/codex-state-db',
-  'src/main/sqlite/sync-database',
-  'src/main/codex/app-server/codex-app-server-capability-signal',
-  'src/main/provider-process/provider-process-exit-deadline',
-  'src/main/provider-process/provider-process-launch',
-  'src/main/provider-process/provider-record-reader',
-  'src/main/codex/history/backfill/codex-session-backfill',
-  'src/main/codex/history/index/codex-session-index-heal-state',
-  'src/main/codex-cli/command',
-  'src/main/windows/windows-command-paths',
-  'src/main/windows/windows-directory-acl',
-  'src/main/filesystem/permission-errors',
-  'src/shared/shell/command-resolution/node-cli-command-resolution',
-  'src/shared/shell/launch/windows-batch-spawn'
-]
-
 const ORCAD_BROWSER_PREFIXES = [
   'src/main/orcad/browser-providers/chromium/external-chromium-',
   'src/main/orcad/browser-providers/orcad-browser-provider',

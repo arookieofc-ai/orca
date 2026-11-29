@@ -5,17 +5,6 @@ import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { AutomationService } from './automation-service'
 
-vi.mock('electron', () => ({
-  app: {
-    getPath: () => testState.dir
-  },
-  safeStorage: {
-    isEncryptionAvailable: () => true,
-    encryptString: (plaintext: string) => Buffer.from(`encrypted:${plaintext}`, 'utf-8'),
-    decryptString: (ciphertext: Buffer) => ciphertext.toString('utf-8').slice('encrypted:'.length)
-  }
-}))
-
 const TICK_MS = 60_000
 
 describe('a scheduler pass that outlasts the tick', () => {

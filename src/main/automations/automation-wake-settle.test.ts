@@ -8,17 +8,6 @@ import { AutomationService } from './automation-service'
 import { createAwakeClock, type AwakeClock } from '../power/awake-clock'
 import { automationSystemSettled } from './dispatch/automation-wake-settle'
 
-vi.mock('electron', () => ({
-  app: {
-    getPath: () => testState.dir
-  },
-  safeStorage: {
-    isEncryptionAvailable: () => true,
-    encryptString: (plaintext: string) => Buffer.from(`encrypted:${plaintext}`, 'utf-8'),
-    decryptString: (ciphertext: Buffer) => ciphertext.toString('utf-8').slice('encrypted:'.length)
-  }
-}))
-
 const TICK_MS = 60_000
 
 const makeRepo = (): Repo => ({

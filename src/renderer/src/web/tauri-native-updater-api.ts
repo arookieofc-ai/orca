@@ -90,6 +90,8 @@ export function createTauriNativeUpdaterApi(): NativeUpdaterApi | undefined {
       listenNative<NativeUpdaterStatus>('updater:status', (status) => {
         callback(mapNativeUpdaterStatus(status))
       }),
+    // The Tauri build hides a required update's nudge instead of scheduling it to return.
+    snoozeRequiredUpdate: async () => {},
     onClearDismissal: () => () => {}
   }
 }

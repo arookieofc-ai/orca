@@ -1,5 +1,4 @@
 import { rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   createBoundRun,
@@ -20,12 +19,6 @@ const host = vi.hoisted((): { platform: NodeJS.Platform } => ({ platform: 'darwi
 
 vi.mock('../../../terminal/input/pty-write-host-platform', () => ({
   resolvePtyWriteHostPlatform: () => host.platform
-}))
-vi.mock('electron', () => ({
-  app: { getPath: vi.fn(() => tmpdir()), isPackaged: false },
-  BrowserWindow: { fromId: vi.fn(() => null) },
-  ipcMain: { on: vi.fn(), removeListener: vi.fn() },
-  webContents: { fromId: vi.fn(() => null) }
 }))
 
 /** Ms from the notice's write to its Enter, and the notice's length, for an idle Codex on a `platform` host. */

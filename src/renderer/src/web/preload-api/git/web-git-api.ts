@@ -1,5 +1,6 @@
 import { createGitCommitActionsApi } from './web-git-commit-actions-api'
 import { createGitHistoryApi } from './web-git-history-api'
+import { createGitRebaseActionsApi } from './web-git-rebase-actions-api'
 import type { PreloadApi } from '../../../../../shared/desktop-api/api-types'
 import { callAbortableRuntimeEnvironment } from '../../../runtime/rpc/calls/abortable-runtime-environment-call'
 import { toRuntimeWorktreeSelector } from '../../../runtime/rpc/targets/runtime-worktree-selector'
@@ -122,6 +123,7 @@ export function createGitApi(): NonNullable<Partial<PreloadApi>['git']> {
         worktree: toRuntimeWorktreeSelector(worktree.id)
       })
     },
+    ...createGitRebaseActionsApi(),
     diff: async ({ worktreePath, filePath, staged, compareAgainstHead, oldPath }) => {
       const file = await resolveRuntimeFilePath(filePath, worktreePath)
       return callRuntimeResult('git.diff', {
@@ -192,13 +194,6 @@ export function createGitApi(): NonNullable<Partial<PreloadApi>['git']> {
       await callRuntimeResult('git.fastForward', {
         worktree: toRuntimeWorktreeSelector(worktree.id),
         pushTarget
-      })
-    },
-    rebaseFromBase: async ({ worktreePath, baseRef }) => {
-      const worktree = await resolveRuntimeWorktreeByPath(worktreePath)
-      await callRuntimeResult('git.rebaseFromBase', {
-        worktree: toRuntimeWorktreeSelector(worktree.id),
-        baseRef
       })
     },
     branchDiff: async ({ worktreePath, filePath, compare, oldPath }) => {

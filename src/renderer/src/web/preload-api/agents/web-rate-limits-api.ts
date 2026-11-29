@@ -149,8 +149,6 @@ export function createRateLimitsApi(): NonNullable<Partial<PreloadApi>['rateLimi
   return {
     get: () => readRateLimits(false),
     refresh,
-    // The server keeps polling while this stream is subscribed.
-    refreshOnOwnerReturn: async () => {},
     refreshCodexForTarget: refresh,
     // Why: redemption is desktop-only; report the safe no-credit outcome with the server's usage.
     consumeCodexResetCredit: async () => ({
@@ -161,7 +159,9 @@ export function createRateLimitsApi(): NonNullable<Partial<PreloadApi>['rateLimi
     fetchInactiveClaudeAccounts: refreshInactive,
     fetchInactiveCodexAccounts: refreshInactive,
     refreshGrok: refresh,
-    // Why: the server's snapshot is its own fetch target, never a WSL distro's, so fail closed (#42644).
+    // Why: only a desktop host's own main process refreshes when its owner returns, and reads a
+    // runtime target's usage; the browser client refreshes through the server's stream instead.
+    refreshOnOwnerReturn: async () => {},
     readUsageForRuntimeTarget: async () => null,
     onUpdate: (callback) => {
       listeners.add(callback)

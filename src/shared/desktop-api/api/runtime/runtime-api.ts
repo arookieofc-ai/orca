@@ -8,6 +8,7 @@ import type {
   CrewSubscriptionSetupResult
 } from '../../../remote-runtime/host-catalog/runtime-environment-subscription-setup'
 import type { ManagedOrcadPreloadApi } from './managed-orcad-api'
+import type { RuntimeEnvironmentPortForwardsApi } from '../../../remote-runtime/host-catalog/runtime-environment-port-forward-channel'
 import type { WslHostsPreloadApi } from '../wsl/wsl-hosts-api'
 import type { RuntimeHostStatusSnapshot } from '../../../remote-runtime/host-status/runtime-host-status'
 import type {
@@ -107,6 +108,8 @@ export type RuntimeApi = {
     desktopCreatedChatIds?: () => Promise<string[]>
     getStatusSnapshots: () => Promise<RuntimeHostStatusSnapshot[]>
     onStatusChanged: (callback: (snapshot: RuntimeHostStatusSnapshot) => void) => () => void
+    /** Absent in clients that cannot forward a paired server's ports; callers report the feature as unavailable. */
+    portForwards?: RuntimeEnvironmentPortForwardsApi
     // Absent in the web client, whose catalog lives in the browser rather than a CLI-editable file.
     onCatalogChanged?: (callback: () => void) => () => void
     list: () => Promise<PublicKnownRuntimeEnvironment[]>

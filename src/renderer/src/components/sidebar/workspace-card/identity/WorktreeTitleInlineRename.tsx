@@ -65,6 +65,7 @@ export function WorktreeTitleInlineRename({
 }: WorktreeTitleInlineRenameProps): React.JSX.Element {
   const t = useTranslate()
   const editingRef = useRef(false)
+  const titleElementRef = useRef<HTMLSpanElement | null>(null)
   const titleResizeObserverRef = useRef<ResizeObserver | null>(null)
   const removeTitleResizeListenerRef = useRef<(() => void) | null>(null)
   const [editing, setEditing] = useState(false)
@@ -82,6 +83,8 @@ export function WorktreeTitleInlineRename({
       removeTitleResizeListenerRef.current?.()
       removeTitleResizeListenerRef.current = null
 
+      // Track rendered-root attachment so hover scrolling reads the span that is on screen.
+      titleElementRef.current = node
       // Wrapped titles cannot truncate; skip measurements and observers that would only churn unused state.
       if (!node || editingRef.current || wrapTitle) {
         measureTitleTruncated(null)

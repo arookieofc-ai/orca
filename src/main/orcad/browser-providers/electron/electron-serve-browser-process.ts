@@ -1,11 +1,13 @@
-import { BROWSER_EXPECT_URL_RUNTIME_CAPABILITY } from '../../../../shared/browser/runtime/browser-runtime-capabilities'
+import {
+  BROWSER_EXPECT_URL_RUNTIME_CAPABILITY,
+  BROWSER_GOOGLE_COOKIE_CLEAR_CAPABILITY
+} from '../../../../shared/browser/runtime/browser-runtime-capabilities'
 import {
   BROWSER_EXPECT_URL_UNSUPPORTED_CODE,
   BrowserExpectedUrlMismatch
 } from '../../../../shared/browser/client-hosting/browser-expected-url'
 import { browserExpectedUrlMismatchError } from '../../../browser/cdp/input/browser-expected-page-url'
 import { setTimeout as delay } from 'node:timers/promises'
-import { z } from 'zod'
 import { BrowserError } from '../../../browser/browser-error'
 import type { RuntimeBrowserCommandHost } from '../../../runtime/browser/commands/browser-command-contracts'
 import type { RuntimeBrowserCommands } from '../../../runtime/browser/commands/browser-commands'
@@ -30,20 +32,15 @@ import {
 } from './electron-sidecar-profile'
 import {
   ElectronSidecarTabRegistry,
-  ElectronSidecarTabSchema,
   type ElectronSidecarPage
 } from './electron-sidecar-tab-registry'
+import * as SidecarResults from './electron-sidecar-result-schemas'
 import {
   electronSidecarRuntimeMethodName,
   TARGETLESS_BROWSER_METHODS
 } from './electron-sidecar-method-routing'
 
 const START_TIMEOUT_MS = 120_000
-type SidecarRequest = (method: string, params: unknown) => Promise<unknown>
-const BrowserPageResult = z.object({ browserPageId: z.string() }).passthrough()
-const BrowserCloseResult = z.object({ closed: z.boolean() }).passthrough()
-const BrowserTabListResult = z.object({ tabs: z.array(ElectronSidecarTabSchema) }).passthrough()
-const RuntimeStatusResult = z.object({ capabilities: z.array(z.string()).optional() }).passthrough()
 
 export class ElectronServeBrowserProcess {
   private child: ReturnType<typeof spawnProcess> | null = null
@@ -107,7 +104,7 @@ export class ElectronServeBrowserProcess {
       const metadata = readRuntimeMetadata(userDataPath)
       if (metadata) {
         try {
-          const status = RuntimeStatusResult.parse(
+          const status = SidecarResults.RuntimeStatusResult.parse(
             await this.request(metadata, 'status.get', undefined, 5_000)
           )
           signal?.throwIfAborted()
@@ -149,13 +146,11 @@ export class ElectronServeBrowserProcess {
       }
     })
   }
-  /** Requests to the running sidecar, when it advertises `capability` (on a kept profile). */
-  sidecarWith(capability: string, { persistent = false } = {}): SidecarRequest | null {
-    const kept = !persistent || this.sidecarProfile?.persistent === true
-    const { metadata } = this
-    return metadata && kept && this.isAvailable() && this.sidecarCapabilities.includes(capability)
-      ? (method, params) => this.request(metadata, method, params)
-      : null
+  supportsGoogleCookieClear(): boolean {
+    return (
+      this.isAvailable() &&
+      this.sidecarCapabilities.includes(BROWSER_GOOGLE_COOKIE_CLEAR_CAPABILITY)
+    )
   }
 
   isAvailable(): boolean {
@@ -286,16 +281,16 @@ export class ElectronServeBrowserProcess {
       throw mismatch?.success ? browserExpectedUrlMismatchError(mismatch.data) : error
     }
     if (method === 'browserTabCreate') {
-      const created = BrowserPageResult.parse(result)
+      const created = SidecarResults.BrowserPageResult.parse(result)
       const page = this.tabs.register(created.browserPageId, requestedPageId, worktreeId)
       return { ...created, browserPageId: page.publicPageId }
     }
     if (method === 'browserTabList') {
-      const listed = BrowserTabListResult.parse(result)
+      const listed = SidecarResults.BrowserTabListResult.parse(result)
       return { ...listed, tabs: this.tabs.reconcileTabs(listed.tabs, worktreeId) }
     }
     if (method === 'browserTabSwitch') {
-      const switched = BrowserPageResult.parse(result)
+      const switched = SidecarResults.BrowserPageResult.parse(result)
       const page = this.tabs.pageForSidecar(switched.browserPageId)
       if (page) {
         this.tabs.setActive(page)
@@ -307,14 +302,14 @@ export class ElectronServeBrowserProcess {
       }
     }
     if (method === 'browserTabClose' && targetPage) {
-      const closed = BrowserCloseResult.parse(result)
+      const closed = SidecarResults.BrowserCloseResult.parse(result)
       if (closed.closed) {
         this.tabs.delete(targetPage)
       }
       return closed
     }
     if (method === 'browserTabProfileClone') {
-      const cloned = BrowserPageResult.parse(result)
+      const cloned = SidecarResults.BrowserPageResult.parse(result)
       this.tabs.register(cloned.browserPageId, undefined, targetPage?.worktreeId)
     }
     return this.tabs.rewriteResult(result)

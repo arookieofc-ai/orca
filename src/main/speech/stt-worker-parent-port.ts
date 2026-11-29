@@ -21,7 +21,7 @@ export type SttWorkerParentPort = {
 /** Electron's utility process (desktop) or a forked child (orcad). */
 export function connectSttWorkerParentPort(): SttWorkerParentPort {
   // Read dynamically so Node-only builds never require Electron's Process.parentPort augmentation.
-  const utilityPort: UtilityParentPort | undefined = Reflect.get(process, 'parentPort')
+  const utilityPort = (process as NodeJS.Process & { parentPort?: UtilityParentPort }).parentPort
   if (utilityPort) {
     return {
       post: (message) => utilityPort.postMessage(message),

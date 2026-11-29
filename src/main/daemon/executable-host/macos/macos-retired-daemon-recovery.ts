@@ -112,7 +112,7 @@ export async function recoverRetiredMacDaemonJob(
 export async function recoverRetiredMacDaemonJobs(runtimeDir: string): Promise<void> {
   if (
     process.platform !== 'darwin' ||
-    Reflect.get(process, 'type') !== 'browser' ||
+    (process as NodeJS.Process & { type?: string }).type !== 'browser' ||
     !getAppEnvironment().isPackaged()
   ) {
     return

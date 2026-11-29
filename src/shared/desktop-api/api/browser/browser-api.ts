@@ -1,4 +1,5 @@
 import type { BrowserGuestMetadata } from '../../../browser/guest-lifecycle/browser-guest-metadata'
+import type { BrowserPageAudioApi } from './browser-page-audio-api'
 import type { BrowserSessionCookieApi } from './browser-session-cookie-api'
 import type { BrowserGuestDiscardApi } from '../../../browser/guest-lifecycle/browser-guest-discard-protection'
 import type { BrowserDevToolsDockBounds } from '../../../browser/devtools/browser-devtools-dock'
@@ -153,7 +154,6 @@ export type BrowserApi = {
     browserPageId: string
     colorScheme: BrowserSiteColorScheme | null
   }) => Promise<BrowserPageSiteDisplay | null>
-  setPageAudioMuted: (args: { browserPageId: string; muted: boolean }) => Promise<boolean>
   reportViewportScrollState?: (args: {
     browserPageId: string
     state: BrowserViewportScrollState
@@ -169,9 +169,6 @@ export type BrowserApi = {
   ) => () => void
   onCertificateFailureChanged: (
     callback: (event: { browserPageId: string; failure: BrowserCertificateFailure | null }) => void
-  ) => () => void
-  onAudioStateChanged: (
-    callback: (event: { browserPageId: string; audible: boolean }) => void
   ) => () => void
   proceedCertificate: (args: {
     browserPageId: string
@@ -301,6 +298,7 @@ export type BrowserApi = {
   /** Installs, updates, removals, load errors or held updates changed; refetch the list. */
   onExtensionsChanged: (callback: () => void) => () => void
 } & BrowserGuestDiscardApi &
+  BrowserPageAudioApi &
   BrowserExtensionToolbarApi &
   BrowserExtensionSidePanelApi &
   BrowserExtensionWebStoreApi &

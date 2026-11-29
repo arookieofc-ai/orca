@@ -109,16 +109,7 @@ export function createBrowserProfileListActions(
       try {
         const localProfiles =
           (await window.api.browser.sessionListProfiles()) as BrowserSessionProfile[]
-        // An SSH host's pages use this computer's profiles in their own jars; badges describe those jars.
-        const sshSources =
-          parsedHostId?.kind === 'ssh'
-            ? await window.api.browser
-                .sessionClientRouteImportSources({ sshTargetId: parsedHostId.targetId })
-                .catch(() => ({}))
-            : null
-        const profiles = sshSources
-          ? localProfiles.map((profile) => ({ ...profile, source: sshSources[profile.id] ?? null }))
-          : localProfiles
+        const profiles = localProfiles
         if (isLatest()) {
           await landListing(hostId, profiles)
         }

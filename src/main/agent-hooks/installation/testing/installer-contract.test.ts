@@ -188,7 +188,7 @@ describe('wrapWindowsHookCommand', () => {
 describe('wrapRuntimeHomeHookCommand', () => {
   const shell =
     process.platform === 'win32'
-      ? join(process.env.ProgramFiles ?? 'C:\Program Files', 'Git', 'bin', 'bash.exe')
+      ? join(process.env.ProgramFiles ?? 'C:\\Program Files', 'Git', 'bin', 'bash.exe')
       : '/bin/sh'
 
   // Grok rejects unresolved bare variables even in untaken branches.

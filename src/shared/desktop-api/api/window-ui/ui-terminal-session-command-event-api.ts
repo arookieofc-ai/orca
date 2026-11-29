@@ -117,6 +117,8 @@ export type UiTerminalSessionCommandEventApi = {
     callback: (data: {
       tabId: string
       worktreeId: string
+      /** Chat pane the request names, when the host tracks chat tabs by pane rather than tab id. */
+      paneKey?: string
       /** A notification click authorizes revealing the tab. */
       userInitiated?: boolean
     }) => void

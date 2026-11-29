@@ -8,16 +8,19 @@ export type CodexMirroredHomeResolver = {
   getMirroredHostHomePathForStatus: () => CodexMirroredHomeStatus
 }
 
+// The registry is keyed by the owning runtime service instance's identity, not by any shape it exposes.
 const mirroredHomeResolvers = new WeakMap<object, CodexMirroredHomeResolver>()
 
-export function registerRuntimeCodexMirroredHome(
-  runtime: object,
+export function registerRuntimeCodexMirroredHome<Owner extends object>(
+  runtime: Owner,
   resolver: CodexMirroredHomeResolver
 ): void {
   mirroredHomeResolvers.set(runtime, resolver)
 }
 
-export function resolveRuntimeCodexConfigSyncStatus(runtime: object): CodexConfigSyncStatus {
+export function resolveRuntimeCodexConfigSyncStatus<Owner extends object>(
+  runtime: Owner
+): CodexConfigSyncStatus {
   return resolveCodexConfigSyncStatus(mirroredHomeResolvers.get(runtime))
 }
 

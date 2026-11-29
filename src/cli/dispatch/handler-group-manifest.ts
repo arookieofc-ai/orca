@@ -10,6 +10,7 @@ import { PLUGIN_HANDLER_GROUPS } from '../plugins/plugin-handler-groups'
 import { HOST_HANDLER_GROUPS } from '../hosts/host-handler-groups'
 import { NODE_RELAY_HANDLER_GROUP } from '../node-relay/relay-handler-group'
 import { WORKTREE_HANDLER_GROUPS } from '../workspaces/worktree-handler-groups'
+import { MCP_HANDLER_GROUPS } from '../mcp/mcp-handler-groups'
 
 export type HandlerGroup = {
   name: string
@@ -220,16 +221,7 @@ export const HANDLER_GROUPS: readonly HandlerGroup[] = [
     ],
     load: async () => (await import('../computer/computer.js')).COMPUTER_HANDLERS
   },
-  {
-    name: 'mcp',
-    keys: ['mcp connect'],
-    load: async () => (await import('../mcp/mcp-connect.js')).MCP_HANDLERS
-  },
-  {
-    name: 'mcp-exec',
-    keys: ['mcp exec', 'mcp env'],
-    load: async () => (await import('../mcp/mcp-exec.js')).MCP_EXEC_HANDLERS
-  },
+  ...MCP_HANDLER_GROUPS,
   {
     name: 'agent-hooks',
     keys: ['agent hooks prepare-codex', 'agent hooks status', 'agent hooks off', 'agent hooks on'],

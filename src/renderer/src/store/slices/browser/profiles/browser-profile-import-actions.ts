@@ -11,7 +11,6 @@ import {
   retainCookieImportExecutionHost
 } from '../hosts/browser-host-state'
 import { browserCookieImportFailureText } from '@/lib/browser/cookies/browser-cookie-import-error-copy'
-import { importSshPageCookies } from './browser-ssh-page-cookie-import'
 import {
   clientHostCookieImportTarget,
   pageCookieImportHostId
@@ -37,11 +36,6 @@ export function createBrowserProfileImportActions(
 > {
   return {
     importCookiesToProfile: async (profileId, pageRoute?) => {
-      if (pageRoute?.kind === 'ssh') {
-        return importSshPageCookies(get, pageRoute, () =>
-          window.api.browser.sessionImportCookies({ profileId, sshTargetId: pageRoute.sshTargetId })
-        )
-      }
       const initialState = get()
       const hostId = pageCookieImportHostId(pageRoute) ?? getBrowserSettingsHostId(initialState)
       const executionHostLabel = selectExecutionHostDisplayLabel(initialState, hostId)

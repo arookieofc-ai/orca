@@ -25,8 +25,9 @@ export function createPtyApi(): NonNullable<Partial<PreloadApi>['pty']> {
     // Likewise terminal.resetInputModes.
     resetInputModes: () => {},
     kill: () => Promise.resolve(),
-    sleepAdmitted: () => Promise.resolve({ admitted: true, terminalHandle: null }),
     killFenced: () => Promise.resolve({ outcome: 'refused', reason: 'unsupported' }),
+    // Web panes hold no local terminal, so this client never admits an Agent Sleep of one.
+    sleepAdmitted: () => Promise.resolve({ admitted: false, terminalHandle: null }),
     ackColdRestore: () => {},
     // Web panes never transit main's hidden-delivery gate, so there is no drop latch.
     ackHiddenOutputRestoreApplied: () => {},

@@ -30,6 +30,7 @@ import {
   reportUnpastedClipboardEventFiles,
   requestNativePasteForUnreadWindowsClipboard
 } from './terminal-unread-clipboard-native-paste'
+import { readClipboardPasteContent } from '@/lib/clipboard/read-clipboard-paste-content'
 
 export type TerminalPanePasteExecution = ReturnType<typeof createTerminalPanePasteExecution>
 
@@ -154,7 +155,7 @@ export function createTerminalPanePasteExecution(
     pane: ManagedPane,
     source: Extract<TerminalPasteSource, 'keyboard' | 'paste-event'>,
     {
-      readClipboardContent = window.api.ui.readClipboardPasteContent,
+      readClipboardContent = readClipboardPasteContent,
       eventCopiedFilePaths,
       eventCarriedFiles = false,
       isUnreadWindowsClipboardFallback = false

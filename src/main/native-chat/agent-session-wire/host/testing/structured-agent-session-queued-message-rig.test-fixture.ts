@@ -6,7 +6,7 @@ import { expect } from 'vitest'
 import { activeProviderContext } from '../../../../../shared/agent-session/conversation-context/agent-session-provider-context'
 import { agentSessionFailureFact } from '../../../../../shared/agent-session/failures/agent-session-failure'
 import { agentSessionFailureWords } from '../../../../../shared/agent-session/failures/agent-session-failure-words'
-import { computeAgentSessionPayloadFingerprint } from '../../../../../shared/agent-session/lifecycle/operations/agent-session-mutation-envelope'
+import { queuedRigEnvelope } from './structured-agent-session-queued-rig-envelope.test-fixture'
 import type { AgentJournalSubmission } from '../../../../../shared/agent-session/journal/agent-session-journal-types'
 import type { AgentSessionQueuePause } from '../../../../../shared/agent-session/requests/agent-session-queued-message-wire'
 import type { AgentSessionExecutionLocation } from '../../../../../shared/agent-session/lifecycle/agent-session-record'
@@ -107,19 +107,12 @@ export async function createQueuedMessageTestRig(
   expect(await host.attach(QUEUED_RIG_CALLER, firstAttach)).toMatchObject({ ok: true })
   pinLegacy?.(host)
 
-  function envelope(
+  const envelope = (
     fields: Record<string, unknown>,
     method: string,
     clientOperationId: string,
     sessionId = SESSION
-  ) {
-    return {
-      sessionId,
-      clientOperationId,
-      expectedRuntimeFence: 1,
-      payloadFingerprint: computeAgentSessionPayloadFingerprint({ method, sessionId, fields })
-    }
-  }
+  ) => queuedRigEnvelope(fields, method, clientOperationId, sessionId)
 
   /** Match client RPC sends; internal marks host-origin mail/continuations, from identifies the agent. */
   function send(text: string, delivery?: 'queue-if-active', options?: RigSendOptions) {

@@ -42,6 +42,7 @@ function createPublisher(): {
   let attached = true
   const publisher = new ClientHostedBrowserRowPublisher({
     listClientPages,
+    getClientPage: (browserPageId) => registry.getPage(browserPageId),
     hasLivePlacement: (browserPageId) => livePlacements.has(browserPageId),
     resolveDeviceName: () => 'Studio',
     getEmitter: () =>

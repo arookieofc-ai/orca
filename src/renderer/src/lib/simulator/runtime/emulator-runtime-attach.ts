@@ -97,7 +97,7 @@ function watchStreamForwards(): void {
     for (const [worktreeId, { accepted }] of workspaceStreams) {
       // Closed, or moved to another port in Ports: either way the pane's URLs no longer reach it.
       const moved = [...(accepted?.forwards ?? [])].some(([id, port]) => open.get(id) !== port)
-      if (accepted?.environmentId === environmentId && moved) {
+      if (accepted && accepted.environmentId === environmentId && moved) {
         releaseEmulatorStream(worktreeId, accepted.session)
         window.dispatchEvent(
           new CustomEvent(EMULATOR_STREAM_LOST_EVENT, { detail: { worktreeId } })

@@ -5,7 +5,6 @@ import path from 'node:path'
 
 const HOT_PATH_PREFIXES = [
   'src/main/',
-  'src/preload/',
   'src/shared/',
   'src/renderer/src/store/',
   'src/renderer/src/runtime/',

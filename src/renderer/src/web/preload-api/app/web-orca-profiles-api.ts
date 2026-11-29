@@ -70,6 +70,7 @@ export function createWebOrcaProfilesApi(): Partial<PreloadApi> {
       orgInviteRevoke: async () => ({ status: 'unconfigured' }),
       orgMemberChangeRole: async () => ({ status: 'unconfigured' }),
       orgMemberRemove: async () => ({ status: 'unconfigured' }),
+      // The browser client opens no desktop console window; Settings links straight to the web console.
       openCloudConsole: async () => ({ status: 'unconfigured' })
     }
   }

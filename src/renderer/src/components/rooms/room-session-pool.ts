@@ -12,6 +12,7 @@ export const shortSessionLabel = (label: string): string => {
 
 /** Every mounted agent-session tab across the open workspaces. */
 export function useAgentSessionPool(): AgentSessionOption[] {
+  // oxlint-disable-next-line app-store-performance/no-whole-hot-map-selector -- the room picker lists every workspace's agent-session tab, so it needs every entry of the fleet map
   const tabsByWorktree = useAppStore((s) => s.unifiedTabsByWorktree)
   return useMemo(() => {
     const out: AgentSessionOption[] = []

@@ -412,12 +412,7 @@
       "hostRowOfflineNamed": "Çevrimdışı - {{device}} üzerinde barındırılıyordu",
       "hostRowOffline": "Çevrimdışı - sayfayı barındıran cihaz kapandı",
       "hostRowNamed": "{{device}} üzerinde barındırılıyor",
-      "hostRow": "Başka bir cihazda barındırılıyor",
-      "runsOnServerTitle": "Bu sekme sunucunuzda çalışıyor",
-      "runsOnServerBody": "Devam etmek için orada açın.",
-      "details": "Ayrıntılar",
-      "noBrowserTitle": "Bu sekme burada açılamıyor",
-      "noBrowserBody": "Bu sunucuda tarayıcı yok."
+      "hostRow": "Başka bir cihazda barındırılıyor"
     },
     "navigation": {
       "back": "Geri",
@@ -425,9 +420,9 @@
       "reload": "Yenile"
     },
     "reopenOnServer": {
-      "action": "Sunucuda aç",
-      "pending": "Açılıyor…",
-      "caveat": "Bu sayfanın son adresinde sunucuda açılır. Oturum durumu farklı olabilir.",
+      "action": "Sunucuda yeniden aç",
+      "pending": "Yeniden açılıyor…",
+      "caveat": "Bu işlem, uzak sunucuda bu sayfanın son adresinde yeni bir sayfa açar. Oturum açma durumu ve diğer geçici sayfa verileri farklı olabilir, form gönderiminden gelen bir sayfa boş açılır.",
       "failed": "Bu sayfa uzak sunucuda açılamadı. Bağlantıyı kontrol edip tekrar deneyin."
     },
     "sshRoute": {
@@ -436,7 +431,7 @@
       "errorDescription": "Bu çalışma alanındaki sayfalar SSH sunucusu üzerinden açılır, ancak yönlendirme ayarlanamadı.",
       "retry": "Yeniden dene",
       "tryAnyway": "Yine de dene",
-      "browseLocally": "Yerelde gezin",
+      "browseLocally": "Bunun yerine bu cihazdan gezin",
       "forwardingBlockedTitle": "SSH sunucusu tarayıcı trafiğini engelliyor",
       "sshUnavailableTitle": "SSH bağlantısı kullanılamıyor",
       "forwardingBlockedDescription": "Bu sunucu, üzerinden gezinmenin gerektirdiği TCP yönlendirmeyi reddediyor (genellikle sshd yapılandırmasında “AllowTcpForwarding no”). Yönetici ile iletişime geçip yönlendirmeye izin vermesini isteyin veya bunun yerine bu cihazdan gezinin.",
@@ -505,7 +500,7 @@
       "openWebStoreFailed": "Chrome Web Store açılamadı."
     },
     "history": {
-      "clear": "Geçmişi temizle",
+      "clear": "Tarama geçmişini temizle",
       "clearAllTime": "Tüm zamanlar",
       "clearLastHour": "Son saat",
       "clearRange": "Temizlenecek zaman aralığı",
@@ -570,10 +565,7 @@
         "importedMore_other": "{{domains}} ve diğer {{more}} alan adı için {{count}} çerez içe aktarıldı. Kullanmak için sayfayı yeniden yükleyin.",
         "imported_one": "{{domains}} için {{count}} çerez içe aktarıldı. Kullanmak için sayfayı yeniden yükleyin.",
         "imported_other": "{{domains}} için {{count}} çerez içe aktarıldı. Kullanmak için sayfayı yeniden yükleyin.",
-        "failed": "Çerezler içe aktarılamadı: {{reason}}",
-        "importedCount_one": "{{countLabel}} çerez içe aktarıldı",
-        "importedCount_other": "{{countLabel}} çerez içe aktarıldı",
-        "reload": "Yeniden yükle"
+        "failed": "Çerezler içe aktarılamadı: {{reason}}"
       },
       "routedPage": {
         "label": "Bu cihazdaki tarayıcılar",
@@ -583,13 +575,6 @@
       "sshPage": {
         "stored": "{{host}} tarayıcısında saklandı.",
         "googleCookiesSkipped": "Google çerezleri içe aktarılmadı. {{host}} üzerinden gezinen bir sayfa açın, ardından Google'da oturum açın."
-      },
-      "picker": {
-        "menuItem": "Çerezleri İçe Aktar…",
-        "search": "Profillerde ara",
-        "lastUsed": "Son kullanılan",
-        "noMatches": "Eşleşme yok",
-        "googleNote": "Google oturumları içe aktarılmaz"
       }
     },
     "passwords": {
@@ -612,28 +597,6 @@
         "otherLogins": "Bu sitedeki diğer girişler"
       }
     },
-    "claimedDownload": {
-      "saved": "{{place}} konumuna kaydedildi"
-    },
-    "serverPage": {
-      "download": {
-        "started": "{{host}} üzerinde {{path}} konumuna indiriliyor",
-        "saveHere": "Bu bilgisayara kaydet",
-        "copying": "{{filename}} bu bilgisayara indiriliyor…",
-        "copied": "{{path}} konumuna kaydedildi",
-        "copyFailed": "{{filename}} bu bilgisayara kaydedilemedi.",
-        "showInFolder": "Klasörde Göster"
-      },
-      "print": {
-        "failed": "Sayfa PDF olarak kaydedilemedi"
-      }
-    },
-    "deviceMove": {
-      "toThisComputer": "Bu bilgisayarda aç",
-      "toHost": "{{host}} üzerinde aç",
-      "tooltip": "Bu adresi diğer tarafta yeni bir sekmede açar ve bunu kapatır. Yeniden oturum açmanız gerekebilir.",
-      "failedToThisComputer": "Bu sayfa bu bilgisayarda açılamadı."
-    },
     "toolbar": {
       "annotate": "Not ekle",
       "grab": "Yakala",
@@ -643,53 +606,10 @@
       "resetZoom": "Yakınlaştırmayı sıfırla",
       "resetViewport": "Görüntü alanı boyutunu sıfırla",
       "findOnPage": "Sayfada bul",
-      "profile": "Profil",
-      "annotateModeWithShortcut": "Not ekle, öğeyi yakala veya çiz ({{value0}})",
-      "annotateMode": "Not ekle, öğeyi yakala veya çiz"
+      "profile": "Profil"
     },
     "loadStall": {
       "waitingForHost": "{{host}} bekleniyor…"
-    },
-    "annotatePalette": {
-      "annotateTooltip": "Not ekle: Bir öğeye yorum yaz (A)",
-      "grabTooltip": "Yakala: Öğenin bağlamını kopyala (G)",
-      "drawTooltip": "Çiz: Ekran görüntüsünü işaretle (D)",
-      "positionLeft": "Sol",
-      "positionRight": "Sağ",
-      "positionTop": "Üst",
-      "positionMiddle": "Orta",
-      "positionBottom": "Alt",
-      "label": "Not ekleme araçları",
-      "tools": "Araç",
-      "copy": "Kopyala",
-      "copyTitle": "Seçili öğeyi kopyala",
-      "copied": "Kopyalandı",
-      "screenshot": "Ekran görüntüsü",
-      "screenshotTitle": "Seçili öğenin ekran görüntüsünü kopyala",
-      "done": "Bitti",
-      "doneTitle": "Bitti (Esc)",
-      "move": "Araç çubuğunu taşı",
-      "positionValueBothAxes": "{{side}} %{{percent}}, {{vertical}} %{{verticalPercent}}",
-      "annotateTooltipNoKey": "Not ekle: Bir öğeye yorum yaz",
-      "grabTooltipNoKey": "Yakala: Öğenin bağlamını kopyala",
-      "drawTooltipNoKey": "Çiz: Ekran görüntüsünü işaretle",
-      "moveAnywhereTooltip": "Taşımak için sürükleyin veya ok tuşlarını kullanın · sıfırlamak için çift tıklayın · altını görmek için {{key}} tuşunu basılı tutun",
-      "copyMarkup": "İşaretleme kodunu kopyala",
-      "pickFirst": "Önce bir öğe seçin",
-      "moreDrawTools": "Diğer çizim araçları",
-      "showNotes": "Notları göster",
-      "noteCountOne": "1 not",
-      "noteCount": "{{count}} not",
-      "drawingDiscarded": "Çizim atıldı",
-      "undo": "Geri al",
-      "collapseNotes": "Notları daralt",
-      "expandNotes": "Notları genişlet",
-      "clearNotes": "Notları temizle",
-      "waitingForPage": "Sayfa bekleniyor…",
-      "pageDidNotLoad": "Sayfa yüklenmedi",
-      "discardDrawing": "Çizimi at",
-      "discardDrawingTitle": "Çizimi at (Esc)",
-      "positionCenter": "Orta"
     },
     "profileCookieClear": {
       "label": "Çerezler",
@@ -709,12 +629,6 @@
       "failed": "{{host}} üzerinde {{profile}} içindeki çerezler temizlenemedi. Yeniden deneyin.",
       "failedLocal": "Bu bilgisayarda {{profile}} içindeki çerezler temizlenemedi. Yeniden deneyin.",
       "sshHostOption": "{{host}} (SSH)"
-    },
-    "grabToast": {
-      "noScreenshot": "Ekran görüntüsü yok",
-      "hoverReadFailed": "İşaretçinin üzerindeki öğe okunamadı",
-      "noHover": "İşaretçinin altında öğe yok",
-      "copyFailed": "Kopyalanamadı"
     }
   },
   "editor": {
@@ -812,8 +726,7 @@
         "title": "Sağlayıcılar",
         "searchAgents": "ajanlar",
         "searchCli": "CLI",
-        "searchTerminal": "terminal",
-        "antigravityAccount": "Hesap"
+        "searchTerminal": "terminal"
       },
       "permissionsDescriptionOwnAgents": "Yeni sohbetlerde her ajanın Ayarlar → Ajanlar bölümündeki izni geçerlidir.",
       "launch": {
@@ -915,14 +828,12 @@
       "statusBar": {
         "claudeToggleDescription": "Etkin çalışma alanı için Claude token ve maliyet kullanımını göster.",
         "codexToggleDescription": "Etkin çalışma alanı için Codex token ve maliyet kullanımını göster.",
-        "geminiToggleDescription": "Etkin çalışma alanı için Gemini token ve maliyet kullanımını göster.",
         "opencodeGoToggleDescription": "Etkin çalışma alanı için OpenCode Go token ve maliyet kullanımını göster.",
         "kimiToggleDescription": "Etkin çalışma alanı için Kimi abonelik kullanımını göster.",
         "minimaxToggleDescription": "Etkin çalışma alanı için MiniMax abonelik kullanımını göster.",
         "sshToggleDescription": "Herhangi biri kullanılabilir olduğunda yapılandırılmış SSH ve uzak Orca sunucularını göster.",
         "resourceUsageToggleDescription": "Kaynak Yöneticisini göster. CPU, bellek, oturumlar, arka plan hizmeti kontrolleri ve çalışma alanı disk taramaları için tıklayın.",
         "portsToggleDescription": "Canlı çalışma alanı portlarını göster. Çalışma alanı kapsamındaki portlar ve dış dinleyiciler için tıklayın.",
-        "antigravityToggleDescription": "Etkin çalışma alanı için Antigravity abonelik kullanımını göster.",
         "grokToggleDescription": "Grok CLI üzerinden oturum açıldığında Grok abonelik kredisi kullanımını göster.",
         "cursorToggleDescription": "cursor-agent veya Cursor IDE üzerinden oturum açıldığında Cursor plan kullanımını göster.",
         "zcodeToggleDescription": "ZCode Coding Plan kota kullanımını göster.",
@@ -1053,7 +964,6 @@
       },
       "userAgent": {
         "title": "Tarayıcı kimliği",
-        "description": "Her tarayıcı profili ve sayfası için user-agent seçin. Değişiklikler yeniden başlatmadan sonra etkin olur.",
         "remoteUnsupported": "Uzak sunucudaki tarayıcı kimliğini Orca CLI ile yönetin.",
         "loading": "Yükleniyor…",
         "resetRequired": "Değiştirilmeden önce kimlik verileri açıkça sıfırlanmalıdır.",
@@ -1237,8 +1147,6 @@
       }
     },
     "agents": {
-      "installedRegion": "Yüklü ajanlar",
-      "availableRegion": "Yüklenebilecek ajanlar",
       "permissionsTitle": "İzinler",
       "permissionsChoiceExplanation": "Her ajanın izin istemeden yapabilecekleri. Aşağıda bir ajan için farklı bir ayar seçebilirsiniz.",
       "permissionEachOwn": "Her ajanın kendi ayarları",
@@ -2318,22 +2226,7 @@
     "help": "Yardım",
     "paste": "Yapıştır",
     "copy": "Kopyala",
-    "selectAll": "Tümünü Seç",
-    "quitApp": "{{appName}} uygulamasından çık",
-    "toggleDevTools": "Geliştirici Araçlarını Aç/Kapat",
-    "quitAndStopAllSessions": "Tamamen çık…",
-    "quitAndStopAllSessionsTooltip": "Çalışan ajanlar da dahil olmak üzere tüm terminal oturumlarını da durdurur. Çık komutu bunları çalışır durumda tutar; böylece Orca bir sonraki açılışta yeniden bağlanır.",
-    "about": "Orca hakkında",
-    "cut": "Kes",
-    "hide": "Orca’yı gizle",
-    "hideOthers": "Diğerlerini gizle",
-    "minimize": "Simge durumuna küçült",
-    "redo": "Yinele",
-    "services": "Hizmetler",
-    "toggleFullScreen": "Tam ekranı aç veya kapat",
-    "undo": "Geri al",
-    "unhide": "Tümünü göster",
-    "zoom": "Pencereyi büyüt"
+    "selectAll": "Tümünü Seç"
   },
   "tray": {
     "openOrca": "Orca'yı Aç",
@@ -2557,10 +2450,6 @@
         },
         "worktrees": {
           "e50495aae6": "Branch'i Zorla Sil",
-          "14bc053a47": "Yerel {{value0}} yenilenmedi",
-          "localBaseRefRefreshFailedForWorktree": "\"{{value1}}\" için yerel {{value0}} yenilenmedi",
-          "903b51c2ed": "Çalışma alanı {{value0}} üzerinden oluşturuldu, ancak Orca yerel {{value1}} için fast-forward yapamadı. {{value2}}",
-          "localBaseRefRefreshFailedDescriptionNamed": "\"{{value0}}\" çalışma alanı {{value1}} üzerinden oluşturuldu, ancak Orca yerel {{value2}} için fast-forward yapamadı. {{value3}}",
           "localBaseRefRefreshFailedDetailDirtyNamed": "{{value0}} konumundaki worktree'de (yerel {{value1}} burada checkout edilmiş durumda) commit edilmemiş değişiklikler var. Bu değişiklikleri commit'leyin, stash'leyin veya atın, ardından yerel {{value1}} branch'ini elle güncelleyin.",
           "localBaseRefRefreshFailedDetailDirty": "Yerel {{value0}} branch'inin checkout edildiği worktree'de commit edilmemiş değişiklikler var. Bu değişiklikleri commit'leyin, stash'leyin veya atın, ardından yerel {{value0}} branch'ini elle güncelleyin.",
           "localBaseRefRefreshFailedDetailNotFastForward": "Yerel {{value0}} mevcut değil veya uzak taban üzerinden temiz bir şekilde fast-forward yapılamıyor. Elle güncellemeden önce yalnızca yerelde bulunan commit'leri kontrol edin.",
@@ -2725,7 +2614,6 @@
           "8da11d876c": "Goose",
           "b32627f09b": "Aider",
           "691dd11789": "Antigravity",
-          "12e6baa4f7": "Gemini",
           "09973b4d84": "OMP",
           "302934c5d9": "Pi",
           "e7a4ca5103": "OpenCode",
@@ -3141,7 +3029,6 @@
         }
       },
       "activateAiVaultStructuredSession": {
-        "unavailable": "Yapılandırılmış ajan oturumu henüz kullanılamıyor. Bir süre sonra tekrar deneyin.",
         "gone": "Bu sohbet artık bu sunucuda değil, bu yüzden burada yeniden açılamıyor.",
         "hostCannotOpen": "Orca güncellenene kadar bu sohbet yeniden açılamaz.",
         "worktreeDeleted": "Çalışma ağacı silindi.",
@@ -3536,7 +3423,6 @@
         "cd50cec5d7": "Orca üzerinden birden fazla kodlama ajanını koordine edin.",
         "58a868e8e4": "Orkestrasyon",
         "7c79d3b7bf": "Opsiyonel",
-        "b1c2f8b0ac": "Claude, Codex, Gemini, OpenCode Go, MiniMax ve Grok için isteğe bağlı hesap değiştirme ve kullanım kurulumu.",
         "f70ac54d38": "AI Sağlayıcı Hesapları",
         "4121f7a0a2": "AI ajanlarını yönetin, bir varsayılan belirleyin ve komutları özelleştirin.",
         "b49abbd2f7": "Ajanlar",
@@ -4317,52 +4203,15 @@
         "9b40d7b018": "Kopyala"
       },
       "NativeChatResumeOnRestartModal": {
-        "serverTitle": "{{machine}} yeniden başlatıldı",
-        "serverBody": "{{machine}} üzerindeki Orca yeniden başlatıldığında bu sohbetler çalışıyordu. Devam ettiğinizde her sohbet kaldığı yerden geri yüklenir ve ajandan devam etmesi istenir. Kendi isteminiz yeniden gönderilmez.",
-        "serverDismiss": "Kapat",
-        "serverResumeAll": "{{machine}} üzerindeki {{count}} sohbetin tümüne devam et",
-        "title": "Yarım kalan sohbetlere devam edilsin mi?",
-        "body": "Orca kapandığında bu sohbetler çalışıyordu. Devam ettiğinizde her sohbet tüm bağlamıyla kaldığı yerden geri yüklenir ve ajandan devam etmeden önce ne yaptığını kontrol etmesi istenir. Kendi isteminiz yeniden gönderilmez.",
-        "updateBody": "Orca güncelleme yüklerken bu sohbetler çalışıyordu. Devam ettiğinizde her sohbet tüm bağlamıyla kaldığı yerden geri yüklenir ve ajandan devam etmeden önce ne yaptığını kontrol etmesi istenir. Kendi isteminiz yeniden gönderilmez.",
-        "resuming": "Devam ediliyor…",
-        "untitled": "Başlıksız sohbet",
-        "listLabel": "Devam edilecek sohbetler",
-        "dontAskAgain": "Bir daha sorma (otomatik devam et)",
-        "dontAskAgainHint": "Bu seçeneği Ayarlar → Sohbet → Davranış bölümünden kapatabilirsiniz.",
-        "selectAgent": "{{value2}} içindeki \"{{value1}}\" adlı {{value0}} sohbetine devam et",
-        "dismissAll": "Tümünü kapat",
-        "viewChats": "Sohbetleri görüntüle",
-        "review": "İncele",
         "activityUnnamed": "adsız",
         "activityApproval": "Onayınız bekleniyor: {{value0}}",
         "activityQuestion": "Yanıtınız bekleniyor: {{value0}}",
         "activityMidReply": "Yanıt veriyordu",
         "activitySubagentOne": "Alt ajan çalışıyor: {{value0}}",
         "activityMonitorOne": "İzleniyor: {{value0}}",
-        "selectWorkspace": "{{value0}} içindeki tüm sohbetleri seç",
         "workspaceSelectedCount": "{{value0}} / {{value1}}",
-        "selectAll": "Tüm sohbetleri seç",
-        "selectAllLabel": "Tümünü seç",
-        "selectedCount": "{{value1}} öğeden {{value0}} tanesi seçili",
-        "selectProject": "{{value0}} içindeki tüm sohbetleri seç",
         "collapseNode": "{{value0}} öğesini daralt",
         "expandNode": "{{value0}} öğesini genişlet",
-        "selectMachine": "{{value0}} üzerindeki tüm sohbetleri seç",
-        "sshHost": "SSH",
-        "done": "Bitti",
-        "resultListLabel": "Bu sürdürme işlemindeki sohbetler",
-        "resumeChats_one": "{{count}} sohbete devam et",
-        "resumeChats_other": "{{count}} sohbete devam et",
-        "serverResumeHereCount_other": "Burada başlatılan {{count}} sohbete devam et",
-        "serverResumeHereCount_one": "Burada başlatılan {{count}} sohbete devam et",
-        "continuedCount_other": "{{count}} sohbete devam edildi",
-        "continuedCount_one": "{{count}} sohbete devam edildi",
-        "notContinuedCount_other": "{{count}} sohbete devam edilemedi",
-        "notContinuedCount_one": "{{count}} sohbete devam edilemedi",
-        "notConfirmedCount_other": "{{count}} sohbete devam edildiği doğrulanamadı",
-        "notConfirmedCount_one": "{{count}} sohbete devam edildiği doğrulanamadı",
-        "notConfirmedOtherCount_other": "Diğer {{count}} sohbete devam edildiği doğrulanamadı",
-        "notConfirmedOtherCount_one": "Diğer {{count}} sohbete devam edildiği doğrulanamadı",
         "activitySubagentCount_other": "{{count}} alt ajan çalışıyor",
         "activitySubagentCount_one": "{{count}} alt ajan çalışıyor",
         "activityMonitorCount_other": "{{count}} arka plan görevi izleniyor",
@@ -5090,12 +4939,7 @@
           "ea3416d646": "Atanan",
           "b1d9fdea08": "Etiket",
           "24754c44ad": "Yazar",
-          "764a0b4ce1": "Durum",
-          "f0cf6dd591": "kapalı",
-          "1e9b5244f2": "açık",
           "b930de7194": "Yalnızca taslak",
-          "e0002f1eba": "seçili",
-          "2b2f019091": "Herhangi bir durum",
           "0fd3249e2e": "Kapatıldı",
           "d78b60b5c2": "Açık",
           "bd162b7d5a": "Merge Edildi",
@@ -5104,7 +4948,6 @@
           "labelCount_one": "{{count}} etiket",
           "authorCount_other": "{{count}} yazar",
           "authorCount_one": "{{count}} yazar",
-          "allStates": "Tümü",
           "filterPullRequests": "Pull request'leri filtrele",
           "filterIssues": "Sorunları filtrele",
           "filterOrTypeLogin": "Filtreleyin veya bir kullanıcı adı yazın...",
@@ -5308,27 +5151,20 @@
         "cleanup": {
           "WorkspaceCleanupDialog": {
             "3828408538": "{{value0}} öğesini kaldır",
-            "b6bae1eed1": "İptal",
-            "38ca0b1400": "Bu, yerel dosyalarını kalıcı olarak siler. Bu işlem geri alınamaz.",
             "e97e4580c7": "Kirli",
             "9623a5107d": "Push edilmemiş commit'ler",
             "e8b3741ff7": "Yok sayıldı",
             "a9957007eb": "{{value0}} öğesini yok say",
             "bef0adef9b": "Branch",
             "bbb1ab6a6f": "{{value0}} seç",
-            "b771c92598": "Seçilenleri sil",
             "7eee951968": "Çalışma alanları taranıyor",
             "191f0bc98e": "Kapat",
-            "7ae2ad30f4": "Yenile",
             "7f451a3e2c": "Temizlik önerisi yok sayılamadı",
             "662b8ec3f8": "Çalışma alanı temizlik taraması başarısız oldu",
             "9cc26c019d": "Kaldır",
             "0e2d235c63": "Çalışma alanı taraması hazır",
             "4a35c08764": "İncele",
             "47123d0108": "Çalışma alanı bilgileri toplanıyor. Bunu kapatıp daha sonra geri dönebilirsiniz.",
-            "1d3503357d": "Silme işlemi devam ederken bunu kapatıp geri dönebilirsiniz.",
-            "4c2990886e": "{{value0}}/{{value1}} silindi",
-            "86ba852118": "{{value0}}, {{value1}} başarısız oldu",
             "archivedStatus": "Arşivlendi",
             "74f6c16279": "Geri",
             "mergedStatus": "Merge edildi",
@@ -6078,7 +5914,6 @@
             "27a74f91f0": "Şu anda çalışan bir şey yok",
             "298f4be7f2": "CPU",
             "2aa2de6cb9": "Ad",
-            "1fedf94eae": "Birleşik CPU yükü. %100'ün üzerindeki değerler, aynı anda birden fazla çekirdeğin çalıştığı anlamına gelir.",
             "e7cf14ec78": "Terminal oturumları kullanılamıyor. Liste güncel olmayabilir.",
             "93b0de3c21": "Yeniden Başlat",
             "f85af9cda6": "Kaynak anlık görüntüleri ve terminal oturumları kullanılamıyor.",
@@ -6132,8 +5967,6 @@
             "runtime_last_close_reason": "Kapatıldı: {{value0}}",
             "runtime_reconnect_attempt": "Deneme {{value0}}",
             "runtime_workspace_window_closed": "Çalışma alanı penceresi kapatıldı",
-            "connectedHostCount_one": "{{count}} ana bilgisayar",
-            "connectedHostCount_other": "{{count}} ana bilgisayar",
             "searchSshHosts": "SSH sunucusu ara…",
             "noMatchingSshHosts": "Eşleşen SSH sunucusu yok.",
             "moreSshHostMatches_one": "{{count}} eşleşme daha var. Sonuçları daraltmak için yazmaya devam edin.",
@@ -6147,7 +5980,6 @@
             "24ac89df1a": "Uzak Ana Bilgisayarlar",
             "5e59007df4": "Kimi Kullanımı",
             "8c86cd77b0": "OpenCode Go Kullanımı",
-            "c1df0d67ec": "Gemini Kullanımı",
             "c0909c686e": "Codex Kullanımı",
             "3885eb74d8": "Claude Kullanımı",
             "c8857b40f7": "Kullanım verilerini yenile",
@@ -6175,7 +6007,6 @@
             "c0e972d726": "İptal",
             "3bbf140864": "MiniMax Kullanımı",
             "remoteServerLabel": "Uzak sunucu",
-            "antigravityUsage": "Antigravity Kullanımı",
             "grokUsageMenu": "Grok Kullanımı",
             "floatingTerminalNewActivity": "{{label}}, yeni etkinlik",
             "4fba7dc1e7": "{{value0}} bakiye",
@@ -6206,9 +6037,6 @@
             "84c3b15dca": "Ajan kullanım sınırları",
             "d663430cf9": "Kullanım izlemeyi yapılandır",
             "remoteLabel": "{{host}} üzerinde kullanım yok",
-            "remoteTitle": "{{host}} üzerindeki kullanım",
-            "remoteBody": "Bu çalışma alanı {{host}} üzerinde çalıştığından çubuk o ana makinenin kullanımını gösterir. Oradaki bir ajanda oturum açın veya bu bilgisayarın kullanımını görmek için yerel bir çalışma alanına odaklanın.",
-            "remoteOpenAccounts": "{{host}} hesaplarını aç",
             "remoteNoUsageYet": "Henüz kullanım yok. Orada oturum açın.",
             "remoteAccounts": "Hesaplar"
           },
@@ -6484,13 +6312,8 @@
           "resource": {
             "memory": {
               "metric": {
-                "workingSetDescription": "Toplam çalışma kümesi (WS): şu anda RAM'de yer alan sayfalar. Paylaşılan sayfalar birden fazla işlemde görünebilir ve Windows'un disk belleğine attığı bellek burada sayılmaz.",
-                "privateBytesDescription": "Toplam özel bayt: bu işlemlerin ayırdığı bellek, RAM'de olsun ya da disk belleğine atılmış olsun sayılır. Ana bilgisayarın taahhüt sınırından düştüğü değer budur, bu yüzden yukarıdaki çalışma kümesi disk belleğine atma nedeniyle küçülürken bu değer artmaya devam eder.",
-                "footprintDescription": "Toplam bellek kullanımı, Activity Monitor uygulamasında gösterilenle aynı değer: grafik belleği dahil her işleme ait bellek. İşlemler arasında paylaşılan sayfalar iki kez sayılmaz.",
-                "rssDescription": "Toplam yerleşik küme boyutu (RSS). Paylaşılan veya takma adlı sayfalar birden fazla işlemde görünebilir.",
                 "memColumn": "Bellek",
-                "memorySummary": "Σ Bellek",
-                "privateSummary": "Σ Özel"
+                "memorySummary": "Σ Bellek"
               }
             },
             "manager": {
@@ -6498,8 +6321,6 @@
                 "copy": {
                   "terminalSessionCount_one": "{{count}} terminal oturumu",
                   "terminalSessionCount_other": "{{count}} terminal oturumu",
-                  "memoryUnavailable": "bellek bilgisi yok",
-                  "tooltipSummary": "Kaynak Yöneticisi - {{memory}} - {{sessions}}",
                   "spaceScanReady": "Alan taraması hazır",
                   "sessionsGroupedByWorkspace": "Terminal oturumları çalışma alanına göre gruplandırılır.",
                   "noTerminalSessions": "Henüz terminal oturumu yok.",
@@ -6645,16 +6466,9 @@
             "mainWorktree": "ana worktree",
             "detached": "ayrık"
           },
-          "antigravity": {
-            "unknownAccount": "Google hesabı",
-            "accounts": "Kayıtlı Antigravity Hesapları",
-            "readAgo": "Okunma zamanı: {{time}}",
-            "notRead": "Kullanım bilinmiyor: henüz okunmadı"
-          },
           "AccountSwitchList": {
             "used": "Kullanılan",
             "left": "Kalan",
-            "reset": "Sıfırlanma",
             "accounts": "Hesaplar"
           },
           "InlineUsageBars": {
@@ -7012,7 +6826,6 @@
           "c13b82793c": "Yüklemeleri yönet",
           "aee7b99cc6": "Bağlantıdan yükle",
           "filterProvider": "Ajana göre filtrele",
-          "filterSource": "Kaynağa göre filtrele",
           "allSources": "Tümü",
           "clearFilters": "Filtreleri temizle",
           "closeSkills": "Becerileri kapat",
@@ -7420,7 +7233,6 @@
         },
         "skillPlanOpCopy": {
           "busy": "Başka bir yükleme hâlâ sürüyor",
-          "edited": "Beceri Orca dışında düzenlendi",
           "install": "Yükle",
           "installFor": "{{value0}} için yükle",
           "installed": "Yüklü",
@@ -7638,8 +7450,6 @@
           "eab8b45238": "Hatayı kopyala",
           "a23b22d16f": "Kopyalandı",
           "74fc00776f": "Hata ayrıntıları",
-          "ca3b225195": "Branch otomatik adlandırması başarısız oldu",
-          "couldNotGenerateBranchName": "Orca'da <name>{{name}}</name> için ilk ajan mesajından bir branch adı oluşturulamadı.",
           "tryAgain": "Yeniden deneyin",
           "errorDetailsAt": "Hata ayrıntıları · {{time}}",
           "reasonNothingYet": "Henüz branch'e ad vermek için kullanılabilecek değişiklik yok.",
@@ -7699,13 +7509,6 @@
           "changesLost_other": "{{count}} commit'lenmemiş değişiklik kaybolacak",
           "uncountedChangesLost": "Commit'lenmemiş değişiklikler kaybolacak",
           "moreLoadedPaths": "ve yüklenmiş {{value0}} dosya yolu daha"
-        },
-        "DeleteWorktreeLineageNotice": {
-          "a940f3c96e": "Alt çalışma alanları silinecek",
-          "alsoDeletesChildren_other": "Bu çalışma alanı silindiğinde {{count}} alt çalışma alanı da silinir.",
-          "alsoDeletesChildren_one": "Bu çalışma alanı silindiğinde {{count}} alt çalışma alanı da silinir.",
-          "moreChildren_other": "+{{count}} tane daha",
-          "moreChildren_one": "+{{count}} tane daha"
         },
         "ImportedWorktreesVisibilityLine": {
           "b7a87dc32f": "Çalışma ağacını göster",
@@ -7985,7 +7788,6 @@
         },
         "SidebarWorkspaceOptionsMenu": {
           "hosts": "Host'lar",
-          "showSection": "Göster",
           "allHostsDetail": "Tüm host'ları göster",
           "configuredSshHost": "Yapılandırılmış SSH",
           "projectSshHost": "Proje SSH",
@@ -8035,7 +7837,6 @@
           "219ebf1961": "Branch adı",
           "folderPathIdentity": "Branch / klasör yolu",
           "cli": "Orca CLI",
-          "workspaceOptions": "Çalışma alanı seçenekleri",
           "optionsActiveFilters_one": "Çalışma alanı seçenekleri ({{count}} etkin filtre)",
           "optionsActiveFilters_other": "Çalışma alanı seçenekleri ({{count}} etkin filtre)",
           "optionsFilterCount_one": "Çalışma alanı seçenekleri ({{count}} filtre)",
@@ -8093,9 +7894,6 @@
           "0f33af979b": "Kısmi checkout. Bu yolların dışındaki dosyalar diskte bulunmaz.",
           "4f964d5e8c": "sparse",
           "7d517f82e2": "birincil",
-          "4eba2ea99e": "Otomatik adlandırma başarısız oldu. Ayrıntıları görmek için tıklayın.",
-          "74522ee457": "yeniden adlandırma başarısız oldu",
-          "02e19349f4": "Otomatik yeniden adlandırma başarısız oldu: hatayı görüntüle",
           "691ccfd622": "Siliniyor…",
           "deleteFailed": "Silme başarısız",
           "35ccfe2475": "Proje {{value0}}",
@@ -8876,7 +8674,6 @@
           "stopped": "Durduruldu",
           "unverifiable": "Bilinmiyor",
           "title": "WSL dağıtımı ekle",
-          "description": "Orca sunucusunu dağıtım içinde çalıştırır; böylece git, dosyalar ve terminaller doğrudan Linux'ta çalışır. Bu dağıtımda \\\\wsl.localhost üzerinden açtığınız projeler, terminalleri boşta kaldığında otomatik olarak bu ana bilgisayara taşınır; Windows sürücüsündeki (/mnt/…) projeler bu bilgisayarda kalır. Taşınan bir projeyi kenar çubuğundan geri getirebilirsiniz.",
           "distro": "Dağıtım",
           "loading": "WSL dağıtımları aranıyor…",
           "placeholder": "Dağıtım seçin",
@@ -9140,12 +8937,6 @@
           "0335bd31d5": "Oran sınırı verilerini almak için __Host-console_session dahil tam opencode.ai Cookie başlığını yapıştırın.",
           "ea631977b5": "OpenCode Go sağlayıcı ayarlarını yapılandırın.",
           "4ac10b4d08": "OpenCode Go",
-          "c2aee76420": "{{value0}} için Google ile kimlik doğrulaması yapmak amacıyla yerel Gemini CLI kurulumunuzdan OAuth kimlik bilgilerini çıkarır. Bu, Orca'ya değil Gemini CLI uygulamasına verilen kimlik bilgilerini kullanır. Google, CLI'yi güncellerse bozulabilir. Kendi sorumluluğunuzda kullanın.",
-          "96f3649526": "Gemini CLI kimlik bilgilerini kullan (deneysel)",
-          "d676c41fc6": "Google ile kimlik doğrulaması yapmak amacıyla yerel Gemini CLI kurulumunuzdan OAuth kimlik bilgilerini çıkarır. Bu, Orca'ya değil Gemini CLI uygulamasına verilen kimlik bilgilerini kullanır. Google, CLI'yi güncellerse bozulabilir. Kendi sorumluluğunuzda kullanın.",
-          "0c7f915b01": "Gemini CLI kimlik bilgilerini kullan",
-          "973741a871": "Mevcut Gemini CLI oturumlarını kullanılabilir tutun. Gemini kimlik bilgileri Antigravity'de oturum açmanızı sağlamaz.",
-          "0c64dc2a64": "Gemini CLI (eski)",
           "db209ee572": "Kaldır",
           "8a0f870153": "Yeniden kimlik doğrula",
           "3d245ef7d9": "Codex, bu girişin güncel olmadığını bildirdi",
@@ -9450,7 +9241,6 @@
         },
         "BrowserProfileRow": {
           "8e636cae25": "\"{{value0}}\" profili kaldırıldı.",
-          "2d4bea7f35": "Varsayılan çerezler temizlendi.",
           "796d846483": "Çerez içe aktarılmadı",
           "c29648fe5b": "Etkin",
           "b4c167764d": "Dosyadan {{value0}} çerez, {{value1}} içine aktarıldı.",
@@ -9458,10 +9248,7 @@
           "b4e9d3f2a1c5": "{{value1}} kaynağından {{value0}} çerez, {{value2}} içine aktarıldı.",
           "c5a273a809": "{{value0}} kaynağından",
           "80bffd32bf": "Çerezleri İçe Aktar",
-          "bd7d68f138": "Dosyadan…",
-          "4054c458e1": "Varsayılan çerezleri temizle",
-          "3b662becd5": "Varsayılan profildeki çerezler temizlensin mi?",
-          "f159cf5a3e": "Bu profildeki sitelerden çıkış yapmanıza neden olabilir."
+          "bd7d68f138": "Dosyadan…"
         },
         "BrowserUseComputerUseNotice": {
           "79209b37b9": "Çerez içe aktarma uygun değilse Computer Use, yerel uygulamaları kontrol edebilir ve uygun olduğunda mevcut oturum açılmış tarayıcı oturumlarını kullanabilir. Orca Computer Use becerisini yükleyin; macOS ayrıca gizlilik izinleri gerektirir.",
@@ -9819,21 +9606,14 @@
         },
         "GeneralUpdateSettingsSection": {
           "8a52ca1d02": "Sürüm notları",
-          "d89806cc89": "yüklenmeye hazır.",
-          "a6b37929dc": "Sürüm",
-          "8311da27ba": "kullanılabilir. İndirmek için \"Güncellemeyi İndir\"e tıklayın.",
           "02dc082e70": "Güncelleme indirmesi başlatılamadı.",
           "ceb579abaf": "Uygulama güncellemelerini kontrol edin ve daha yeni bir Orca sürümü yükleyin.",
           "bd79d412f0": "Güncelleme kontrolü başarısız oldu. {{value0}}",
           "b9ad70c30d": "Güncelleme hatası. {{value0}}",
-          "2a48034c4c": "v{{value0}} indiriliyor... %{{value1}}",
           "f40d88390d": "En son sürümdesiniz.",
           "31fd7150cf": "Güncellemeler kontrol ediliyor...",
           "d69a09b672": "Güncellemeler açılışta otomatik olarak kontrol edilir.",
-          "e3b9d21c07": "kullanılabilir. Orca'yı sistem paket yöneticiniz aracılığıyla güncelleyin, Orca bu sürümü kendisi yükleyemez.",
           "6d27bd46e3": "Güncellemeleri Kontrol Et",
-          "857ca887da": "Güncellemeyi İndir (",
-          "c0a8f827c7": "Güncellemek İçin Yeniden Başlat (",
           "downloadUpdate": "Güncellemeyi indir",
           "restartToUpdate": "Güncellemek için yeniden başlat",
           "versionAvailable": "{{version}} sürümü kullanılabilir.",
@@ -11282,13 +11062,6 @@
             "61f7d1fcbe": "çerez",
             "37020a02c2": "konsol",
             "25591bf95b": "Hız sınırı bilgisi almak için __Host-console_session dahil tam opencode.ai Cookie başlığını yapıştırın.",
-            "b7c2cee442": "deneysel",
-            "7118d2f908": "kimlik bilgileri",
-            "933deaf732": "oauth",
-            "8630464352": "cli",
-            "e8e1ff3887": "gemini",
-            "bada4a3218": "Google ile kimlik doğrulamak için yerel Gemini CLI kurulumunuzdan OAuth kimlik bilgilerini çıkarır.",
-            "d819755b02": "Gemini CLI kimlik bilgilerini kullan",
             "35b461d817": "giriş yap",
             "f2d666a886": "opsiyonel",
             "8b06729e0f": "etkin",
@@ -11534,9 +11307,6 @@
             "d77537b580": "opencode-go",
             "a9d56852eb": "opencode",
             "7f72de7cbe": "Durum çubuğunda OpenCode Go token ve maliyet kullanımını gösterin.",
-            "51b0ccd6a2": "google",
-            "2804a920ad": "gemini",
-            "9660c5b2f1": "Durum çubuğunda Gemini token ve maliyet kullanımını gösterin.",
             "97957e374e": "openai",
             "8dfd676c28": "codex",
             "e9e4412545": "Durum çubuğunda Codex token ve maliyet kullanımını gösterin.",
@@ -11578,8 +11348,6 @@
               "pr": "pr",
               "duplicate": "yinelenen"
             },
-            "antigravityUsageDescription": "Durum çubuğunda Antigravity abonelik kullanımını gösterin.",
-            "antigravityKeyword": "antigravity",
             "e7d1b0f3a5": "Grok CLI OAuth'tan haftalık kredi kullanımını gösterin.",
             "d6c0a9e2f4": "grok",
             "c5b9f8d1e3": "xai",
@@ -11610,7 +11378,6 @@
             "1b404ee6ad": "Orca Mobile Düğmesini Göster",
             "183e6b8ef9": "ZCode Kullanımı",
             "d408ece868": "Kapatınca Sistem Tepsisine Küçült",
-            "585be839e9": "Gemini Kullanımı",
             "20e7d30150": "OpenCode Go Kullanımı",
             "ca64c95969": "Grok Kullanımı",
             "7f5d534f81": "Otomasyonlar Düğmesini Göster",
@@ -11624,7 +11391,6 @@
             "c29089716e": "Kimi Kullanımı",
             "96e32c1118": "MiniMax Kullanımı",
             "aff6e6afdf": "IDE Yazı Tipi",
-            "ba1f9d39a6": "Antigravity Kullanımı",
             "museUsageDescription": "Muse abonelik kotasını durum çubuğunda göster.",
             "muse": "muse",
             "meta": "meta",
@@ -13703,8 +13469,6 @@
           "restarting": "Yeniden başlatılıyor…",
           "updated": "Güncellendi",
           "failed": "Güncelleme başarısız oldu",
-          "serviceManagerHelp": "Orca'yı sunucu host'unda güncelleyin; .deb veya .rpm'den yüklendiyse sistem paket yöneticisi üzerinden, aksi halde onu başlatan servis yöneticisi üzerinden.",
-          "unpackedHelp": "Geliştirme derlemeleri kaynak kopyalarından güncellenmelidir.",
           "legacyHelp": "Bu sunucu uzaktan güncellenemiyor. Sunucunun ana makinesinde Orca'yı güncelleyin.",
           "managedOverSshHelp": "Bu masaüstü uygulaması bu sunucuyu SSH üzerinden günceller. Uzak Orca sunucuları bölümünde sunucunun satırındaki Güncelle seçeneğini kullanın.",
           "nodeServerHelp": "Uzaktan güncellemeler kapalı: Bu sunucu Orca'yı, Orca'nın Node sunucusu (orcad) gibi yerleşik güncelleyicisi olmadan çalıştırıyor. Sunucuya yeni Orca sürümünü kurun, ardından orca serve komutunu yeniden başlatın.",
@@ -14059,9 +13823,6 @@
           "title": "Güncelleme kanalı",
           "description": "Güncelleme kanalını değiştirin veya daha eski sürümler de dahil olmak üzere yayımlanmış bir sürüme geçin. Doğrulanmamış sürümler çalışmayabilir.",
           "devOnly": "Geliştirme için",
-          "channelAriaLabel": "Güncelleme kanalı",
-          "hourlyWarning": "Saatlik sürümler doğrudan main'den, test kapısı olmadan yayınlanır ve Windows sürümleri imzasızdır. Kararlı bir sürümü hazır tutun.",
-          "dailyWarning": "Günlük sürümler doğrudan main'den, test kapısı olmadan yayınlanır ve Windows sürümleri imzasızdır. Kararlı bir sürümü hazır tutun.",
           "adhocWarning": "Windows sürümleri imzasızdır. Sürümü hazırlayan kişi desteği bırakabilir. Elinizin altında kararlı bir sürüm bulundurun.",
           "loadingBuilds": "Sürümler yükleniyor…",
           "noBuilds": "Sürüm bulunamadı",
@@ -14793,7 +14554,6 @@
           "moreWaysToAdd": "Sunucu eklemenin diğer yolları",
           "pasteAccessLink": "Erişim bağlantısını yapıştır",
           "checkForUpdates": "Güncellemeleri denetle",
-          "emptyDescription": "Bir geliştirme makinesini, bulut makinesini veya evdeki masaüstü bilgisayarı eşleştirin. Bu bilgisayar uykuya geçtiğinde oturumlarınız orada çalışmaya devam eder.",
           "movePaused": "Taşıma duraklatıldı",
           "shareTitle": "Bu bilgisayarı paylaş",
           "done": "Bitti",
@@ -14876,7 +14636,6 @@
           "attentionUnwritable": "Dikkat gerekiyor · Orca tarafından {{folder}} konumuna yazılamıyor",
           "attentionBusy": "Dikkat gerekiyor · Burada başka bir becerinin yüklenmesi hâlâ sürüyor",
           "attentionUnreadable": "Dikkat gerekiyor · Bu kopyadaki bazı dosyalar Orca tarafından okunamıyor",
-          "attentionEdited": "Dikkat gerekiyor · Bu kopyayı düzenlediniz",
           "attentionOther": "Dikkat gerekiyor · Bu adı zaten başka bir beceri kullanıyor",
           "attentionSharedNotCurrent": "Dikkat gerekiyor · Bu klasörün kullandığı paylaşılan kopya Orca'ya ait değil",
           "resultUpdateSkippedPlaces": "{{result}} · {{places}} konumda güncelleme atlandı: {{reason}}",
@@ -15527,13 +15286,7 @@
             "c76693e456": "Bu çalışma alanı için dosyalar yüklenemedi:"
           },
           "GitHistoryPanel": {
-            "cf7cad58d2": "Henüz commit yok",
-            "d0fb0f4bf2": "Commit'leri yenile",
-            "9f7535d22b": "Ref'ler, tam olarak o commit'i işaret eden branch veya tag adlarıdır. Yalnızca Git'in commit için adlandırılmış bir ref'i olduğu yerlerde görünürler.",
-            "9289ba0cb9": "Ref nedir?",
-            "d836037d02": "Commit'ler",
             "8232c8b2f2": "{{value0}} commit'ini aç: {{value1}}",
-            "e5e81e59a6": "Commit'leri yeniden boyutlandır",
             "6d1e0a7c3b": "Commit dosyaları yüklenemedi"
           },
           "HostedReviewActions": {
@@ -15694,7 +15447,6 @@
             "476b77745b": "Base Ref'i Değiştir",
             "ed34038d0d": "Branch karşılaştırmasını yenile",
             "493f963029": "Base ref'i değiştir",
-            "11b5dd8e41": "Şununla karşılaştırılıyor",
             "a9bf7c171a": "Commit Başarısız Oldu",
             "011f9713fc": "Commit engellendi",
             "cc199ccc5f": "Diğer commit ve remote işlemleri",
@@ -15838,8 +15590,6 @@
             "c8e4a1f902": "Filtre: {{value0}}",
             "b3c8f1a902": "Dosyaları ada göre filtrele",
             "d4f8c2a901": "Filtreyi temizle ve kapat",
-            "e8a1c4b203": "vs",
-            "4b4a7de138": "İnceleme sayfasını tarayıcıda aç",
             "createPrIntentCommitBlockedSummary": "Commit engellendi: {{value0}} Sorunu düzeltip PR Oluştur'u tekrar deneyin.",
             "pushRecovery": {
               "4b37ae99b0": "Bu push hatasını düzeltmek için varsayılan AI ajanını başlat",
@@ -15859,7 +15609,6 @@
             "97e7124eac": "Kaynak Kontrolü yenilenemedi. Tekrar deneyin.",
             "b8c2e1a904": "{{value0}} → {{value1}}",
             "a4e93c21d7": "Geçerli branch: {{value0}}",
-            "c7d4e2f801": "Base ref'i değiştir: {{value0}}",
             "createPrIntentGenerateDetailsFailed": "İnceleme ayrıntıları oluşturulamadı. PR Oluştur'u tekrar deneyin.",
             "entryStageFailed": "“{{value0}}” stage edilemedi",
             "entryUnstageFailed": "“{{value0}}” stage'den çıkarılamadı",
@@ -16107,8 +15856,6 @@
                 "pendingCount_one": "{{count}} bekleyen",
                 "unresolvedCount_other": "{{count}} çözülmemiş",
                 "unresolvedCount_one": "{{count}} çözülmemiş",
-                "sendQueuedCommentsToAi_other": "Kuyruktaki {{count}} yorumu AI'ya gönder",
-                "sendQueuedCommentsToAi_one": "Kuyruktaki {{count}} yorumu AI'ya gönder",
                 "conflictsBlockThisMr": "Çakışmalar bu MR'ı engelliyor",
                 "conflictsBlockThisPr": "Çakışmalar bu PR'ı engelliyor",
                 "copyComment": "Yorumu kopyala",
@@ -16416,7 +16163,6 @@
                   "titleCommitAndPush": "Stage edilen değişiklikleri commit'leyin ve push edin",
                   "commitForcePush": "Commit'le ve force push et",
                   "commitPush": "Commit'le ve push et",
-                  "titleOperationInProgress": "İşlem devam ediyor…",
                   "titleAbortRebaseInProgress": "Devam eden rebase işlemini iptal edin",
                   "titleAbortMergeInProgress": "Devam eden merge işlemini iptal edin",
                   "titleNothingToPushTo": "{{upstreamName}} hedefine push edilecek bir şey yok",
@@ -16568,15 +16314,7 @@
               "conflict": {
                 "status": {
                   "cards": {
-                    "5302a1ddba": "Merge conflict'leri",
-                    "7f3af87549": "Rebase conflict'leri",
-                    "6a8e9ad490": "Cherry-pick conflict'leri",
-                    "bdf8772106": "Conflict'ler",
-                    "edc2d82a2b": "Merge devam ediyor",
-                    "5c3707aa44": "Rebase devam ediyor",
-                    "ffe53a1da6": "Cherry-pick devam ediyor",
-                    "35eb76d323": "İşlem devam ediyor",
-                    "completeMerge": "Birleştirmeyi tamamla"
+                    "bdf8772106": "Conflict'ler"
                   }
                 }
               },
@@ -17491,34 +17229,11 @@
             "0bb39f8fe6": "Gönder",
             "69334b4b10": "Sesli yazdırma",
             "29f2d13839": "Bir komut yazın…",
-            "817090af40": "Ctrl+C",
-            "53ff909568": "Tab",
-            "4930eaaae7": "Esc",
             "fa22927f13": "Yapıştır",
             "985373052e": "Telefon moduna geç",
-            "58a9ee6003": "tool-call biçimlendirmesi. Sırada diff eklememi ister misiniz?",
-            "aa64b519c6": "terminal ekranı. Tokyonight paleti, Menlo, gerçek claude",
-            "e75112c834": "Eşleştirme tarama slaytını yüksek çözünürlüklü bir",
-            "3ce3e8c892": "14 geçti, 1 atlandı (1.8sn)",
-            "4b3666f9a9": "src/cache/worktree-cache.test.ts",
-            "1d448b69f7": "PASS",
-            "d39445686a": "src/transport/host-store.test.ts",
-            "a6e7cdc688": "pnpm test --filter mobile",
-            "21b67dfc92": "Bash",
-            "d6d1041a1c": "⎿ Eşleştirme tarama slaytı terminal oturumuyla değiştirildi",
-            "336c0e070e": "mobile/orca-mobile-sidebar-mock-v3.html",
-            "6d4ebd5833": "Edit",
-            "fc83e0d5ef": "⎿ 2103 satır okundu",
-            "80cc356591": "Read",
-            "2c10d43745": "claude",
-            "e0f98be657": "orca/feat-mobile-page",
-            "2defc05141": "dev@mac",
-            "da121ba48d": "PLAN.md",
-            "e4befee569": "shell",
             "606aa93192": "Dosyalar",
             "94febb0976": "Kaynak kontrolü",
             "8d6516312d": "2 terminal · claude etkin",
-            "8432787c4e": "feat/mobile-page",
             "8fd998acd3": "Geri"
           },
           "WorktreeListSlide": {
@@ -18154,7 +17869,6 @@
           },
           "useEmulatorScreenKeyboard": {
             "pasteTooLarge": "Yapıştırılan içerik emülatör klavye girişi için çok büyük.",
-            "unsupportedPasteText": "Emülatör klavye yapıştırma yalnızca ABD klavye metnini destekler.",
             "pasteTargetUnavailable": "Cihaz hazır olmadığı için emülatör klavye yapıştırma başarısız oldu."
           }
         }
@@ -18183,10 +17897,6 @@
           "39b6b9e4e4": "Branch'e Commit'lendi"
         },
         "CombinedDiffViewer": {
-          "1da745c551": "Gönderildi",
-          "84898c548d": "Temizle",
-          "88b70d0ef5": "Kopyala",
-          "bb84b4c374": "AI notları",
           "948a5fd6c8": "Notları Temizle",
           "0f806a2ab1": "İptal",
           "b6c3b84476": "Dosya ağacını göster",
@@ -18196,7 +17906,6 @@
           "820ec01f24": "Conflict'li dosyalar ayrı incelenir",
           "fd8892b120": "Görüntülenecek değişiklik yok",
           "eb5f40e49c": "Bu diff görünümü, normal iki yönlü diff işleyişi conflict'e karşı güvenli olmadığından çözülmemiş conflict'leri hariç tutar.",
-          "45cf23b418": "Notlar temizlenemedi.",
           "ec5053c7f5": "Yan Yana",
           "f786fd54e1": "Satır İçi",
           "ea08dae15b": "Tümünü Daralt",
@@ -18211,19 +17920,12 @@
           "noExtension": "(uzantı yok)",
           "diffLoadTimedOut": "Diff yüklemesi tamamlanamadı.",
           "diffLoadFailed": "Diff yüklenemedi.",
-          "moreNotesInSourceControl_other": "Kaynak Kontrolü bölümünde {{count}} not daha",
-          "moreNotesInSourceControl_one": "Kaynak Kontrolü bölümünde {{count}} not daha",
-          "clearNotesConfirm_other": "Bu worktree'deki {{count}} not temizlensin mi?",
-          "clearNotesConfirm_one": "Bu worktree'deki {{count}} not temizlensin mi?",
           "changedFilesVs_other": "{{baseRef}} ile karşılaştırıldığında {{count}} dosya değişti",
           "changedFilesVs_one": "{{baseRef}} ile karşılaştırıldığında {{count}} dosya değişti",
           "changedFilesIn_other": "{{compareRef}} içinde {{count}} dosya değişti",
           "changedFilesIn_one": "{{compareRef}} içinde {{count}} dosya değişti",
           "changedFiles_other": "{{count}} değişen dosya",
           "changedFiles_one": "{{count}} değişen dosya",
-          "showAiNotes_other": "{{count}} AI notunu göster",
-          "showAiNotes_one": "{{count}} AI notunu göster",
-          "send": "Gönder",
           "openDiff": "Diff'i aç",
           "openInEditor": "Düzenleyicide aç",
           "skippedConflictsExcluded": "{{count}} çözülmemiş conflict bu diff görünümünden hariç tutuldu."
@@ -18425,7 +18127,6 @@
           "b1bfc04034": "Seçili metin",
           "f37b98999e": "Bu not",
           "2b2b31382c": "Front Matter",
-          "bb629de58a": "Notları ajan için kopyala",
           "322afab6ff": "İnceleme notları",
           "0f9969a159": "İlk inceleme notuna git",
           "12052c639c": "Aramayı kapat",
@@ -18488,12 +18189,10 @@
         },
         "MonacoEditor": {
           "68cb83f4a7": "Seçili metne not ekle",
-          "largePasteTooLarge": "Yapıştırılan içerik çok büyük.",
-          "fd68ae03b3": "Dosyalarda Ara"
+          "largePasteTooLarge": "Yapıştırılan içerik çok büyük."
         },
         "NotesSendMenu": {
           "44dc5e60a6": "Notları gönder",
-          "433928cd9f": "{{value0}} bir ajana gönder",
           "thisNote": "Bu not",
           "noteAlreadySent": "Not zaten gönderildi",
           "sendNotesToAgent": "Notları bir ajana gönder",
@@ -18579,8 +18278,6 @@
           "3ababd949d": "İnceleme notları"
         },
         "RichMarkdownReviewRailActions": {
-          "636394af72": "Notları ajan için kopyala",
-          "a807596997": "Notlar kopyalandı",
           "8aaf2c4c69": "İnceleme notlarını göster",
           "af02dc2456": "İnceleme notlarını gizle"
         },
@@ -19060,11 +18757,6 @@
           "stopTitle": "Stop Debug",
           "variablesTitle": "Variables",
           "breakpointCount": "{{count}} bp"
-        },
-        "MonacoGutterContextMenu": {
-          "7b57b1b468": "Uzak URL'yi Kopyala",
-          "2e0b1cdc05": "Satır numarasıyla göreli yolu kopyala",
-          "4eaa991bde": "Satır numarasıyla yolu kopyala"
         },
         "PluginEditorNeedsDesktopNotice": {
           "browser": "{{value0}} yalnızca yalıtılmış bir çerçevede çalışır. Tarayıcı istemcileri böyle bir çerçeve sağlayamaz.",
@@ -19797,11 +19489,9 @@
         },
         "AutomationRunHistory": {
           "402651bfb6": "Henüz çalıştırma yok.",
-          "13988187b3": "Token",
           "86a248187e": "Harcama",
           "149c0b49c7": "Çalışma alanı",
           "8faaa00726": "Çalıştırma",
-          "a00e38d1a3": "—",
           "historyUnavailable": "Çalıştırma geçmişi bu sunucudan alınamıyor. Bu, otomasyonun başarısız olduğu veya hiç çalıştırılmadığı anlamına gelmez."
         },
         "AutomationSchedulePicker": {
@@ -19871,7 +19561,6 @@
           "missingWorkspace": "Eksik çalışma alanı",
           "usageUnavailable": "Kullanım bilgisi yok",
           "noRunUsageYet": "Henüz çalıştırma kullanımı yok",
-          "noWorkspace": "Çalışma alanı yok",
           "latestSavedOutput": "En son kaydedilen çıktı",
           "fullOutputUnavailable": "Çıktının tamamı yüklenemedi.",
           "retryFullOutput": "Yeniden dene",
@@ -20015,7 +19704,6 @@
           "failed": "Başarısız",
           "succeeded": "Başarılı",
           "neverRan": "Hiç çalıştırılmadı",
-          "filters": "Filtreler",
           "all": "Tümü",
           "clear": "Filtreleri temizle",
           "agent": "Ajan",
@@ -20377,10 +20065,6 @@
           "hideOtherClients": "Diğer istemcilerin ajanlarını gizle"
         },
         "ActivityThreadHoverCard": {
-          "pathCopied": "Yol panoya kopyalandı",
-          "copyPathFailed": "Yol kopyalanamadı",
-          "workspace": "Çalışma alanı",
-          "copyPath": "Yolu kopyala",
           "jumpToWorkspace": "Çalışma alanına git"
         },
         "ActivityThreadRow": {
@@ -20674,7 +20358,6 @@
       "linear-issue-attribute-filter-dropdowns": {
         "removeFilter": "{{value0}} filtresini kaldır",
         "teamRequired": "Bu çalışma alanı için durum, atanan kişi ve etiketleri yüklemek üzere bir takım seçin.",
-        "filters": "Filtreler",
         "allWorkspacesTitle": "Bir çalışma alanı seçin",
         "allWorkspacesBody": "Durum, atanan kişi ve etiket filtreleri tek bir Linear çalışma alanından gelen id'leri kullanır. Bu özelliklere göre filtrelemek için bir çalışma alanı seçin.",
         "clearAll": "Tüm filtreleri temizle",
@@ -20842,7 +20525,6 @@
         },
         "ArtifactCollection": {
           "loadMore": "Daha fazla yükle",
-          "noMatches": "Eşleşme yok",
           "noMatchingArtifacts": "Eşleşen artifact yok"
         },
         "ArtifactDetailHeader": {
@@ -20935,9 +20617,7 @@
         }
       },
       "BrowserCookieImportMachineNotice": {
-        "clientLabel": "Bu cihazdaki tarayıcılar",
         "remoteLabel": "{{value0}} üzerindeki tarayıcılar",
-        "clientNoteLocalStorage": "İçe aktarmalar bu cihazın tarayıcılarını okur. Çerezler yerel olarak depolanır.",
         "remoteNoteRemoteStorage": "İçe aktarmalar {{value0}} üzerindeki tarayıcıları okur. Çerezler o makinede depolanır ve ekranında bir izin istemi görünebilir."
       },
       "native": {
@@ -21042,25 +20722,7 @@
         "3d8e5f1b9c": "Becerileri listelenmemiş bir bağlantının arkasında paylaşın ve kullandığınız herhangi bir makineye kurun.",
         "c5b3e8a17d": "Orca'da oturum aç"
       },
-      "NativeChatResumeOutcomeRow": {
-        "openChat": "Sohbeti aç",
-        "retry": "Tekrar dene",
-        "dismiss": "Kapat",
-        "unconfirmed": "Sohbete devam edildiği doğrulanamadı",
-        "failed": "Devam edilemedi",
-        "statusFor": "{{value0}}: {{value1}}",
-        "dismissChat": "{{value1}} içindeki \"{{value0}}\" sohbetini kapat",
-        "toResume": "Devam etmek için:"
-      },
       "NativeChatResumeFailureGuidance": {
-        "unconfirmed": "Orca, “devam et” mesajının iletildiğini doğrulayamadı. Başka bir mesaj göndermeden önce sohbeti açıp kontrol edin.",
-        "superseded": "Sohbeti açıp yanıt verin. Yeniden başlatmanın hemen ardından sohbete yeni bir iş geldiği için Orca “devam et” mesajını göndermedi.",
-        "conflict": "Bu sohbet başka bir Orca penceresinde veya terminalinde açık. Orada kapatıp yeniden deneyin.",
-        "ownershipUnknown": "Bu sohbet henüz devam etmeye hazır değil. Biraz bekleyip yeniden deneyin.",
-        "notAttached": "Sohbet yeniden bağlanamadı. Tekrar deneyin veya yeni bir tur başlatmak için sohbeti açın.",
-        "dispatchRejected": "Ajan “devam et” mesajını reddetti. Sohbeti açıp kendiniz bir mesaj gönderin.",
-        "unsupported": "Orca bu sohbete devam edemiyor. Nerede kaldığını görmek için açın.",
-        "fallback": "Orca bu sohbete devam edemedi. Elle devam etmek için açın.",
         "fallbackShort": "Devam ettirilemedi.",
         "unconfirmedShort": "Devam ettiği doğrulanamadı.",
         "supersededShort": "Yeniden başlatmadan sonra yeni iş geldi.",
@@ -21080,41 +20742,6 @@
             "claudeWslDefaultUnavailable": "Bir WSL kanalını yeniden sistem varsayılanına geçirmek yalnızca masaüstü uygulamasında kullanılabilir."
           }
         }
-      },
-      "NativeChatResumeRunPanel": {
-        "description": "Her sohbet tam bağlamıyla geri yüklenir ve nerede kaldığını kontrol etmesi istenir. Bunu kapatabilirsiniz; durum çubuğundan ilerlemeyi izleyebilirsiniz.",
-        "finished": "Orca kapandığında bu sohbetler çalışıyordu. Orca her birini tam bağlamıyla kaldığı yerden geri yükledi ve ajandan devam etmeden önce ne yaptığını kontrol etmesini istedi. Sizin istemleriniz yeniden gönderilmedi.",
-        "finishedUpdate": "Orca bir güncelleme yüklediğinde bu sohbetler çalışıyordu. Orca her birini tam bağlamıyla kaldığı yerden geri yükledi ve ajandan devam etmeden önce ne yaptığını kontrol etmesini istedi. Sizin istemleriniz yeniden gönderilmedi.",
-        "finishedPartial": "Orca kapandığında bu sohbetler çalışıyordu. Orca'nın sürdürdüğü sohbetler tam bağlamlarıyla kaldıkları yerden geri yüklendi ve devam etmeden önce ne yaptıklarını kontrol etmeleri istendi. Sizin istemleriniz yeniden gönderilmedi. Hâlâ ilgi gerektiren veya sürdürülebilecek sohbetler için listeyi kontrol edin.",
-        "finishedPartialUpdate": "Orca bir güncelleme yüklediğinde bu sohbetler çalışıyordu. Orca'nın sürdürdüğü sohbetler tam bağlamlarıyla kaldıkları yerden geri yüklendi ve devam etmeden önce ne yaptıklarını kontrol etmeleri istendi. Sizin istemleriniz yeniden gönderilmedi. Hâlâ ilgi gerektiren veya sürdürülebilecek sohbetler için listeyi kontrol edin.",
-        "resumedOfTotal_other": "Devam edilen sohbet: {{resumed}}/{{count}}",
-        "resumedOfTotal_one": "Devam edilen sohbet: {{resumed}}/{{count}}",
-        "resumingCount_other": "{{count}} sohbete devam ediliyor",
-        "resumingCount_one": "{{count}} sohbete devam ediliyor"
-      },
-      "NativeChatResumeRunStatusIcon": {
-        "waitingForReply": "Yanıt bekleniyor",
-        "starting": "Başlatılıyor",
-        "waitingToStart": "Başlatılmayı bekliyor",
-        "inFlight": "{{value0}} · {{value1}}",
-        "resumed": "Sürdürüldü"
-      },
-      "NativeChatResumeRunSummary": {
-        "done": "{{value1}} öğeden {{value0}} tanesi tamamlandı",
-        "starting": "{{value0}} başlatılıyor",
-        "waitingForReply": "{{value0}} yanıt bekliyor",
-        "waitingToStart": "{{value0}} başlatılmayı bekliyor",
-        "all": "Tümü",
-        "inProgress": "Devam ediyor",
-        "resumed": "Sürdürüldü",
-        "attention": "Sizi bekliyor",
-        "running": "{{value0}} çalışıyor",
-        "filter": "Sohbetleri göster"
-      },
-      "NativeChatResumeAutoNote": {
-        "resuming": "Yeniden başlatmanın ardından otomatik olarak sürdürülüyor.",
-        "resumed": "Yeniden başlatmanın ardından otomatik olarak sürdürüldü.",
-        "changeInSettings": "Ayarlar bölümünde değiştir"
       },
       "TaskPageJiraSavedFilters": {
         "6c381858a1": "Kayıtlı filtreler",
@@ -21550,49 +21177,13 @@
           "insertColumnLeft": "Soluna sütun ekle",
           "insertColumnRight": "Sağına sütun ekle",
           "deleteColumn": "Sütunu sil",
-          "deleteTable": "Tabloyu sil",
-          "addLink": "Bağlantı ekle",
-          "format": "Biçim",
-          "bold": "Kalın",
-          "italic": "İtalik",
-          "strike": "Üstü çizili",
-          "inlineCode": "Satır içi kod",
-          "codeBlock": "Kod bloğu",
-          "quote": "Alıntı",
-          "paragraph": "Paragraf",
-          "bodyText": "Gövde metni",
-          "heading1": "Başlık 1",
-          "heading2": "Başlık 2",
-          "heading3": "Başlık 3",
-          "heading4": "Başlık 4",
-          "heading5": "Başlık 5",
-          "bulletList": "Madde işaretli liste",
-          "numberedList": "Numaralı liste",
-          "checklist": "Kontrol listesi",
-          "insert": "Ekle",
-          "link": "Bağlantı",
-          "image": "Resim",
-          "divider": "Ayırıcı",
-          "paste": "Yapıştır",
-          "pasteAsPlainText": "Düz metin olarak yapıştır",
-          "addToDictionary": "Sözlüğe ekle"
+          "deleteTable": "Tabloyu sil"
         },
         "dashboard": {
           "popout": {
             "window": {
               "title": "Orca Ajan Panosu"
             }
-          }
-        }
-      },
-      "ipc": {
-        "diagnostics": {
-          "uploadConfirm": {
-            "send": "Gönder",
-            "cancel": "İptal",
-            "title": "Bu dosya destek ekibine gönderilsin mi?",
-            "message": "Bu işlem, incelediğiniz ve hassas bilgileri gizlenmiş uygulama tanılama dosyasını yükler.",
-            "detail": "Tanılama kimliği: {{id}}\nTanılama kayıtları: {{records}}\nBoyut: {{sizeKb}} KB"
           }
         }
       }
@@ -22437,7 +22028,6 @@
         "expand": "Genişlet"
       },
       "question": {
-        "step": "Adım {{value0}}",
         "otherPlaceholder": "Yanıtınızı yazın",
         "cancel": "İptal",
         "send": "Gönder",
@@ -22699,7 +22289,6 @@
         "steerHint": "Ajan çalışmaya devam ederken şimdi gönder",
         "sendHint": "Bu mesajı şimdi gönder",
         "delete": "Sil",
-        "moreActions": "Diğer işlemler",
         "moveChanged": "Bu taşımadan önce kuyruk değişti. Mesajı yeniden sürüklemeyi deneyin.",
         "reorderHint": "Sırayı değiştirmek için sürükleyin veya Up ve Down ok tuşlarını kullanın.",
         "reorderMessage": "Mesajın sırasını değiştir",
@@ -22709,7 +22298,6 @@
         "listLabel": "Kuyruktaki mesajlar",
         "alreadySent": "Bu mesaj zaten gönderildi.",
         "withdrawnHold": "Gönderilmeden önce durduruldu",
-        "pausedSendFailed": "Gönderilemedi — tekrar denemek için Gönder'e basın.",
         "paused": "Duraklatıldı",
         "resume": "Devam et",
         "fromSender": "Gönderen",
@@ -22724,8 +22312,6 @@
         "editGonePrompt": "Bu mesaj zaten gönderildi veya kaldırıldı. Ajana yanıt verdikten sonra düzenlediğiniz metin sohbet kutusuna getirilecek.",
         "imageCount_one": "{{count}} görsel",
         "imageCount_other": "{{count}} görsel",
-        "collapse": "Daralt",
-        "expand": "Genişlet",
         "queued": "Sıraya alındı",
         "clearAll": "Tümünü temizle",
         "couldNotSend": "Gönderilemedi",
@@ -22765,9 +22351,6 @@
         "failed": "Bu sohbete devam edilemedi. Yeniden deneyin veya bir mesaj gönderin.",
         "explanation": "Devam ettiğinizde ajan önce son adımının tamamlanıp tamamlanmadığını kontrol eder.",
         "usageLimitExplanation": "Ajandan kaldığı yerden devam etmesini ister. Kullanım sınırı sıfırlandıktan sonra kullanın."
-      },
-      "antigravitySignIn": {
-        "sentence": "Antigravity'de oturum açılmamış. <settings>Ayarlar → Hesaplar → Antigravity</settings> bölümünden oturum açın. Ardından mesajınızı yeniden gönderin."
       },
       "claudeSignIn": {
         "signingIn": "Oturum açılıyor…"
@@ -22958,7 +22541,6 @@
         "copyFailed": "Kopyalanamadı",
         "copyIdentity": "{{value0}} kopyala",
         "detachedCommit": "Commit {{head}} (dal değil)",
-        "folder": "Klasör",
         "mainCheckout": "Ana çalışma kopyası",
         "turnWorking": "Bu sohbetin ajanı çalışıyor. Dalı, sırası bittikten sonra değiştirin.",
         "worktree": "Worktree"
@@ -23690,9 +23272,6 @@
     },
     "workspace": {
       "cleanup": {
-        "presentationFixtures": {
-          "reviewAlphaCleanup": "Alpha temizliğini incele"
-        },
         "presentation": {
           "gitlabMergeRequestNumber": "MR #{{value0}}",
           "githubPullRequestNumber": "PR #{{value0}}"
@@ -23701,8 +23280,6 @@
           "noSizes": "Henüz hiçbir çalışma alanı boyutu ölçülmedi.",
           "noSizesDescription": "Boyutlar, disk kullanımı ölçüldükten sonra görünür.",
           "measureSizesTitle": "Çalışma alanı boyutlarını tara",
-          "sizeOnDisk": "Disk üzerindeki boyut: {{value0}}",
-          "checkingGitRow": "Git durumu kontrol ediliyor",
           "searchPlaceholder": "İsim, repo, branch, yol, ana makine ara",
           "searchLabel": "Çalışma alanlarını ara",
           "filters": "Filtreler",
@@ -23760,7 +23337,6 @@
           "noMatches": "Bu filtrelerle eşleşen çalışma alanı yok.",
           "noMatchesDescription": "Tüm çalışma alanları tek bir listede, bir filtreyi genişletin veya filtreleri temizleyin.",
           "sortBy": "Sıralama ölçütü",
-          "sortByField": "{{value0}} ile sırala",
           "sort": {
             "lastActivity": "Son etkinlik",
             "lastVisited": "Son açılma",
@@ -23816,17 +23392,11 @@
             "none": "Hiçbiri yok"
           },
           "idleSignalField": "Boşta kalma sinyali",
-          "updatedAgo": "{{value0}} güncellendi",
-          "refreshing": "Yenileniyor…",
-          "refreshingProgress": "Yenileniyor {{value0}}/{{value1}}",
-          "notMeasured": "Ölçülmedi",
           "openWorkspaceNamed": "{{value0}} aç",
           "openWorkspace": "Çalışma alanını aç",
-          "workspaceStatus": "Çalışma alanı durumu: {{value0}}",
           "measuringSizesProgress": "Taranıyor {{value0}}/{{value1}}",
           "measuringSizes": "Boyutlar taranıyor",
           "measureSizesFailed": "Çalışma alanı boyutları taranamadı",
-          "selectedCount": "{{value0}} seçildi",
           "gitStatusCheckFailed": "Git durumu kontrolü başarısız oldu",
           "gitStatusUnverified": "Git durumu doğrulanamadı",
           "deleteAnyway": "Yine de sil",
@@ -23874,14 +23444,10 @@
               "finishedAgents": "Tamamlanmış ajanlar"
             }
           },
-          "forceDeleteRisk_other": "Şu anda {{count}} çalışma alanında risk var ve bunların zorla silinmesi gerekebilir",
-          "forceDeleteRisk_one": "Şu anda {{count}} çalışma alanında risk var ve bunların zorla silinmesi gerekebilir",
           "selectionVanishedCount_other": "Seçili {{count}} çalışma alanı artık mevcut değil.",
           "selectionVanishedCount_one": "Seçili {{count}} çalışma alanı artık mevcut değil.",
           "selectionWithheldCount_other": "Seçili {{count}} çalışma alanı geçerli filtreler tarafından gizlendiği için seçimden çıkarıldı.",
           "selectionWithheldCount_one": "Seçili {{count}} çalışma alanı geçerli filtreler tarafından gizlendiği için seçimden çıkarıldı.",
-          "selectAllSafetyChecked_other": "Güvenlik kontrolünden geçen {{count}} çalışma alanının tümünü seç",
-          "selectAllSafetyChecked_one": "Güvenlik kontrolünden geçen {{count}} çalışma alanının tümünü seç",
           "lastActive": "Son etkinlik: {{value0}}",
           "projectNamed": "Proje: {{value0}}",
           "pathLabel": "Yol",
@@ -24015,7 +23581,6 @@
       },
       "delete": {
         "changes": {
-          "permanentLoss": "Git çalışma alanlarındaki commit edilmemiş veya izlenmeyen tüm değişiklikler kalıcı olarak silinecek.",
           "unavailable": "Değişiklikler kontrol edilemedi",
           "checking": "Değişiklikler kontrol ediliyor…",
           "checkingDetails": "Kontrol ediliyor…",
@@ -24036,7 +23601,6 @@
           "line_one": "{{count}} dosyadaki kaydedilmemiş düzenlemeler silinecek: {{files}}",
           "line_other": "{{count}} dosyadaki kaydedilmemiş düzenlemeler silinecek: {{files}}"
         },
-        "ignoredFilesLost": "Yok sayılan dosyalar kaybolacak: {{names}}",
         "ignoredFilesUnchecked": "Yok sayılan dosyalar tam olarak kontrol edilemedi",
         "ignoredFiles": {
           "none": "Yok sayılan yerel dosya yok",
@@ -24421,7 +23985,6 @@
           "dialog": {
             "createToken": "Oluştur",
             "environmentManagedLine": "ORCA_BITBUCKET_* ortam değişkenleriyle ayarlandı. Burada kaydetmek için bunları kaldırın.",
-            "savedLocallyOnly": "Yalnızca bu bilgisayara kaydedilir.",
             "accessTokenNeeds": "Pull request'lere okuma erişimi gerekir.",
             "atlassianEmail": "Atlassian e-postası",
             "requiredScopes": "Gerekli kapsamlar",
@@ -24800,8 +24363,6 @@
       "failed": "Kurulum başarısız oldu. Yeniden deneyin.",
       "cancelFailed": "Kurulum iptal edilemedi. Yeniden deneyin.",
       "install": "{{agent}} yükle",
-      "installManaged": "Orca'nın kopyasını yükle",
-      "installed": "Yüklendi",
       "notInstalled": "Yüklü değil.",
       "progress": "{{agent}} indirmesi",
       "readFailed": "Bu ana makinede {{agent}} kontrol edilemedi. Yeniden deneniyor.",
@@ -24855,12 +24416,9 @@
     },
     "orchestration": {
       "workerAutoClose": {
-        "running": "Geçici orkestrasyon çalışanı · Tamamlandıktan 2 dakika sonra kapanır",
-        "finished": "Geçici orkestrasyon çalışanı tamamlandı · {{countdown}} içinde kapanır",
         "keepOpen": "Açık tut",
         "bannerRunning": "Tamamlandıktan {{minutes}} dk sonra kapanır",
         "bannerFinished": "Tamamlandı · {{countdown}} içinde kapanır",
-        "temporaryBadge": "Geçici",
         "bannerFinishedStatus": "Çalışan tamamlandı · yakında kapanır",
         "boundRunning": "{{worker}} ile birlikte kapanır",
         "boundFinished": "{{worker}} tamamlandı · {{countdown}} içinde kapanır",
@@ -25084,7 +24642,6 @@
     "notes": {
       "sendButton": {
         "sendCommentsToAgent_one": "{{count}} yorumu bir ajana gönder",
-        "clearPageNotes_one": "Bu sayfadaki {{count}} not silinsin mi?",
         "sendShort": "{{count}} gönder",
         "clearNotes": "Notları temizle…",
         "sending": "Gönderiliyor…",
@@ -25095,7 +24652,6 @@
         "sendComments_other": "{{count}} yorumu gönder",
         "sendComments_one": "{{count}} yorumu gönder",
         "copyNotes": "Notları kopyala",
-        "clearPageNotes_other": "Bu sayfadaki {{count}} not silinsin mi?",
         "sendNotesToAgent_other": "{{count}} notu bir ajana gönder",
         "sentNotesStillListed": "Notlar gönderildi ama hâlâ listede.",
         "removeSentNotes": "Kaldır"
@@ -25188,10 +24744,6 @@
   },
   "featureTips": {
     "voice": {
-      "demoPrompt": "Bu diff'i uç durumlar için inceleyin ve bulduğunuz her şey için test ekleyin.",
-      "startDictation": "Sesli yazmayı başlat",
-      "agentPromptTitle": "Ajan istemi",
-      "listening": "Dinleniyor...",
       "unassignedInstruction": "Odaklanmış bir bölmede sesli yazmayı başlatmadan önce bir sesli yazma kısayolu atayın.",
       "shortcutInstruction": "Bir terminale, düzenleyiciye veya ajan istemine odaklanın, ardından sesli dikteyi başlatmak için <shortcut/> tuşuna basın. Durdurmak için tekrar <shortcut/> tuşuna basın.",
       "changeInSettings": "Modeli, dikte modunu veya kısayolu istediğiniz zaman <link>Ayarlar → Ses</link> bölümünde değiştirin.",
@@ -25724,13 +25276,6 @@
     "taskComplete": {
       "title": "{{worktree}} içinde görev tamamlandı",
       "body": "Bir kodlama ajanı çalışmasını tamamladı."
-    },
-    "permissionProbe": {
-      "body": "Orca, ajanlar işini bitirdiğinde veya terminallerle ilgilenmeniz gerektiğinde sizi uyaracak."
-    },
-    "startupRegistration": {
-      "title": "Orca size bildirim göndermeye hazır",
-      "body": "Ajanlar işini bitirdiğinde veya terminallerle ilgilenmeniz gerektiğinde Orca'nın sizi uyarabilmesi için bildirimlere izin verin."
     }
   },
   "sessionSearch": {
@@ -26072,28 +25617,20 @@
       "description": "WSL'deki Orca güncellenene kadar buradaki ajanlar dağıtımın varsayılan Claude ve Codex hesaplarını kullanır."
     },
     "antigravity": {
-      "chatSignIn": "Oturum aç",
-      "chatChangeAccount": "Hesabı değiştir",
-      "chatRetry": "Oturum açmayı yeniden dene",
       "chatCancel": "İptal",
       "chatCopyLink": "Oturum açma bağlantısını kopyala",
       "chatCopyFailed": "Bağlantı kopyalanamadı.",
       "chatStarting": "Oturum açma başlatılıyor…",
-      "chatWaiting": "Tarayıcınızda oturum açmayı tamamlayın.",
       "chatOpenFailed": "Bağlantıyı kopyalayıp tarayıcınızda açın.",
       "chatVerifying": "Oturum açma tamamlanıyor…",
-      "chatPasteHelp": "Oturum açtıktan sonra son sayfa yüklenmezse tarayıcınızdan tam adresini kopyalayıp buraya yapıştırın.",
       "chatContinue": "Devam et",
       "chatCancelled": "Oturum açma iptal edildi.",
       "chatExpired": "Oturum açma zaman aşımına uğradı. Yeniden deneyin.",
       "chatFailed": "Oturum açılamadı. Yeniden deneyin.",
-      "chatOtherClient": "Başka bir istemcide oturum açma işlemi devam ediyor.",
       "chatReadFailed": "{{host}} üzerindeki oturum durumu kontrol edilemedi.",
       "retry": "Tekrar dene",
       "changed": "agy'nin kendi hesabı değişti. agy'yi başlatmadan önce kayıtlı bir hesabı yeniden seçin.",
       "refresh": "Hesapları yenile",
-      "usage": "Kullanımı yenile",
-      "usageReading": "Oturum: {{session}} · Haftalık: {{weekly}}",
       "saved": "Kaydedilmiş Google hesabı",
       "remove": "Kaldır",
       "searchDescription": "Çalıştırma ana makinesinde agy'nin kullandığı Google hesaplarını kaydedin ve seçin.",
@@ -26110,8 +25647,6 @@
       "settingsIncomplete": "Bir Antigravity hesap türü seçin ve Google Cloud projesini ve konumunu girin.",
       "settingsLoadFailed": "Orca Antigravity oturum açma ayarlarınızı yükleyemedi. Tekrar deneyin.",
       "settingsSaveFailed": "Orca Antigravity oturum açma ayarlarınızı kaydedemedi. Tekrar deneyin.",
-      "lastReading": "{{reading}} · Okunma zamanı: {{time}}",
-      "noReading": "Kullanım bilinmiyor: henüz okunmadı",
       "fd47b5a5dd": "Antigravity Hesapları",
       "windowsChanged": "Ana bilgisayarın varsayılan hesabı değişti. Kayıtlı bir hesabı yeniden kullanmak için seçin.",
       "enterprise": "Gemini Enterprise",
@@ -26326,11 +25861,9 @@
   "worktree": {
     "nestedRemoval": {
       "refreshFailed": "Çalışma alanı listesi yenilenemedi",
-      "review": "İç içe worktree'lerle birlikte sil…",
       "description": "Bu işlem, \"{{name}}\" çalışma alanını, aşağıda listelenen tüm iç içe worktree'leri ve commit edilmemiş değişiklikler de dahil olmak üzere içlerindeki tüm dosyaları kalıcı olarak siler. Terminalleri ve ajanları durdurulacak.",
       "detached": "Ayrık HEAD",
       "loading": "İç içe worktree'ler kontrol ediliyor…",
-      "order": "Önce iç içe worktree'ler silinir. Biri silinemezse silme işlemi durur ve üst worktree korunur. Branch'ler için mevcut silme ayarlarınız uygulanır.",
       "cancel": "İptal",
       "retry": "Yeniden incele",
       "deleting": "Siliniyor…",
@@ -26363,7 +25896,6 @@
         "withIgnored": "{{what}} ve yok sayılan dosyalar kaybolacak",
         "ignoredOnly": "Yok sayılan dosyalar kaybolacak"
       },
-      "showChanges": "Değişiklikleri göster",
       "unsavedSuffix": "(kaydedilmedi)",
       "onHost": "{{host}} üzerinde",
       "forceDeletingEllipsis": "Zorla siliniyor…",
@@ -26371,12 +25903,10 @@
       "forceDelete": "Zorla sil",
       "alwaysForceDelete": "Her zaman zorla sil",
       "batchTitle": "{{count}} çalışma alanı silinsin mi?",
-      "batchVerb": "{{count}} çalışma alanını sil",
       "withChildrenTitle_one": "{{name}} ve {{count}} alt çalışma alanı silinsin mi?",
       "withChildrenTitle_other": "{{name}} ve {{count}} alt çalışma alanı silinsin mi?",
       "allVerb": "Tümünü sil",
       "singleTitle": "{{name}} silinsin mi?",
-      "singleVerb": "Çalışma alanını sil",
       "forceExplanation": "Git, değişiklikler olduğu için silemedi. Zorla silme işlemi bu değişiklikleri de siler.",
       "errorDetails": "Ayrıntılar",
       "changesIncomplete": "Bazı değişiklikler tam olarak kontrol edilemedi.",
@@ -26724,8 +26254,6 @@
       "quit": "Orca'dan çık",
       "later": "Daha sonra"
     },
-    "wslMoveInstallHeld": "Bir proje WSL ana makinesine taşınıyor. Taşıma bittiğinde güncellemeyi yükleyin.",
-    "wslMoveUndoInstallHeld": "Bir proje WSL ana makinesinden geri getiriliyor. Bu bittiğinde güncellemeyi yükleyin.",
     "automatic": {
       "downloading": "Orca {{version}} indiriliyor…",
       "installing": "Orca {{version}} kuruluyor…",
@@ -26745,8 +26273,7 @@
       "manual": "Otomatik yükleme yapılamadı. Bu güncellemeyi elle yükleyin.",
       "deadline": "{{deadline}} öncesinde yeniden başlatın. Orca yeniden başlatmadan önce oturumlarınızı kaydeder.",
       "download": "İndirmeleri aç"
-    },
-    "remoteUpdateBusy": "Bu sunucu zaten güncelleniyor. Güncelleme tamamlandığında yeniden kontrol edin."
+    }
   },
   "jira": {
     "connect": {
@@ -26974,7 +26501,6 @@
     "restartLocal": "Yerel arka plan hizmetini yeniden başlat",
     "killAllLocal": "Tüm yerel oturumları sonlandır",
     "killFailed": "Terminal sonlandırılamadı. Son gözlemlenen oturumlar korunur.",
-    "metricDetails": "Metrik ayrıntıları",
     "owner": {
       "orca": "Orca",
       "agents": "Ajanlar",
@@ -27050,15 +26576,7 @@
   },
   "quitAndStopAllSessions": {
     "failed": "Tüm terminal oturumları durdurulamadığı için Orca açık kaldı.",
-    "stopping": "Terminal oturumları durduruluyor, ardından çıkılacak…",
-    "confirm": "Durdur ve çık",
-    "cancel": "İptal",
-    "title": "Tamamen çık",
-    "message": "Tüm terminal oturumları durdurulup Orca'dan çıkılsın mı?",
-    "detail": "Orca tüm terminal sekmelerini kapatır, bu oturumları ve terminallerde çalışan ajanları durdurur, ardından çıkar. Yalnızca Çık seçildiğinde oturumlar çalışmaya devam eder ve Orca bir sonraki açılışta yeniden bağlanır. Uzak sunuculardaki terminal oturumları orada çalışmaya devam edebilir. Terminaldeki kaydedilmemiş çalışmalar kaybolur ve kapatılan sekmeler bir sonraki açılışta geri gelmez. Bu işlem geri alınamaz.",
-    "ok": "Tamam",
-    "unavailableMessage": "Orca'da şu anda tüm terminal oturumları durdurulamıyor.",
-    "unavailableDetail": "Hiçbir oturum durdurulmadı. Terminalleriniz açıldıktan sonra yeniden deneyin. Bir terminal Orca'nın daha yeni bir sürümünde açıldığını belirtiyorsa önce terminali yeniden açın. Terminalleriniz zaten açıksa Orca'dan çıkıp yeniden açın, ardından yeniden deneyin."
+    "stopping": "Terminal oturumları durduruluyor, ardından çıkılacak…"
   },
   "keybindings": {
     "title": {
@@ -27229,52 +26747,6 @@
       "publicationNeedsHardLinks": "Bu konum sabit bağlantıları desteklemeli ve Orca'nın bunları oluşturma izni olmalıdır.",
       "publicationMoveData": "Klasör izinlerini kontrol etmeden veya Orca veri dizininin tamamını APFS, NTFS ya da ext4 gibi sabit bağlantıları destekleyen yazılabilir bir yerel dosya sistemine taşımadan önce Orca ve orcad uygulamalarını kapatın.",
       "publicationKeepFiles": "Özgün dizini ve tüm kurtarma dosyalarını saklayın."
-    },
-    "startupRecovery": {
-      "quitButton": "Çık",
-      "copyCommandButton": "Kurtarma komutunu kopyala",
-      "copyCommandDetail": "Kurtarma komutunu kopyalayın, ardından Orca kapandıktan sonra çalıştırın.",
-      "quitDetail": "Orca'dan çıkın ve yeniden denemeden önce profil durumunun esas alınacak kaynağını belirleyin.",
-      "title": "Orca profil durumu açılamadı",
-      "message": "Bu profil Orca'da güvenli bir şekilde açılamadı."
-    },
-    "copyChoice": {
-      "lastSaved": "En son {{time}} kaydedildi.",
-      "useSqliteButton": "SQLite kullan (önerilen)",
-      "useJsonButton": "JSON kullan",
-      "quitButton": "Çık",
-      "title": "Profil durumunu seçin",
-      "message": "Bu profilin birbiriyle uyuşmayan iki kayıtlı kopyası var.",
-      "cause": "Bu durum genellikle profilin Orca'nın eski bir sürümünde açılmasından sonra ortaya çıkar.",
-      "sqliteOption": "SQLite: Orca'nın bu sürümünün kaydettiği durum. Eski sürümde yapılan değişiklikler iptal edilir.",
-      "jsonOption": "JSON: eski sürümde yapılan değişiklikleri içerir. Bu sürümün o zamandan beri kaydettiği değişiklikler iptal edilir.",
-      "archiveNote": "Orca geçiş yapmadan önce her iki kopyayı arşivler, ardından yeniden başlar."
-    },
-    "repairChoice": {
-      "sectionStartsEmpty": "{{section}}: okunabilir yedek yok, bu yüzden boş başlayacak.",
-      "sectionKeptCurrent": "{{section}}: mevcut çalıştırmalarınız korunacak",
-      "sectionRestored": "{{section}}: {{time}} kaydedilen yedekten geri yüklendi.",
-      "projectsForgotten": "Orca projelerinizi ve çalışma alanı ayrıntılarını unutacak. Diskteki dosyalara dokunulmaz.",
-      "newerProjectsRemoved": "Bu yedekten sonra eklenen projeler, çalışma alanı ayrıntılarıyla birlikte Orca'dan kaldırılacak. Diskteki dosyalara dokunulmaz.",
-      "repairButton": "Onar ve yeniden başlat",
-      "quitButton": "Çık",
-      "title": "Profil onarımı",
-      "message": "Bu profilin kayıtlı durumunun bir bölümü hasarlı.",
-      "restUnchanged": "Diğer her şey şu an olduğu gibi kalır.",
-      "damagedCopyKept": "Orca hasarlı dosyanın bir kopyasını veri klasöründe saklar, ardından yeniden başlar."
-    },
-    "recoveryNotApplied": {
-      "quitButton": "Çık",
-      "title": "Orca'da bu profilin kurtarılması tamamlanamadı",
-      "message": "Seçilen profil durumu Orca'da uygulanamadı.",
-      "reopenDetail": "Yeniden seçim yapmak için Orca'yı tekrar açın."
-    },
-    "writeFailure": {
-      "title": "Kaydetme durduruldu",
-      "message": "Orca bu profili kaydetmeyi durdurdu.",
-      "indeterminateDetail": "Son değişikliğinizin kaydedilip kaydedilmediği doğrulanamadı. Orca'yı yeniden başlatana kadar yeni değişiklikler kaydedilmeyecek.",
-      "safeDetail": "Bu noktadan önce kaydedilen değişiklikler güvende. Orca'yı yeniden başlatana kadar yeni değişiklikler kaydedilmeyecek.",
-      "okButton": "Tamam"
     }
   },
   "runtime": {
@@ -28160,7 +27632,6 @@
     "upcoming": {
       "tidyNightAfter": "Her gece {{from}} sonrasında veya bu bilgisayar uyandığında",
       "tidyWeekAfter": "Haftada bir, {{from}} sonrasında veya bu bilgisayar uyandığında",
-      "lookDueNow": "Şimdi zamanı · {{every}}",
       "dueNow": "Zamanı geldi",
       "lastNeededSignIn": "Son çalıştırması oturum açılması gerektiği için durdu",
       "lookAroundSettings": "Göz atma ayarları",
@@ -28188,7 +27659,6 @@
       "chip": "Bots",
       "chipLabel": "Bots, her şeyi göster",
       "searchEverything": "Her yerde \"{{text}}\" ara",
-      "searchBotsFor": "Botlarda \"{{text}}\" ara",
       "noMatch": "\"{{text}}\" ile eşleşen bot yok",
       "noBotsYet": "Henüz bot yok",
       "filtersPaused": "Filtreler bots’a değil çalışma alanlarına uygulanır",
@@ -31441,13 +30911,10 @@
     "loadFailed": "Git geçmişi yüklenemedi",
     "updateHost": "Git grafiğini açmak için {{host}} üzerindeki Orca’yı güncelleyin",
     "title": "Git Grafiği",
-    "revertConflicts": "Geri alma çakışmaları",
-    "revertInProgress": "Geri alma sürüyor",
     "abortOperationTitle": "{{operation}} iptal edilsin mi?",
     "abortOperationDescription": "Bu, devam eden işlemi iptal eder ve işlem sırasında yapılan çakışma çözümlerini silebilir.",
     "abortOperation": "{{operation}} işlemini iptal et",
     "recoveryFailed": "İşlem tamamlanamadı. Kaynak denetimini yenileyip tekrar deneyin.",
-    "continueOperation": "{{operation}} işlemine devam et",
     "reverting": "Geri alınıyor",
     "updateActionsHost": "Commit işlemleri için {{host}} üzerindeki Orca’yı güncelleyin",
     "thisHost": "bu makine",
@@ -31571,117 +31038,6 @@
       "topFields": "顶层字段："
     }
   },
-  "runtimeRpc": {
-    "startupFailure": {
-      "unknownCause": "Ek hata ayrıntısı bulunamadı.",
-      "continueButton": "CLI olmadan devam et",
-      "title": "Orca CLI kullanılamıyor",
-      "message": "Orca, yerel komut taşımasını başlatamadı.",
-      "detail": "Orca çalışmaya devam edecek, ancak orca status, orca terminal ve orchestration gibi komutlar bu oturum için kullanılamıyor.\n\n{{guidance}}\n\nNeden: {{cause}}",
-      "guidance": {
-        "permissionDenied": "Orca, çalışma zamanı dosyasına yazamadı. Orca'nın veri klasöründeki izinleri kontrol edin, ardından yeniden başlatın.",
-        "storageUnavailable": "Diskiniz dolu veya salt okunur olabilir. Yer açın, ardından Orca'yı yeniden başlatın.",
-        "invalidPath": "Orca'nın veri klasörü eksik, taşınmış veya çok uzun bir yolda olabilir. Klasörü geri yükleyin veya daha kısa bir yol kullanın, ardından Orca'yı yeniden başlatın.",
-        "addressInUse": "Başka bir işlem portu tutuyor olabilir. Tekrar denemek için Orca'yı yeniden başlatın.",
-        "unknown": "Tekrar denemek için Orca'yı yeniden başlatın."
-      }
-    }
-  },
-  "rendererRecovery": {
-    "reload": "Yeniden yükle",
-    "copyCommands": "Komutları Kopyala",
-    "quit": "Çık",
-    "stalledDetail": "Orca, bir çökmeden sonra pencereyi yeniden yükledi ancak yükleme hiç tamamlanmadı.",
-    "crashLoopDetail": "Orca art arda {{recoveryCount}} kez kurtarma denedi ama başarılı olamadı.",
-    "driverFallback": "Bu yardımcı olmazsa, nedeni genellikle bir ekran kartı sürücüsüdür.",
-    "genericDetail": "Bu genellikle bir ekran kartı sürücüsü veya kurulum sorunudur. Tekrar denemek için yeniden yükleyin veya çıkıp Orca'yı yeniden başlatın.",
-    "title": "Orca yüklenmeyi sürekli başaramıyor",
-    "stalledMessage": "Uygulama penceresi, bir çökmeden sonra yeniden yüklenirken yanıt vermeyi durdurdu.",
-    "crashLoopMessage": "Uygulama penceresi tekrar tekrar çöktü ve otomatik olarak yeniden yüklenmeyi durdurdu.",
-    "lowCommitMessage": "Windows'un belleği tükendi.",
-    "lowCommitDetail": "Windows'ta uygulamalar için yalnızca {{availableMB}} MB bellek kaldığından, pencere yeniden yüklendikten sonra tekrar bellek yetersizliği oluştu.",
-    "lowCommitAdvice": "Kullanmadığınız uygulamaları veya Orca çalışma alanlarını kapatarak bellek boşaltın ya da Windows disk belleği dosyasının boyutunu artırın, ardından Yeniden Yükle'ye tıklayın.",
-    "tryAgain": "Tekrar Dene",
-    "launchFailedMessage": "Orca penceresini çizen süreci başlatamadı.",
-    "launchFailedDetail": "Orca {{recoveryCount}} kez denedi ancak başarılı olamadı.",
-    "processLimitDetail": "Kullanıcı hesabınız süreç sınırına ulaştığı için sistem yeni bir süreç oluşturmayı reddetti. Buna genellikle denetimsiz çoğalan terminaller, geliştirme sunucuları veya ajanlar neden olur. Bazılarını kapatın, ardından Tekrar Dene'ye tıklayın.",
-    "launchFailedGenericDetail": "Sistem süreci başlatmayı reddetti. Bellek boşaltın veya diğer uygulamaları kapatın, ardından Tekrar Dene'ye tıklayın. Bu durum sürerse Orca'yı yeniden yükleyin."
-  },
-  "gpuFallback": {
-    "recoveredLaunch": {
-      "keepSafeButton": "Güvenli modda kal",
-      "tryHardwareButton": "Donanım hızlandırmayı dene",
-      "title": "Güvenli grafik modu etkin",
-      "message": "Orca güvenli grafik modunda yeniden açıldı.",
-      "detail": "Tekrarlanan grafik çökmelerinin ardından güvenli grafik modu etkinleştirildi. Kararlılık için bu modu kullanmaya devam edin veya yeniden başlatıp donanım hızlandırmayı tekrar deneyin."
-    },
-    "restartPrompt": {
-      "restartButton": "Güvenli modda yeniden başlat",
-      "keepRunningButton": "Çalışmaya devam et",
-      "title": "Orca güvenli grafik modunda yeniden başlatılsın mı?",
-      "message": "Orca'nın grafik işlemi art arda çöktü.",
-      "detail": "Güvenli grafik modu, Orca'nın bu sürümünde donanım hızlandırmayı ve WebGL'yi devre dışı bırakır. Terminaller ve 3B içerik daha yavaş görüntülenebilir. Çalışmaya devam et seçeneği grafik ayarlarını değiştirmez."
-    }
-  },
-  "localBuild": {
-    "chooseTitle": "Yerel Orca derlemesi seçin",
-    "chooseButton": "Derleme seç",
-    "manifestFilter": "Orca güncelleme manifesti",
-    "sameVersionError": "Bu derleme, çalışan uygulamayla aynı sürüme sahip. Benzersiz sürüm numarasına sahip bir derleme oluşturmak için pn build:mac komutunu yeniden çalıştırın.",
-    "noLiveTerminals": "Yeniden bağlanması gereken etkin terminal yok.",
-    "liveTerminals_one": "{{count}} etkin terminal yeniden başlatmanın ardından yeniden bağlanacak.",
-    "liveTerminals_other": "{{count}} etkin terminal yeniden başlatmanın ardından yeniden bağlanacak.",
-    "confirmTitle": "Yerel Orca derlemesi kullanılsın mı?",
-    "schemaCompatibility": "Çalışma alanı kartları ve ayarlar, durum şemasının {{schemaVersion}} sürümüyle uyumludur.",
-    "signatureRequirement": "Derlemenin Orca ile aynı geçerli kod imzasına sahip olması gerekir; aksi takdirde kurulum durdurulur.",
-    "useButton": "Yerel derlemeyi kullan",
-    "cancelButton": "İptal"
-  },
-  "startupFailure": {
-    "title": "Orca başlatılamadı",
-    "finishFailed": "Orca'nın başlatılması tamamlanamadı: {{detail}}"
-  },
-  "native": {
-    "about": {
-      "gpu": {
-        "disabled": "Devre dışı",
-        "enabled": "Etkin",
-        "safeMode": "Devre dışı (Güvenli Grafik Modu)",
-        "software": "Yazılımsal işleme",
-        "summary": "GPU hızlandırması: {{status}}",
-        "unavailable": "Kullanılamıyor",
-        "unknown": "Bilinmiyor ({{status}})",
-        "unknownStatus": "Durum bilgisi kullanılamıyor"
-      }
-    },
-    "dialog": {
-      "allFiles": "Tüm Dosyalar",
-      "audio": "Ses",
-      "cookieFiles": "Çerez Dosyaları",
-      "dashboardTitle": "Orca Ajan Panosu",
-      "images": "Görseller",
-      "importCookies": "Çerezleri İçe Aktar",
-      "importPetBundle": "Bir .codex-pet paketi seçin",
-      "importWarpFolder": "Warp Tema Klasörünü İçe Aktar",
-      "importWarpTheme": "Warp Temasını İçe Aktar",
-      "petImage": "Evcil hayvan görseli",
-      "pickPet": "Evcil hayvan seçin",
-      "repoIconImages": "Repo simgesi görselleri",
-      "spaceTitle": "Orca Space Beta",
-      "warpThemeYaml": "Warp teması YAML dosyası",
-      "importGhosttyConfig": "Ghostty yapılandırmasını içe aktar",
-      "importKittyConfig": "Kitty yapılandırmasını içe aktar",
-      "pickAppIcon": "Uygulama simgesini seç",
-      "appIconImage": "Uygulama simgesi görseli"
-    }
-  },
-  "installDirAcl": {
-    "cause": "Orca'nın kurulum klasöründeki Windows izinleri, kendi korumalı alan süreçlerinin uygulamayla birlikte gelen dosyaları okumasını engelliyor.",
-    "repaired": "Orca izinleri onardı. Uygulamak için yenileyin.",
-    "repairing": "Orca şu anda izinleri onarıyor.",
-    "repairFailed": "İzinler Orca tarafından onarılamadı. Bu genellikle klasör için yönetici yetkisi gerektiği anlamına gelir.",
-    "runCommands": "Yönetici olarak açılan Komut İstemi penceresinde bu komutları çalıştırın, ardından Orca'yı yeniden başlatın:"
-  },
   "plugins": {
     "blockedByTeam": "Ekibiniz tarafından engellendi.",
     "requiredFailures": {
@@ -31689,30 +31045,6 @@
       "open": "Eklentileri aç",
       "label": "Ekibiniz tarafından zorunlu tutuluyor",
       "body": "Orca {{plugin}} eklentisini yükleyemedi."
-    },
-    "frameSaveAs": {
-      "title": "Dosyayı Kaydet",
-      "allFiles": "Tüm Dosyalar"
-    },
-    "frameOpenExternal": {
-      "open": "Aç",
-      "cancel": "İptal",
-      "message": "{{plugin}}, {{host}} adresini açmak istiyor",
-      "alwaysAllow": "Bu eklentinin {{host}} adresini açmasına her zaman izin ver"
-    },
-    "actionConfirmation": {
-      "cancel": "İptal",
-      "deleteAutomation": "{{plugin}}, “{{automation}}” otomasyonunu silmek istiyor",
-      "deleteAutomationDetail": "Bu otomasyonu eklenti oluşturmadı. Zamanlanmış çalıştırmaları durur ve Otomasyonlar bölümünden kaldırılır.",
-      "delete": "Sil",
-      "changeAutomation": "{{plugin}}, “{{automation}}” otomasyonunu değiştirmek istiyor",
-      "changeAutomationDetail": "Bu otomasyonu eklenti oluşturmadı. Onaylarsanız eklenti şunları değiştirir: {{fields}}.",
-      "change": "Değiştir",
-      "changeElevatedAutomationDetail": "Bu otomasyon, ajanını seçtiğiniz ek ayarlarla (argümanlar, izin modu veya ön kontrol komutu) çalıştırır. Onaylarsanız eklenti şunları değiştirir: {{fields}}.",
-      "newPrompt": "Yeni istem: “{{prompt}}”",
-      "unknownProject": "bilinmeyen bir proje",
-      "automationNewWorkspaces": "Otomasyon {{id}}: {{schedule}} zamanlamasıyla her çalıştırmada {{project}} için yeni bir çalışma alanı.",
-      "automationInWorkspace": "Otomasyon {{id}}: {{schedule}} zamanlamasıyla {{project}} / {{workspace}} içinde."
     },
     "catalog": {
       "managedByTeam": "Ekibiniz tarafından yönetiliyor",

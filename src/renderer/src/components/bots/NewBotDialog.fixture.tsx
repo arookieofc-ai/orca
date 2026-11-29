@@ -185,9 +185,14 @@ const pictureReview = (width: 340 | 480) => ({
   width: width + 32,
   setup: () => {
     seedNewBotFixture('Demo computer')()
-    const avatarGeneration: typeof window.api.avatarGeneration = {
+    const avatarGeneration: NonNullable<typeof window.api.avatarGeneration> = {
       ...window.api.avatarGeneration,
-      capability: async () => ({ agents: [{ agent: 'codex', status: 'ready' }] })
+      capability: async () => ({ agents: [{ agent: 'codex', status: 'ready' }] }),
+      // The fixture only paints the picker; it never asks an agent for a picture.
+      generate: async () => {
+        throw new Error('Avatar generation is stubbed in this fixture')
+      },
+      cancel: async () => {}
     }
     Reflect.set(window.api, 'avatarGeneration', avatarGeneration)
     refreshAvatarCapability()

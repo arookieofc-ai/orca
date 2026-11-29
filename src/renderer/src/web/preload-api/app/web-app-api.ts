@@ -28,7 +28,7 @@ export function createWebAppApi(): Partial<PreloadApi> {
       setWindowMaterialSuppressed: () => Promise.resolve(),
       relaunch: () => Promise.resolve(window.location.reload()),
       restart: () => Promise.resolve(window.location.reload()),
-      // The browser client never shows desktop install-on-quit recovery.
+      // A browser tab has no process to quit; closing the tab is the person's action.
       quit: () => Promise.resolve(),
       reload: () => Promise.resolve(window.location.reload()),
       stageBeforeUnloadSync: ({ sessions, ui }) => {

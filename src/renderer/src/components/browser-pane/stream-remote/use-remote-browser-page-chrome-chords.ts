@@ -19,18 +19,13 @@ export function useRemoteBrowserPageChromeChords({
   chromeShortcutScope,
   workspaceId,
   runRemoteNavigation,
-  openFind,
   setPaneNotice
 }: {
   chromeShortcutScope: BrowserChromeShortcutScope
   workspaceId: string
   runRemoteNavigation: (
-    method: 'browser.reload' | 'browser.back' | 'browser.forward',
-    url?: string,
-    ignoreCache?: boolean
+    method: 'browser.reload' | 'browser.back' | 'browser.forward'
   ) => Promise<void> | void
-  /** Null on hosts that cannot search their pages. */
-  openFind: (() => void) | null
   setPaneNotice: Dispatch<SetStateAction<RemoteBrowserPaneNotice | null>>
 }): void {
   const keybindings = useAppStore((state) => state.keybindings)
@@ -68,10 +63,6 @@ export function useRemoteBrowserPageChromeChords({
       if (keybindingMatchesAction('browser.find', event, shortcutPlatform, keybindings)) {
         event.preventDefault()
         event.stopImmediatePropagation()
-        if (openFind) {
-          openFind()
-          return
-        }
         // Decoded frames have no searchable DOM; rank this notice below stream failures and deduplicate OS key repeats by ID.
         setPaneNotice((current) =>
           current?.id === REMOTE_BROWSER_FIND_UNAVAILABLE_NOTICE_ID
@@ -117,7 +108,9 @@ export function useRemoteBrowserPageChromeChords({
       }
       event.preventDefault()
       event.stopImmediatePropagation()
-      void runRemoteNavigation('browser.reload', undefined, isHardReload)
+      // Why: the runtime exposes one reload; a hard reload would need a wire change, so both
+      // chords land on it rather than one of them silently doing nothing.
+      void runRemoteNavigation('browser.reload')
     }
     addAppKeyListener('keydown', handleKeyDown)
     return () => {
@@ -127,5 +120,5 @@ export function useRemoteBrowserPageChromeChords({
         findNoticeTimerRef.current = null
       }
     }
-  }, [chromeShortcutScope, keybindings, openFind, runRemoteNavigation, setPaneNotice, workspaceId])
+  }, [chromeShortcutScope, keybindings, runRemoteNavigation, setPaneNotice, workspaceId])
 }

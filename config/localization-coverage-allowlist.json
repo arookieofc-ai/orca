@@ -1197,13 +1197,6 @@
     "count": 1
   },
   {
-    "filePath": "src/renderer/src/components/sidebar/workspace-card/metadata/worktree-card-meta-row.tsx",
-    "kind": "jsx-attribute:label",
-    "text": "sidebar",
-    "dynamic": false,
-    "count": 1
-  },
-  {
     "filePath": "src/renderer/src/components/sidebar/workspace-card/template/card-identity-parts.tsx",
     "kind": "jsx-attribute:label",
     "text": "sidebar",
@@ -2594,6 +2587,13 @@
     "kind": "jsx-text",
     "text": "Web Bots",
     "dynamic": false,
+    "count": 1
+  },
+  {
+    "filePath": "src/renderer/src/components/web-bots/WebBotsSidebarAccounts.tsx",
+    "kind": "jsx-expression",
+    "text": "账号",
+    "dynamic": true,
     "count": 1
   },
   {

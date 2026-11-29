@@ -34,6 +34,7 @@ import {
   formatClipboardImagePasteError,
   type TerminalPanePasteExecution
 } from './terminal-pane-paste-execution'
+import { readClipboardPasteContent } from '@/lib/clipboard/read-clipboard-paste-content'
 
 export function registerTerminalPanePasteListeners({
   container,
@@ -215,7 +216,7 @@ export function registerTerminalPanePasteListeners({
       paneTransportsRef.current.get(pane.id)
     )
     void pasteTerminalClipboard({
-      readClipboardContent: window.api.ui.readClipboardPasteContent,
+      readClipboardContent: readClipboardPasteContent,
       saveClipboardImageAsTempFile: window.api.ui.saveClipboardImageAsTempFile,
       copiedFiles: createPaneClipboardCopiedFiles(pane),
       connectionId,

@@ -22,6 +22,7 @@ import { resolveTerminalInputHostPlatform } from '../terminal-input-host-platfor
 import { recordTerminalUserInputForLeaf } from '../terminal-input-activity'
 import { recordRecentTerminalImage } from '../recent-terminal-images'
 import { requestNativePasteForUnreadWindowsClipboard } from './terminal-unread-clipboard-native-paste'
+import { readClipboardPasteContent } from '@/lib/clipboard/read-clipboard-paste-content'
 
 export type TerminalPaneMenuPasteContext = {
   managerRef: React.RefObject<PaneManager | null>
@@ -110,7 +111,7 @@ export const pasteTerminalPaneMenuClipboard = async (
     transport
   )
   const result = await pasteTerminalClipboard({
-    readClipboardContent: window.api.ui.readClipboardPasteContent,
+    readClipboardContent: readClipboardPasteContent,
     saveClipboardImageAsTempFile: window.api.ui.saveClipboardImageAsTempFile,
     copiedFiles: createTerminalClipboardCopiedFiles({
       managerRef: context.managerRef,

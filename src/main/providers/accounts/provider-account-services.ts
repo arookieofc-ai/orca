@@ -96,8 +96,7 @@ export function createProviderAccountServices(
       rateLimits.discardClaudeOAuthUsage()
     } else if (updates.claudeOAuthUsageEnabled === true) {
       void rateLimits
-        .getState()
-        .then((state) => rateLimits.refreshClaudeForTarget(state.claudeTarget))
+        .refreshClaudeForTarget(rateLimits.getState().claudeTarget)
         .catch((error: unknown) => {
           console.warn(
             '[rate-limits] Failed to refresh Claude usage after enabling polling:',

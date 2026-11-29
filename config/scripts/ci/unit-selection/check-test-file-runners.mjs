@@ -78,18 +78,6 @@ const NON_UNIT_TEST_RUNNERS = [
     mirrors: ['vitest run']
   })),
   {
-    name: 'cloud node:test',
-    include: [
-      'cloud/dev/scripts/run-relay-tests.test.mjs',
-      '.github/actions/cloud-sql-rollout-lease/*.test.mjs'
-    ],
-    sources: ['cloud/package.json'],
-    mirrors: [
-      'dev/scripts/run-relay-tests.test.mjs',
-      '../.github/actions/cloud-sql-rollout-lease/*.test.mjs'
-    ]
-  },
-  {
     name: 'tauri-poc scripts node:test (pnpm test:tauri-scripts)',
     manual: true,
     include: ['tauri-poc/scripts/*.test.mjs'],

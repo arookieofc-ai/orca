@@ -15,7 +15,6 @@ import {
 } from '../../../workspaces/removal/worktree-removal-repo-owner'
 import type { RuntimePreservedBranchCleanup } from '../../repositories/runtime-preserved-branch-cleanup'
 import { listWorktreesSharedStrict as listWorktreesStrict } from '../../../git/worktrees/catalog/worktree-scan-cache'
-import { cleanupUnusedWorktreePushTargetRemote } from '../../../ipc/worktrees/worktree-remote'
 import {
   authorizeWindowsCheckout,
   usesNativeWindowsRemoval
@@ -107,19 +106,7 @@ export function interruptedLocalWorktreeRemovalJob(
       host.onRemoved(record)
       return result
     },
-    publish: () => host.publish(record.repoId),
-    cleanupPushTargetRemote: async () => {
-      const repo = localRemovalRepo(host.store, record.repoId)
-      if (repo) {
-        await cleanupUnusedWorktreePushTargetRemote(
-          repo.path,
-          record.worktreeId,
-          resolveRemovedPushTarget(),
-          host.store,
-          getLocalProjectWorktreeGitOptions(host.store, repo)
-        )
-      }
-    }
+    publish: () => host.publish(record.repoId)
   }
 }
 

@@ -87,8 +87,7 @@ export function PluginFrameView({
   hidden = false
 }: PluginFrameViewProps): React.JSX.Element {
   // Why: a frame takes the pointer stream from Orca's document, so a tab dragged over it could not drop here.
-  // Native drags are left alone so plugins still receive file drops from Orca's explorer.
-  const dragPassthrough = useWebviewDragPassthroughActive(!hidden, { ignoreNativeDrags: true })
+  const dragPassthrough = useWebviewDragPassthroughActive(!hidden)
   const dragStyle: React.CSSProperties | undefined = dragPassthrough
     ? { pointerEvents: 'none' }
     : undefined

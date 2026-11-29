@@ -1,5 +1,4 @@
 import { rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { settledWriteStub } from '../../../providers/testing/settled-pty-write-stub'
 import { OrchestrationDb } from '../../orchestration/db/orchestration-db'
@@ -13,13 +12,6 @@ import {
   temporaryDirectories,
   TERMINAL_HANDLE
 } from '../../orchestration/mailbox/terminal-pointer/orchestration-mailbox-notification-test-harness'
-
-vi.mock('electron', () => ({
-  app: { getPath: vi.fn(() => tmpdir()), isPackaged: false },
-  BrowserWindow: { fromId: vi.fn(() => null) },
-  ipcMain: { on: vi.fn(), removeListener: vi.fn() },
-  webContents: { fromId: vi.fn(() => null) }
-}))
 
 describe('mail after an agent exit the hook server proved', () => {
   afterEach(() => {

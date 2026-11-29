@@ -3,7 +3,6 @@
 // browser, if any, is the only adapter.
 import { folderWorkspaceKey } from '../../shared/workspace/identity/workspace-scope'
 import { setPageTextWithheld } from '../browser/agent-browser/agent-browser-withheld-page-text'
-import type { StandingDownloadClaimResolver } from '../browser/guest-lifecycle/manager/downloads/browser-manager-download-creation'
 import { setClientDownloadClaimant } from '../runtime/browser/downloads/client-download-claims'
 import type { OrcaRuntimeService } from '../runtime/orca-runtime'
 import { resolveGoogleConnect } from './google-connect-slot'
@@ -11,7 +10,8 @@ import {
   googleSetupClientDownloadClaimant,
   googleSetupKeyDownloadClaim,
   googleSetupWithholdsPageText,
-  type GoogleSetupKeyDownloadDeps
+  type GoogleSetupKeyDownloadDeps,
+  type StandingDownloadClaimResolver
 } from './google-setup-key-download'
 import { setOwnBrowserPageWorkspace } from './google-setup-page-binding'
 import { googleSetupRuns } from './google-setup-runs'

@@ -137,12 +137,16 @@ export function useGrabMode(browserPageId: string): GrabModeHook {
 
     if (result.kind === 'selected' || result.kind === 'context-selected') {
       let screenshot: BrowserGrabScreenshot | null = null
+      const selectionId = result.payload.page.selectionId
       try {
-        const ssResult = await window.api.browser.captureSelectionScreenshot({
-          browserPageId: tabId,
-          rect: result.payload.target.rectViewport
-        })
-        if (ssResult.ok) {
+        const ssResult = selectionId
+          ? await window.api.browser.captureSelectionScreenshot({
+              browserPageId: tabId,
+              rect: result.payload.target.rectViewport,
+              selectionId
+            })
+          : null
+        if (ssResult?.ok) {
           screenshot = ssResult.screenshot as BrowserGrabScreenshot
         }
       } catch {

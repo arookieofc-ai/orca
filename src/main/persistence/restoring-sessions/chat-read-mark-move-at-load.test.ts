@@ -14,20 +14,6 @@ import {
   writePersistedStateJson
 } from '../persistence-test-harness'
 
-vi.mock('electron', () => ({
-  app: {
-    getPath: () => tmpdir(),
-    getName: () => 'orca-test',
-    getVersion: () => '0.0.0-test',
-    isPackaged: false,
-    on: () => {},
-    whenReady: () => Promise.resolve()
-  },
-  safeStorage: { isEncryptionAvailable: () => false },
-  ipcMain: { on: () => {}, handle: () => {} },
-  BrowserWindow: { getAllWindows: () => [] }
-}))
-
 const { Store } = await import('../loading-store/store')
 afterEach(async () => {
   vi.restoreAllMocks()

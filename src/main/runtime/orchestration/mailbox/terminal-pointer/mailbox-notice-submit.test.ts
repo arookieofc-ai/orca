@@ -1,5 +1,4 @@
 import { rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
 import { afterEach, expect, it, vi } from 'vitest'
 import {
   createBoundRun,
@@ -15,12 +14,6 @@ import {
 } from './orchestration-mailbox-notification-test-harness'
 import { reportHeldMailNotice } from '../../workers/turn-stops/held-mail-notice-report'
 
-vi.mock('electron', () => ({
-  app: { getPath: vi.fn(() => tmpdir()), isPackaged: false },
-  BrowserWindow: { fromId: vi.fn(() => null) },
-  ipcMain: { on: vi.fn(), removeListener: vi.fn() },
-  webContents: { fromId: vi.fn(() => null) }
-}))
 vi.mock('../../workers/turn-stops/held-mail-notice-report', () => ({
   reportHeldMailNotice: vi.fn(async () => {})
 }))
