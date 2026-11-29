@@ -68,6 +68,8 @@ desktop.ini
 /.cache/orcad-dev/
 /.cache/tauri-orcad-profile/
 /.cache/tauri-jar-check-latest.json
+/.cache/check-changed.json
+/.cache/fixtures/
 
 *.log
 *.log.*
