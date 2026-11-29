@@ -317,7 +317,7 @@ fn default_packaged_profile() -> PathBuf {
         std::env::var_os("APPDATA")
             .map(PathBuf::from)
             .unwrap_or_else(|| std::env::temp_dir())
-            .join("Orca")
+            .join("ADE")
     } else if cfg!(target_os = "macos") {
         std::env::var_os("HOME")
             .map(PathBuf::from)
@@ -331,16 +331,22 @@ fn default_packaged_profile() -> PathBuf {
                     .map(|home| PathBuf::from(home).join(".config"))
                     .unwrap_or_else(|| std::env::temp_dir())
             })
-            .join("Orca")
+            .join("ADE")
     }
 }
 
 fn runtime_profile(default: PathBuf) -> PathBuf {
-    std::env::var_os("ORCA_TAURI_RUNTIME_PROFILE")
-        .or_else(|| std::env::var_os("ORCA_USER_DATA"))
-        .or_else(|| std::env::var_os("ORCA_USER_DATA_PATH"))
-        .map(PathBuf::from)
-        .unwrap_or(default)
+    // Why: a globally set Orca override would silently merge ADE's profile into
+    // Orca's data dir, so release builds only honor the override in dev.
+    if cfg!(debug_assertions) {
+        if let Some(explicit) = std::env::var_os("ORCA_TAURI_RUNTIME_PROFILE")
+            .or_else(|| std::env::var_os("ORCA_USER_DATA"))
+            .or_else(|| std::env::var_os("ORCA_USER_DATA_PATH"))
+        {
+            return PathBuf::from(explicit);
+        }
+    }
+    std::env::var_os("ADE_USER_DATA").map_or(default, PathBuf::from)
 }
 
 /// The userData directory orcad resolves `getPath('userData')` against — the

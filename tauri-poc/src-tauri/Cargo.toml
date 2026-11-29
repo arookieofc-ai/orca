@@ -4,9 +4,9 @@ members = [".", "crates/ide-core", "crates/ide-jsonrpc", "crates/ide-dap"]
 default-members = ["."]
 
 [package]
-name = "orca-tauri-poc"
+name = "ade"
 version = "1.4.214"
-description = "Isolated Tauri feasibility shell for Orca"
+description = "ADE desktop shell"
 authors = ["stablyai"]
 edition = "2021"
 publish = false

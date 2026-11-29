@@ -351,7 +351,7 @@ fn runtime_profile_directory() -> PathBuf {
         return std::env::var_os("APPDATA")
             .map(PathBuf::from)
             .unwrap_or_else(std::env::temp_dir)
-            .join("Orca");
+            .join("ADE");
     }
     if cfg!(target_os = "macos") {
         return std::env::var_os("HOME")
@@ -362,7 +362,7 @@ fn runtime_profile_directory() -> PathBuf {
         .map(PathBuf::from)
         .or_else(|| std::env::var_os("HOME").map(|home| PathBuf::from(home).join(".config")))
         .unwrap_or_else(std::env::temp_dir)
-        .join("Orca")
+        .join("ADE")
 }
 
 fn snapshot_path() -> PathBuf {

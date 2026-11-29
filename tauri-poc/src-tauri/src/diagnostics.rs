@@ -105,12 +105,12 @@ fn user_data_dir() -> PathBuf {
         "windows" => std::env::var_os("APPDATA")
             .map(PathBuf::from)
             .unwrap_or(home)
-            .join("Orca"),
+            .join("ADE"),
         "macos" => home
             .join("Library")
             .join("Application Support")
-            .join("Orca"),
-        _ => home.join(".config").join("Orca"),
+            .join("ADE"),
+        _ => home.join(".config").join("ADE"),
     }
 }
 

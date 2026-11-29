@@ -249,7 +249,7 @@ pub fn application_menu_bar_for(platform: MenuPlatform) -> Vec<MenuSection> {
     let head = match platform {
         MenuPlatform::Macos => MenuSection {
             id: ids::SECTION_APP,
-            label: "Orca",
+            label: "ADE",
             entries: vec![
                 MenuEntry::Custom(custom(ids::HELP_ABOUT, "About Orca", "About Orca")),
                 MenuEntry::Custom(custom(
@@ -470,7 +470,7 @@ mod tests {
         for (platform, expected) in [
             (
                 MenuPlatform::Macos,
-                vec!["Orca", "Edit", "View", "Window", "Help"],
+                vec!["ADE", "Edit", "View", "Window", "Help"],
             ),
             (
                 MenuPlatform::Other,
@@ -509,7 +509,7 @@ mod tests {
     #[test]
     fn mac_app_menu_owns_about_updates_settings_and_hide_roles() {
         let bar = application_menu_bar_for(MenuPlatform::Macos);
-        let app = section_entries(&bar, "Orca");
+        let app = section_entries(&bar, "ADE");
         // About, updates and Settings keep their renderer ids; the about role
         // is materialized in main.rs so the dialog stays native everywhere.
         for id in [

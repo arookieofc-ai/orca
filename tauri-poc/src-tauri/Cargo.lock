@@ -3,6 +3,51 @@
 version = 4
 
 [[package]]
+name = "ade"
+version = "1.4.214"
+dependencies = [
+ "aes",
+ "aes-gcm",
+ "base64 0.22.1",
+ "cbc",
+ "clipboard-win",
+ "getrandom 0.3.4",
+ "gix",
+ "globset",
+ "grep-matcher",
+ "grep-regex",
+ "grep-searcher",
+ "ide-core",
+ "ide-dap",
+ "ide-jsonrpc",
+ "ignore",
+ "image",
+ "libc",
+ "notify",
+ "pbkdf2",
+ "percent-encoding",
+ "reqwest",
+ "rusqlite",
+ "serde",
+ "serde_json",
+ "sha1",
+ "sha2 0.10.9",
+ "tauri",
+ "tauri-build",
+ "tauri-plugin-clipboard-manager",
+ "tauri-plugin-dialog",
+ "tauri-plugin-opener",
+ "tauri-plugin-single-instance",
+ "tempfile",
+ "tokio",
+ "trash",
+ "url",
+ "webview2-com",
+ "windows-core",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
 name = "adler2"
 version = "2.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4117,51 +4162,6 @@ name = "option-ext"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "04744f49eae99ab78e0d5c0b603ab218f515ea8cfe5a456d7629ad883a3b6e7d"
-
-[[package]]
-name = "orca-tauri-poc"
-version = "1.4.214"
-dependencies = [
- "aes",
- "aes-gcm",
- "base64 0.22.1",
- "cbc",
- "clipboard-win",
- "getrandom 0.3.4",
- "gix",
- "globset",
- "grep-matcher",
- "grep-regex",
- "grep-searcher",
- "ide-core",
- "ide-dap",
- "ide-jsonrpc",
- "ignore",
- "image",
- "libc",
- "notify",
- "pbkdf2",
- "percent-encoding",
- "reqwest",
- "rusqlite",
- "serde",
- "serde_json",
- "sha1",
- "sha2 0.10.9",
- "tauri",
- "tauri-build",
- "tauri-plugin-clipboard-manager",
- "tauri-plugin-dialog",
- "tauri-plugin-opener",
- "tauri-plugin-single-instance",
- "tempfile",
- "tokio",
- "trash",
- "url",
- "webview2-com",
- "windows-core",
- "windows-sys 0.61.2",
-]
 
 [[package]]
 name = "ordered-stream"

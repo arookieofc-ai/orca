@@ -135,7 +135,7 @@ impl SystemTrayState {
 
 fn base_tooltip(is_dev: bool, dev_label: Option<&str>) -> String {
     if !is_dev {
-        return "Orca".to_owned();
+        return "ADE".to_owned();
     }
     match dev_label {
         Some(label) if !label.is_empty() => format!("Orca DEV ({label})"),
@@ -609,7 +609,7 @@ mod tests {
 
     #[test]
     fn tooltips_carry_the_dev_marker() {
-        assert_eq!(base_tooltip(false, None), "Orca");
+        assert_eq!(base_tooltip(false, None), "ADE");
         assert_eq!(base_tooltip(true, None), "Orca DEV");
         assert_eq!(base_tooltip(true, Some("main")), "Orca DEV (main)");
         let args = TrayEnsureArgs {
