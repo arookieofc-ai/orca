@@ -7787,7 +7787,8 @@
           "skills": "Skills",
           "workflow": "Workflow",
           "rooms": "Bots",
-          "webBots": "Web Bots"
+          "webBots": "Web Bots",
+          "nodeRelay": "Node Relay"
         },
         "SidebarRepositoryFilterSection": {
           "d3a9c4cea1": "Clear",

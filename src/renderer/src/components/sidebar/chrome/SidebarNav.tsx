@@ -251,7 +251,9 @@ const SidebarNav = React.memo(function SidebarNav() {
           )}
           strokeWidth={nodeRelayActive ? 2.25 : 1.75}
         />
-        <span className="flex-1">分布式接力</span>
+        <span className="flex-1">
+          {t('auto.components.sidebar.SidebarNav.nodeRelay', 'Node Relay')}
+        </span>
       </button>
       {showSkillsButton && !appRailVisible ? (
         <ContextMenu>
