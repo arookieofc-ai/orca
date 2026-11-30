@@ -1,5 +1,4 @@
 import { randomUUID } from 'node:crypto'
-import { isWebBotBridgeOnline } from '../web-bots/web-bot-bridge-store'
 
 export type LocalVerifyJob = {
   jobId: string
@@ -26,13 +25,21 @@ type Waiter = {
 const pendingJobs: LocalVerifyJob[] = []
 const waiters = new Map<string, Waiter>()
 
+const BRIDGE_ONLINE_TTL_MS = 15_000
+
+let lastBridgePollAt: number | null = null
+
+export function isLocalVerifyBridgeOnline(now = Date.now()): boolean {
+  return lastBridgePollAt !== null && now - lastBridgePollAt <= BRIDGE_ONLINE_TTL_MS
+}
+
 export function enqueueLocalVerifyJob(input: {
   workdir: string
   command: string
   shell?: string | null
   timeoutSecs?: number
 }): Promise<LocalVerifyOutcome> {
-  if (!isWebBotBridgeOnline()) {
+  if (!isLocalVerifyBridgeOnline()) {
     return Promise.reject(new Error('Orca Tauri 桌面端桥接未在线，无法在本机执行 local-verify。'))
   }
   const jobId = `verify-${randomUUID().slice(0, 12)}`
@@ -60,6 +67,7 @@ export function enqueueLocalVerifyJob(input: {
 }
 
 export function pollLocalVerifyJobs(): LocalVerifyJob[] {
+  lastBridgePollAt = Date.now()
   if (pendingJobs.length === 0) {
     return []
   }
@@ -83,6 +91,7 @@ export function completeLocalVerifyJob(jobId: string, outcome: LocalVerifyOutcom
 
 export function resetLocalVerifyQueueForTest(): void {
   pendingJobs.length = 0
+  lastBridgePollAt = null
   for (const w of waiters.values()) {
     clearTimeout(w.timer)
   }

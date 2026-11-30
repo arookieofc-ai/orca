@@ -230,7 +230,7 @@ export async function collectNodeRelaySummary(
   if (localBridgeOnline) {
     nodes.unshift({
       nodeId: 'local-orca',
-      topics: ['local-web-bot', 'local-verify'],
+      topics: ['local-verify'],
       lastSeenAt: ts,
       currentTaskId: null,
       online: true,

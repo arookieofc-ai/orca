@@ -8,7 +8,6 @@ import type {
   RelayTemplate
 } from '../../../shared/node-relay/node-relay-types'
 import { getAppEnvironment } from '../../../shared/app-lifecycle/app-environment'
-import { enqueueWebBotCliAsk, isWebBotBridgeOnline } from '../web-bots/web-bot-bridge-store'
 import { HttpMqRelayBroker } from './http-mq-relay-broker'
 import { LocalMockRelayBroker } from './local-mock-relay-broker'
 import type { RelayBrokerClient } from './relay-broker-client'
@@ -22,7 +21,11 @@ import {
   createRunningHop,
   pollRemoteRelayChains
 } from './relay-chain-transitions'
-import { enqueueLocalVerifyJob, type LocalVerifyOutcome } from './relay-local-verify-queue'
+import {
+  enqueueLocalVerifyJob,
+  isLocalVerifyBridgeOnline,
+  type LocalVerifyOutcome
+} from './relay-local-verify-queue'
 import { RelayRemotePoller } from './relay-remote-poller'
 import { dispatchRelayStageExecution } from './relay-stage-executor'
 import { normalizeBrokerConfig, RelayStateStore } from './relay-state-store'
@@ -30,7 +33,6 @@ import { normalizeBrokerConfig, RelayStateStore } from './relay-state-store'
 export type RelayOrchestratorDeps = {
   stateDir: string | null
   broker?: RelayBrokerClient
-  askWebBot?: (input: { target: string; prompt: string; newChat?: boolean }) => Promise<string>
   runLocalVerify?: (input: {
     workdir: string
     command: string
@@ -45,7 +47,6 @@ export class NodeRelayOrchestrator {
   private readonly localMockBroker: LocalMockRelayBroker
   private readonly customBroker: RelayBrokerClient | null
   private httpBroker: HttpMqRelayBroker | null = null
-  private readonly askWebBot: NonNullable<RelayOrchestratorDeps['askWebBot']>
   private readonly runLocalVerify: NonNullable<RelayOrchestratorDeps['runLocalVerify']>
   private readonly now: () => number
   private readonly poller: RelayRemotePoller
@@ -56,7 +57,6 @@ export class NodeRelayOrchestrator {
     this.store = new RelayStateStore(deps.stateDir)
     this.localMockBroker = new LocalMockRelayBroker(deps.stateDir, deps.now)
     this.customBroker = deps.broker ?? null
-    this.askWebBot = deps.askWebBot ?? ((input) => enqueueWebBotCliAsk(input).then((r) => r.reply))
     this.runLocalVerify = deps.runLocalVerify ?? enqueueLocalVerifyJob
     this.now = deps.now ?? (() => Date.now())
     this.poller = new RelayRemotePoller(
@@ -176,7 +176,6 @@ export class NodeRelayOrchestrator {
       stage,
       rejectionReason,
       broker: this.getBroker(),
-      askWebBot: this.askWebBot,
       runLocalVerify: this.runLocalVerify,
       onComplete: (c, h, s, o, a) => this.completeHop(c, h, s, o, a),
       onFail: (c, h, st, r) => this.failHop(c, h, st, r),
@@ -301,7 +300,7 @@ export class NodeRelayOrchestrator {
     await this.tick()
     const summary = await collectNodeRelaySummary(
       this.getBroker(),
-      isWebBotBridgeOnline(),
+      isLocalVerifyBridgeOnline(),
       this.now()
     )
     return {

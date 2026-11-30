@@ -83,7 +83,6 @@ import { TERMINAL_DAEMON_METHODS } from './terminal/terminal-daemon'
 import { CLIENT_UI_METHODS } from './client-state/client-ui'
 import { AGENT_LAUNCH_METHODS } from './agent-launch/agent-launch'
 import { NATIVE_CHAT_METHODS } from './native-chat/native-chat'
-import { WEB_BOTS_METHODS } from './web-bots/web-bots-methods'
 import { NODE_RELAY_METHODS } from './node-relay/node-relay-methods'
 
 // Keep registration order and the full RPC/security surface visible in one manifest.
@@ -176,7 +175,6 @@ const SERVICE_RPC_METHODS = [
   ...MOBILE_PROJECT_SECTIONS_METHODS,
   ...UPDATER_METHODS,
   ...AUTOMATIC_WORK_METHODS,
-  ...WEB_BOTS_METHODS,
   ...NODE_RELAY_METHODS
 ] as const
 

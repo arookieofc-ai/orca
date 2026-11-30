@@ -712,9 +712,7 @@ import {
   RoomMemberRemoveParams,
   RoomPostParams,
   RoomSendParams,
-  RoomShowParams,
-  RoomWebBotTurnFailParams,
-  RoomWebBotTurnsClaimParams
+  RoomShowParams
 } from './orchestration-rooms-params'
 import { ApprovalAnswerParams } from './orchestration/orchestration-approval-answer-params'
 import {
@@ -1076,15 +1074,6 @@ import {
   TerminalUpdateViewport
 } from './terminal/terminal-viewport-schemas-params'
 import { UpdaterCheckParams } from './updater/updater-params'
-import {
-  WebBotsAskParams,
-  WebBotsBridgeCompleteParams,
-  WebBotsBridgeFailParams,
-  WebBotsBridgePollParams,
-  WebBotsCancelParams,
-  WebBotsListParams,
-  WebBotsSyncCatalogParams
-} from './web-bots-params'
 import {
   WebhookCallShow,
   WebhookCalls,
@@ -2071,8 +2060,6 @@ export const RPC_PARAMS_BY_METHOD = {
   'orchestration.roomPost': RoomPostParams,
   'orchestration.roomSend': RoomSendParams,
   'orchestration.roomShow': RoomShowParams,
-  'orchestration.roomWebBotTurnFail': RoomWebBotTurnFailParams,
-  'orchestration.roomWebBotTurnsClaim': RoomWebBotTurnsClaimParams,
   'orchestration.run': RunParams,
   'orchestration.runCreate': RunCreateParams,
   'orchestration.runCurrent': RunCurrentParams,
@@ -2357,13 +2344,6 @@ export const RPC_PARAMS_BY_METHOD = {
   'updater.getStatus': null,
   'updater.install': null,
   'usage.call': UsageCallParams,
-  'webBots.ask': WebBotsAskParams,
-  'webBots.bridgeComplete': WebBotsBridgeCompleteParams,
-  'webBots.bridgeFail': WebBotsBridgeFailParams,
-  'webBots.bridgePoll': WebBotsBridgePollParams,
-  'webBots.cancel': WebBotsCancelParams,
-  'webBots.list': WebBotsListParams,
-  'webBots.syncCatalog': WebBotsSyncCatalogParams,
   'webhooks.call': WebhookCallShow,
   'webhooks.calls': WebhookCalls,
   'webhooks.card': WebhookCard,
